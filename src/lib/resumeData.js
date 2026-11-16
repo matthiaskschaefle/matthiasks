@@ -94,7 +94,7 @@ export const resume = {
     },
     {
       title: "Languages",
-      body: "Portuguese (native), English (fluent), German (B2, telc B1 certified).",
+      body: "Portuguese (native), English (fluent), German (B2).",
     },
   ],
 

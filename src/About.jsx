@@ -77,7 +77,7 @@ export default function AboutPage() {
                 </p>
                 <p>
                   Academic exchange in Munich, late 2014 to early 2016. I work in Portuguese and
-                  English. German is at B2, with a telc B1 certificate.
+                  English. My German is B2.
                 </p>
               </div>
             </div>
@@ -168,7 +168,7 @@ export default function AboutPage() {
                     <ul className="about-skill-list">
                       <li className="about-skill-chip">Portuguese (native)</li>
                       <li className="about-skill-chip">English (fluent)</li>
-                      <li className="about-skill-chip">German (B2, telc B1 certified)</li>
+                      <li className="about-skill-chip">German (B2)</li>
                     </ul>
                   </div>
                 </div>

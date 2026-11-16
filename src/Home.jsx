@@ -22,7 +22,8 @@ const WORK = [
     title: "What clients needed to see before asking for a quote",
     description:
       "A landscaping company with 30 years of work and no website. A homeowner, a city buyer, and the professionals on high-end builds each decided on different proof.",
-    result: "8 contacts and 5 new jobs in its first month, 4 client interviews",
+    result:
+      "4 client interviews. 8 contacts and 5 new jobs in the first month, by the client's count",
     imageSrc: "/assets/portfolio/2026/10/marcelo-gramas/mockup.webp",
     imageAlt:
       "Clip from the Marcelo Gramas case film: the live site on desktop and phone, then 8 contacts and 5 new jobs in the first month",
