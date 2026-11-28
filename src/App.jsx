@@ -174,20 +174,24 @@ function RootLayout() {
   );
 }
 
-const router = createBrowserRouter([
-  {
-    element: <RootLayout />,
-    errorElement: <RouteError />,
-    HydrateFallback: RouteFallback,
-    children: [
-      ...ROUTES.map(({ path, page }) => ({
-        path,
-        lazy: async () => ({ Component: (await PAGES[page]()).default }),
-      })),
-      { path: "*", Component: NotFound },
-    ],
-  },
-]);
+const router = createBrowserRouter(
+  [
+    {
+      element: <RootLayout />,
+      errorElement: <RouteError />,
+      HydrateFallback: RouteFallback,
+      children: [
+        ...ROUTES.map(({ path, page }) => ({
+          path,
+          lazy: async () => ({ Component: (await PAGES[page]()).default }),
+        })),
+        { path: "*", Component: NotFound },
+      ],
+    },
+  ],
+  // Em produção a base é "/". A prévia do GitHub Pages roda em /matthiasks/.
+  { basename: import.meta.env.BASE_URL.replace(/\/$/, "") || "/" },
+);
 
 export default function App() {
   return (

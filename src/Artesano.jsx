@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { fadeUpImmediate, sectionStagger, viewport as motionViewport } from "@/lib/animations";
 import CaseContents, { CaseBackToContents } from "./components/CaseContents.jsx";
 import FullProcess from "./components/FullProcess.jsx";
-import PlayOnceVideo from "./components/PlayOnceVideo.jsx";
+import AmbientVideo from "./components/AmbientVideo.jsx";
 import Figure from "./components/mockups/Figure.jsx";
 import TypedSectionLabel from "./components/TypedSectionLabel.jsx";
 import marceloCss from "./styles/marcelo.css?inline";
@@ -63,15 +63,11 @@ export default function ArtesanoCase() {
             </div>
 
             <figure className="case-film">
-              <PlayOnceVideo
+              <AmbientVideo
                 className="case-film-frame"
                 sources={[{ src: "/media/artesano-film.mp4", type: "video/mp4" }]}
                 poster="/media/artesano-film-poster.jpg"
                 alt="Artesano case film: the problem with the old logo, the new mark, its three versions, the two colors, the type, and AI mockups of cups and a pie box"
-                threshold={0.6}
-                controls
-                reducedMotion="player"
-                tracks={[{ src: "/media/artesano-film.en.vtt", srcLang: "en", label: "English" }]}
               />
               <figcaption className="case-film-caption">
                 The case in 45 seconds. Silent, all text on screen.
