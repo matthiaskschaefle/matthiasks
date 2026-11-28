@@ -17,7 +17,7 @@ import Figure from "./components/mockups/Figure.jsx";
 import BeforeAfter from "./components/mockups/BeforeAfter.jsx";
 import CountUp from "./components/CountUp.jsx";
 import TypedSectionLabel from "./components/TypedSectionLabel.jsx";
-import PlayOnceVideo from "./components/PlayOnceVideo.jsx";
+import AmbientVideo from "./components/AmbientVideo.jsx";
 import deliveryCss from "./styles/delivery.css?inline";
 
 /**
@@ -110,15 +110,11 @@ export default function DeliveryCase() {
             </p>
 
             <figure className="case-film">
-              <PlayOnceVideo
+              <AmbientVideo
                 className="case-film-frame"
                 sources={[{ src: "/media/delivery-film.mp4", type: "video/mp4" }]}
                 poster="/media/delivery-film-poster.jpg"
                 alt="Delivery case film, in a prototype with invented data: a finger opens a stop, the proof of delivery arrives already filled, the receiver is picked in one tap, a dark photo is flagged, and the pilot numbers"
-                threshold={0.6}
-                controls
-                reducedMotion="player"
-                tracks={[{ src: "/media/delivery-film.en.vtt", srcLang: "en", label: "English" }]}
               />
               <figcaption className="case-film-caption">
                 The case in 50 seconds, with the redesigned flow in use. Silent, all text on screen.

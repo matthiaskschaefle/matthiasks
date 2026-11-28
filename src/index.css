@@ -1159,11 +1159,11 @@ h3 {
 
   /* Cards de case: a mídia aproxima de leve no hover. */
   .work-media-video,
-  .work-media img {
+  .work-media-motion > img {
     transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
   }
   .work-item:hover .work-media-video,
-  .work-item:hover .work-media img {
+  .work-item:hover .work-media-motion > img {
     transform: scale(1.025);
   }
 
@@ -1303,4 +1303,18 @@ html.lenis body {
   .case-side-nav__marker {
     transition: none;
   }
+}
+
+/* Vídeos que parecem animação (AmbientVideo): ocupam a moldura inteira. */
+.ambient-video {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+.ambient-video__media {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
 }

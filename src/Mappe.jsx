@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { fadeUpImmediate, sectionStagger, viewport as motionViewport } from "@/lib/animations";
 import CaseContents, { CaseBackToContents } from "./components/CaseContents.jsx";
 import FullProcess from "./components/FullProcess.jsx";
-import PlayOnceVideo from "./components/PlayOnceVideo.jsx";
+import AmbientVideo from "./components/AmbientVideo.jsx";
 import Figure from "./components/mockups/Figure.jsx";
 import TypedSectionLabel from "./components/TypedSectionLabel.jsx";
 import marceloCss from "./styles/marcelo.css?inline";
@@ -63,15 +63,11 @@ export default function MappeCase() {
             </div>
 
             <figure className="case-film">
-              <PlayOnceVideo
+              <AmbientVideo
                 className="case-film-frame"
                 sources={[{ src: "/media/mappe-film.mp4", type: "video/mp4" }]}
                 poster="/media/mappe-film-poster.jpg"
                 alt="Mappe case film with demo data: a cursor uses the dashboard, snoozes a late follow-up, filters the list, changes a status, and saves a job from the daily search"
-                threshold={0.6}
-                controls
-                reducedMotion="player"
-                tracks={[{ src: "/media/mappe-film.en.vtt", srcLang: "en", label: "English" }]}
               />
               <figcaption className="case-film-caption">
                 The case in 54 seconds, with the product in use. Silent, all text on screen. Every

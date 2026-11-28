@@ -4,7 +4,7 @@ import { Link } from "react-router-dom";
 import { fadeUpImmediate, sectionStagger, viewport as motionViewport } from "@/lib/animations";
 import CaseContents, { CaseBackToContents } from "./components/CaseContents.jsx";
 import FullProcess from "./components/FullProcess.jsx";
-import PlayOnceVideo from "./components/PlayOnceVideo.jsx";
+import AmbientVideo from "./components/AmbientVideo.jsx";
 import AnnotatedMockup from "./components/mockups/AnnotatedMockup.jsx";
 import Figure from "./components/mockups/Figure.jsx";
 import VideoFigure from "./components/mockups/VideoFigure.jsx";
@@ -274,18 +274,14 @@ export default function MarceloGramasCase() {
             </motion.div>
 
             <figure className="case-film">
-              <PlayOnceVideo
+              <AmbientVideo
                 className="case-film-frame"
                 sources={[{ src: "/media/marcelo-film.mp4", type: "video/mp4" }]}
                 poster="/media/marcelo-film-poster.jpg"
                 alt="Marcelo Gramas case film: the interviews, the live site, the proof on the homepage, the quote form, and the first month's numbers"
-                threshold={0.6}
-                controls
-                reducedMotion="player"
-                tracks={[{ src: "/media/marcelo-film.en.vtt", srcLang: "en", label: "English" }]}
               />
               <figcaption className="case-film-caption">
-                The case in 32 seconds, from the interviews to the first month. Silent, all text on
+                The case in 37 seconds, from the interviews to the first month. Silent, all text on
                 screen.
               </figcaption>
             </figure>

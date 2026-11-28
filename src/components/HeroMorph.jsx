@@ -114,7 +114,6 @@ export default function HeroMorph() {
   const rippleRef = useRef(null);
   const layers = useRef({});
   const parts = useRef({});
-  const [paused, setPaused] = useState(false);
   const [reduce, setReduce] = useState(false);
 
   useEffect(() => {
@@ -126,7 +125,7 @@ export default function HeroMorph() {
   }, []);
 
   useEffect(() => {
-    if (reduce || paused) return undefined;
+    if (reduce) return undefined;
     let raf = 0;
     let visible = false;
     let offset = null;
@@ -219,7 +218,7 @@ export default function HeroMorph() {
       unregister();
       cancelAnimationFrame(raf);
     };
-  }, [reduce, paused]);
+  }, [reduce]);
 
   const layer = (id, i, children) => (
     <div
@@ -346,25 +345,6 @@ export default function HeroMorph() {
           />
         </svg>
       </div>
-      {!reduce && (
-        <button
-          type="button"
-          className="morph-pause"
-          aria-label={paused ? "Play animation" : "Pause animation"}
-          aria-pressed={paused}
-          onClick={() => setPaused((x) => !x)}
-        >
-          {paused ? (
-            <svg width="10" height="10" viewBox="0 0 14 14" aria-hidden="true">
-              <path d="M4 2v10l8-5-8-5z" fill="currentColor" />
-            </svg>
-          ) : (
-            <svg width="10" height="10" viewBox="0 0 14 14" aria-hidden="true">
-              <path d="M3 2h3v10H3zM8 2h3v10H8z" fill="currentColor" />
-            </svg>
-          )}
-        </button>
-      )}
     </div>
   );
 }

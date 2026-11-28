@@ -4,7 +4,7 @@ import { DURATION, EASE, STAGGER } from "@/lib/animations";
 import TypedSectionLabel from "./components/TypedSectionLabel.jsx";
 import { POSITIONING } from "./lib/positioning.js";
 import HeroMorph from "./components/HeroMorph.jsx";
-import AmbientVideo from "./components/AmbientVideo.jsx";
+import CardFilm from "./components/CardFilm.jsx";
 import { getImageDims } from "./components/mockups/imageDims.js";
 import homeCss from "./styles/home.css?inline";
 
@@ -23,11 +23,29 @@ const WORK = [
     result: "8 contacts and 5 new jobs in its first month, 4 client interviews",
     imageSrc: "/assets/portfolio/2026/10/marcelo-gramas/mockup.webp",
     imageAlt:
-      "Short film: 8 contacts and 5 new jobs in the first month, then the live Marcelo Gramas site",
-    video: {
-      sources: [{ src: "/media/marcelo-short.mp4", type: "video/mp4" }],
-      poster: "/media/marcelo-short-poster.jpg",
-      endFrame: "/media/marcelo-short-endframe.jpg",
+      "Animation: 8 contacts and 5 new jobs in the first month, then the live Marcelo Gramas site",
+    film: {
+      theme: {
+        dark: "#122218",
+        darkTop: "#2b4a32",
+        light: "#f3f1e5",
+        ink: "#1c2a1f",
+        accent: "#2f6b3c",
+      },
+      numbers: {
+        eyebrow: "Marcelo Gramas, first month live",
+        items: [
+          { value: 8, label: "contacts through the site" },
+          { value: 5, label: "became new jobs" },
+        ],
+      },
+      visual: {
+        kind: "browser",
+        eyebrow: "marcelogramas.com.br",
+        text: "A site clients read before calling.",
+        url: "marcelogramas.com.br",
+        images: ["/assets/portfolio/2026/10/marcelo-gramas/home-desktop.webp"],
+      },
     },
     featured: true,
   },
@@ -38,11 +56,28 @@ const WORK = [
     result: "7 to 8s faster per stop, 2 fewer taps, 92% to 98% record compliance",
     imageSrc: "/assets/portfolio/2026/03/Mockup-Hero-scaled.png",
     imageAlt:
-      "Short film: 7 to 8 seconds faster per stop and 98% record compliance, then the redesigned flow with invented data, where a dark photo is flagged and Deliver unlocks after two valid photos",
-    video: {
-      sources: [{ src: "/media/delivery-short.mp4", type: "video/mp4" }],
-      poster: "/media/delivery-short-poster.jpg",
-      endFrame: "/media/delivery-short-endframe.jpg",
+      "Animation: 7 to 8 seconds faster per stop and 98% record compliance, then the proof-of-delivery screen of the redesigned flow, with invented data",
+    film: {
+      theme: {
+        dark: "#0d1630",
+        darkTop: "#1e3a8a",
+        light: "#eef1f6",
+        ink: "#16181d",
+        accent: "#2563eb",
+      },
+      numbers: {
+        eyebrow: "Delivery app, pilot with 12 drivers",
+        items: [
+          { text: "7 to 8", label: "seconds faster per stop" },
+          { value: 98, suffix: "%", label: "record compliance, up from 92%" },
+        ],
+      },
+      visual: {
+        kind: "phones",
+        eyebrow: "Proof of delivery",
+        text: "Filled from the route. Checked at the door.",
+        images: ["/assets/portfolio/2026/03/delivery-prototype-en.webp"],
+      },
     },
     featured: true,
   },
@@ -53,11 +88,85 @@ const WORK = [
     result: "Daily AI job search, 3 inbox checks a day, 16 automated tests",
     imageSrc: "/assets/portfolio/2026/11/mappe/painel.webp",
     imageAlt:
-      "Short film: daily AI job search, 3 inbox checks a day, 16 automated tests, then pieces of the Mappe interface with demo data",
-    video: {
-      sources: [{ src: "/media/mappe-short.mp4", type: "video/mp4" }],
-      poster: "/media/mappe-short-poster.jpg",
-      endFrame: "/media/mappe-short-endframe.jpg",
+      "Animation: daily AI job search, 3 inbox checks a day, 16 automated tests, then pieces of the Mappe interface with demo data",
+    film: {
+      theme: {
+        dark: "#1f165a",
+        darkTop: "#3c2baa",
+        light: "#f1f1f3",
+        ink: "#18181b",
+        accent: "#4b37d1",
+      },
+      numbers: {
+        eyebrow: "Mappe, my own job-search tracker",
+        items: [
+          { text: "Daily", label: "AI job search" },
+          { value: 3, label: "inbox checks a day" },
+          { value: 16, label: "automated tests" },
+        ],
+      },
+      visual: {
+        kind: "fragments",
+        text: "Designed, built and used by me.",
+        pieces: [
+          {
+            src: "/assets/portfolio/2026/11/mappe/painel.webp",
+            iw: 1440,
+            ih: 900,
+            x: 0.096,
+            y: 0.415,
+            w: 0.3,
+            h: 0.575,
+            left: 0,
+            top: 22,
+            z: 90,
+            size: 0.3,
+            rot: -2,
+          },
+          {
+            src: "/assets/portfolio/2026/11/mappe/painel.webp",
+            iw: 1440,
+            ih: 900,
+            x: 0.43,
+            y: 0.48,
+            w: 0.43,
+            h: 0.43,
+            left: 34,
+            top: 8,
+            z: -120,
+            size: 0.42,
+            rot: 3,
+          },
+          {
+            src: "/assets/portfolio/2026/11/mappe/vagas.webp",
+            iw: 1440,
+            ih: 900,
+            x: 0.075,
+            y: 0.205,
+            w: 0.555,
+            h: 0.345,
+            left: 16,
+            top: 58,
+            z: 40,
+            size: 0.48,
+            rot: -2,
+          },
+          {
+            src: "/assets/portfolio/2026/11/mappe/vagas.webp",
+            iw: 1440,
+            ih: 900,
+            x: 0.675,
+            y: 0.0,
+            w: 0.265,
+            h: 0.41,
+            left: 62,
+            top: 30,
+            z: 150,
+            size: 0.26,
+            rot: 3,
+          },
+        ],
+      },
     },
     featured: true,
   },
@@ -68,11 +177,29 @@ const WORK = [
     result: "Approved the day after the brief, 4 logo files, 2-color system",
     imageSrc: "/assets/portfolio/2026/10/artesano/mockup-copos.webp",
     imageAlt:
-      "Short film: from brief to approval in 1 day, 4 logo files, 2 brand colors, then the Artesano logo on takeaway cups (AI mockup)",
-    video: {
-      sources: [{ src: "/media/artesano-short.mp4", type: "video/mp4" }],
-      poster: "/media/artesano-short-poster.jpg",
-      endFrame: "/media/artesano-short-endframe.jpg",
+      "Animation: from brief to approval in 1 day, 4 logo files, 2 brand colors, then the Artesano logo on takeaway cups (AI mockup)",
+    film: {
+      theme: {
+        dark: "#2e201e",
+        darkTop: "#4a3633",
+        light: "#f7f7f7",
+        ink: "#3d2b29",
+        accent: "#3d2b29",
+      },
+      numbers: {
+        eyebrow: "Artesano Cafeteria, brand identity",
+        items: [
+          { text: "1 day", label: "from brief to approval" },
+          { value: 4, label: "logo files" },
+          { value: 2, label: "brand colors" },
+        ],
+      },
+      visual: {
+        kind: "product",
+        eyebrow: "From a blurry JPG",
+        text: "To a mark ready for print.",
+        images: ["/assets/portfolio/2026/10/artesano/mockup-copos.webp"],
+      },
     },
   },
   {
@@ -82,11 +209,28 @@ const WORK = [
     result: "Logo and palette still in use",
     imageSrc: "/assets/portfolio/2025/11/mockup-helio.png",
     imageAlt:
-      "Short film: the logo and palette are still in use, then two screens of the Dr. Hélio site on mobile",
-    video: {
-      sources: [{ src: "/media/doctor-short.mp4", type: "video/mp4" }],
-      poster: "/media/doctor-short-poster.jpg",
-      endFrame: "/media/doctor-short-endframe.jpg",
+      "Animation: the logo and palette are still in use, then two screens of the Dr. Hélio site on mobile",
+    film: {
+      theme: {
+        dark: "#14233a",
+        darkTop: "#2c4566",
+        light: "#f4f5f7",
+        ink: "#1d2b3f",
+        accent: "#c98a1c",
+      },
+      numbers: {
+        eyebrow: "Dr. Hélio, client website",
+        items: [{ text: "In use", label: "the logo and palette I made" }],
+      },
+      visual: {
+        kind: "phones",
+        eyebrow: "Research first",
+        text: "Built around what patients asked before booking.",
+        images: [
+          "/assets/portfolio/2025/09/doctor-mobile-01.png",
+          "/assets/portfolio/2025/09/doctor-mobile-02.png",
+        ],
+      },
     },
   },
   {
@@ -96,11 +240,31 @@ const WORK = [
     result: "164 survey responses, 2 usability-testing rounds",
     imageSrc: "/assets/portfolio/2024/05/iPhone-12-Pro.png",
     imageAlt:
-      "Short film: 164 survey responses and 2 usability-testing rounds, then two DuoPet prototype screens",
-    video: {
-      sources: [{ src: "/media/duopet-short.mp4", type: "video/mp4" }],
-      poster: "/media/duopet-short-poster.jpg",
-      endFrame: "/media/duopet-short-endframe.jpg",
+      "Animation: 164 survey responses and 2 usability-testing rounds, then two DuoPet prototype screens",
+    film: {
+      theme: {
+        dark: "#1e3a5c",
+        darkTop: "#4f84b0",
+        light: "#eef3f8",
+        ink: "#1d3047",
+        accent: "#3f78a8",
+      },
+      numbers: {
+        eyebrow: "DuoPet, course project",
+        items: [
+          { value: 164, label: "survey responses" },
+          { value: 2, label: "usability-testing rounds" },
+        ],
+      },
+      visual: {
+        kind: "phones",
+        eyebrow: "Vet booking app",
+        text: "Tested twice, then redesigned.",
+        images: [
+          "/assets/portfolio/2026/07/duopet-mobile-01.png",
+          "/assets/portfolio/2026/07/duopet-mobile-02.png",
+        ],
+      },
     },
   },
 ];
@@ -139,17 +303,7 @@ function WorkContext({ context }) {
   return <span className="work-context">{context}</span>;
 }
 
-function WorkItem({
-  href,
-  context,
-  title,
-  result,
-  imageSrc,
-  imageAlt,
-  video,
-  featured,
-  order = 0,
-}) {
+function WorkItem({ href, context, title, result, imageSrc, imageAlt, film, featured, order = 0 }) {
   const shouldReduceMotion = useReducedMotion();
   const itemInitial = shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 20 };
   const itemVisible = shouldReduceMotion ? { opacity: 1 } : { opacity: 1, y: 0 };
@@ -169,13 +323,10 @@ function WorkItem({
     >
       <div className="work-media">
         <div className="work-media-motion">
-          {video ? (
-            <AmbientVideo
-              className="work-media-video"
-              sources={video.sources}
-              poster={video.poster}
-              alt={imageAlt}
-            />
+          {film ? (
+            <div className="work-media-video">
+              <CardFilm film={film} alt={imageAlt} />
+            </div>
           ) : (
             // Real dimensions reserve the space, so Back restores the scroll
             // position before the lazy image has loaded.
