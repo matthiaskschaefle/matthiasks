@@ -44,8 +44,7 @@ const centeredLayout = {
 const eyebrowStyle = {
   fontFamily: "var(--font-mono)",
   fontSize: "12px",
-  letterSpacing: "0.18em",
-  textTransform: "uppercase",
+  fontWeight: 600,
   color: "var(--ink-600)",
   margin: 0,
 };

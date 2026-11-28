@@ -4,10 +4,10 @@
   Tudo aqui é inventado: códigos, nomes, endereços e fotos são desenhos.
   Nada do cliente aparece (NDA). Estados de início: #route, #form, #photos.
 -->
-<html lang="pt-BR">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
-    <title>Delivery, protótipo do filme</title>
+    <title>Delivery, film prototype</title>
     <style>
       @font-face {
         font-family: Display;
@@ -60,9 +60,8 @@
         justify-content: center;
       }
       .copy .eyebrow {
-        font: 600 11px/1.2 Body;
-        letter-spacing: 0.16em;
-        text-transform: uppercase;
+        font: 600 14px/1.2 Body;
+
         color: #4b5563;
         margin-bottom: 14px;
       }
@@ -220,8 +219,7 @@
       .card .k {
         font: 600 10px Body;
         color: var(--muted);
-        text-transform: uppercase;
-        letter-spacing: 0.06em;
+        font-size: 11px;
       }
       .card .v {
         font: 650 13px/1.3 Body;
@@ -255,7 +253,7 @@
         color: #a5b4fc;
       }
 
-      /* Prova de entrega */
+      /* Proof of delivery */
       .row {
         display: flex;
         justify-content: space-between;
@@ -552,44 +550,43 @@
                 stroke-linecap="round"
               />
             </svg>
-            Rota de hoje
+            Today's route
           </div>
           <div class="tabs">
-            <span class="on">Pendente (96)</span><span>Ocorrência (1)</span
-            ><span>Entregue (21)</span>
+            <span class="on">Pending (96)</span><span>Issues (1)</span><span>Delivered (21)</span>
           </div>
           <div class="body route">
             <div class="stop" id="stop-1">
               <h4>
-                Parada 1
-                <span id="stop-1-badge" style="display: none" class="done-badge">Entregue</span>
+                Stop 1
+                <span id="stop-1-badge" style="display: none" class="done-badge">Delivered</span>
               </h4>
-              <div class="code">Pedido PD-4471-0923</div>
-              <div class="addr">Rua das Acácias, 214, sala 3</div>
+              <div class="code">Order PD-4471-0923</div>
+              <div class="addr">214 Acacia Street, Suite 3</div>
               <div class="who">
                 <div>
-                  Destinatária<br /><b style="color: #111">Rosana Lima</b><br /><span class="tag"
-                    >Trabalho</span
+                  Recipient<br /><b style="color: #111">Rosana Lima</b><br /><span class="tag"
+                    >Work</span
                   >
                 </div>
               </div>
             </div>
             <div class="stop">
-              <h4>Parada 2</h4>
-              <div class="code">Pedido PD-4471-0951</div>
-              <div class="addr">Av. Central, 1080, bloco B</div>
+              <h4>Stop 2</h4>
+              <div class="code">Order PD-4471-0951</div>
+              <div class="addr">1080 Central Avenue, Block B</div>
               <div class="who">
                 <div>
-                  Destinatário<br /><b style="color: #111">Caio Mendes</b><br /><span class="tag"
-                    >Casa</span
+                  Recipient<br /><b style="color: #111">Caio Mendes</b><br /><span class="tag"
+                    >Home</span
                   >
                 </div>
               </div>
             </div>
             <div class="stop">
-              <h4>Parada 3</h4>
-              <div class="code">Pedido PD-4471-0967</div>
-              <div class="addr">Rua do Rosário, 57</div>
+              <h4>Stop 3</h4>
+              <div class="code">Order PD-4471-0967</div>
+              <div class="addr">57 Rosary Street</div>
             </div>
           </div>
         </section>
@@ -607,35 +604,35 @@
                 stroke-linejoin="round"
               />
             </svg>
-            Informações do pedido
+            Order details
           </div>
           <div class="body">
             <div class="card">
-              <div class="k">Pedido</div>
+              <div class="k">Order</div>
               <div class="v">PD-4471-0923</div>
               <div class="v" style="font-weight: 600; color: #374151">
-                Rua das Acácias, 214, sala 3
+                214 Acacia Street, Suite 3
               </div>
             </div>
             <div class="card">
-              <div class="k">Recebedor</div>
+              <div class="k">Receiver</div>
               <div class="v">Rosana Lima</div>
               <div class="v" style="font-weight: 500; color: #6b7280; font-size: 11px">
-                Endereço de trabalho
+                Work address
               </div>
             </div>
             <div class="card">
               <div class="k">Hub</div>
-              <div class="v">Hub Centro</div>
+              <div class="v">Central hub</div>
             </div>
           </div>
           <div class="actions">
-            <span class="btn" id="btn-incident">Ocorrência</span
-            ><span class="btn primary" id="btn-deliver">Entregar</span>
+            <span class="btn" id="btn-incident">Report issue</span
+            ><span class="btn primary" id="btn-deliver">Deliver</span>
           </div>
         </section>
 
-        <!-- 3. Prova de entrega -->
+        <!-- 3. Proof of delivery -->
         <section class="view off" id="v-proof">
           <div class="bar">
             <svg width="16" height="16" viewBox="0 0 16 16">
@@ -648,13 +645,13 @@
                 stroke-linejoin="round"
               />
             </svg>
-            Prova de entrega
+            Proof of delivery
           </div>
           <div class="body">
             <div class="row" id="row-type">
-              <span class="req">Tipo de recebedor</span
+              <span class="req">Receiver type</span
               ><span class="val empty" id="type-val"
-                >Escolher
+                >Choose
                 <svg width="8" height="10" viewBox="0 0 8 10">
                   <path
                     d="m2 1 4 4-4 4"
@@ -665,23 +662,23 @@
               ></span>
             </div>
             <div class="row" id="row-name">
-              <span class="req">Nome</span
-              ><span class="val">Rosana Lima <span class="from-route">DA ROTA</span></span>
+              <span class="req">Name</span
+              ><span class="val">Rosana Lima <span class="from-route">From route</span></span>
             </div>
             <div class="row" style="border: none; min-height: 28px">
-              <span class="req">Documento</span>
+              <span class="req">ID document</span>
             </div>
-            <div class="seg" id="seg-doc"><span class="on">RG</span><span>CPF</span></div>
+            <div class="seg" id="seg-doc"><span class="on">ID card</span><span>Tax ID</span></div>
             <div class="row" id="row-doc">
-              <span class="req">Número</span
-              ><span class="val">••••••696 <span class="from-route">DA ROTA</span></span>
+              <span class="req">Number</span
+              ><span class="val">••••••696 <span class="from-route">From route</span></span>
             </div>
             <div class="row" style="border: none; min-height: 28px">
-              <span class="req">Tipo de endereço</span>
+              <span class="req">Address type</span>
             </div>
-            <div class="seg" id="seg-addr"><span class="on">Trabalho</span><span>Casa</span></div>
+            <div class="seg" id="seg-addr"><span class="on">Work</span><span>Home</span></div>
             <div class="photos-h">
-              <span class="req">Fotos (2 necessárias)</span><span id="count">0/3</span>
+              <span class="req">Photos (2 required)</span><span id="count">0/3</span>
             </div>
             <div class="slots" id="slots">
               <div class="slot" id="slot-1">+</div>
@@ -689,28 +686,27 @@
               <div class="slot" id="slot-3">+</div>
             </div>
             <div class="hints">
-              Foto 1: código do pacote<br />Foto 2: local da entrega<br />Foto 3: comprovante, se
-              possível
+              Photo 1: package label<br />Photo 2: delivery spot<br />Photo 3: receipt, if possible
             </div>
           </div>
-          <div class="actions"><span class="btn locked" id="btn-submit">Entregar</span></div>
+          <div class="actions"><span class="btn locked" id="btn-submit">Deliver</span></div>
           <div class="toast" id="toast"><i>!</i><span id="toast-text"></span></div>
           <div class="flash" id="flash"></div>
         </section>
 
         <div class="scrim" id="scrim"></div>
         <div class="sheet" id="sheet">
-          <h3>Quem recebeu? <span style="color: #9aa1ad">✕</span></h3>
-          <h5>Com recebedor</h5>
+          <h3>Who received it? <span style="color: #9aa1ad">✕</span></h3>
+          <h5>With a receiver</h5>
           <div class="grid" id="grid-attended">
-            <span>Comprador</span><span>Familiar</span><span>Vizinho</span> <span>Amigo</span
-            ><span>Segurança</span><span>Porteiro</span> <span>Funcionário</span
-            ><span>Colega de trabalho</span><span>Outro</span>
+            <span>Buyer</span><span>Family</span><span>Neighbor</span> <span>Friend</span
+            ><span>Security</span><span>Doorman</span> <span>Employee</span><span>Coworker</span
+            ><span>Other</span>
           </div>
-          <h5>Sem recebedor</h5>
+          <h5>Left at the address</h5>
           <div class="grid" id="grid-unattended">
-            <span>Caixa de correio</span><span>Porta</span><span>Varanda</span> <span>Portão</span
-            ><span>Ponto de coleta</span><span>Portaria</span> <span>Área externa</span
+            <span>Mailbox</span><span>Door</span><span>Porch</span> <span>Gate</span
+            ><span>Pickup point</span><span>Front desk</span> <span>Outside area</span
             ><span>Outro</span>
           </div>
         </div>
@@ -728,13 +724,13 @@
               />
             </svg>
           </div>
-          <h3>Entrega registrada</h3>
+          <h3>Delivery recorded</h3>
           <ul>
-            <li>Recebedor <b>Comprador</b></li>
-            <li>Documento <b>Confirmado</b></li>
-            <li>Fotos <b>2 de 2 válidas</b></li>
+            <li>Receiver <b>Buyer</b></li>
+            <li>ID <b>Confirmed</b></li>
+            <li>Photos <b>2 of 2 valid</b></li>
           </ul>
-          <p>Parada 2 é a próxima.</p>
+          <p>Stop 2 is next.</p>
         </div>
       </div>
     </div>
@@ -857,19 +853,19 @@
         setCopy("photos");
         capture($("#slot-1"), PACKAGE, true);
         setPhotos(1);
-        toast("Etiqueta legível. Foto aceita.");
+        toast("Label readable. Photo accepted.");
       });
       $("#slot-2").addEventListener("click", () => {
         setCopy("photos");
         if (!triedDark) {
           triedDark = true;
           capture($("#slot-2"), DOOR(true), false);
-          toast("Foto escura. Tire outra com mais luz.", true);
+          toast("Too dark. Take another with more light.", true);
           return;
         }
         capture($("#slot-2"), DOOR(false), true);
         setPhotos(2);
-        toast("Local da entrega visível. Foto aceita.");
+        toast("Delivery spot visible. Photo accepted.");
       });
       $("#btn-submit").addEventListener("click", () => {
         if (photos < 2) return;
@@ -885,7 +881,7 @@
         setCopy("form");
       }
       if (start === "photos") {
-        pickReceiver("Comprador");
+        pickReceiver("Buyer");
         setCopy("photos");
       }
     </script>

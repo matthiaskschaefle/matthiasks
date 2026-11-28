@@ -101,8 +101,8 @@ img {
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
   font-size: var(--label-1-size);
-  text-transform: uppercase;
-  letter-spacing: var(--label-1-track);
+  text-transform: none;
+  letter-spacing: 0;
   color: var(--ink-600);
   margin-bottom: 6px;
 }
@@ -129,8 +129,8 @@ img {
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
   font-size: var(--label-1-size);
-  text-transform: uppercase;
-  letter-spacing: var(--label-1-track);
+  text-transform: none;
+  letter-spacing: 0;
   color: var(--ink-600);
   margin-bottom: 8px;
 }
@@ -225,8 +225,8 @@ img {
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
   font-size: var(--label-2-size);
-  text-transform: uppercase;
-  letter-spacing: var(--label-2-track);
+  text-transform: none;
+  letter-spacing: 0;
   color: var(--ink-600);
   opacity: 1;
   padding-top: 4px;
@@ -840,8 +840,8 @@ e cor da paleta do cliente, legitima como amostra, mas nao como texto. */
   font-variant-numeric: tabular-nums;
   font-size: var(--label-1-size);
   font-weight: 500;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
+  letter-spacing: 0;
+  text-transform: none;
   color: var(--ink-600);
 }
 
@@ -1023,8 +1023,8 @@ mono do resto do site. */
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
   font-size: var(--label-1-size);
-  text-transform: uppercase;
-  letter-spacing: var(--label-1-track);
+  text-transform: none;
+  letter-spacing: 0;
   color: var(--ink-600);
   transition: color 0.18s ease;
 }
@@ -1098,8 +1098,8 @@ mono do resto do site. */
   border: 0;
   background: transparent;
   box-shadow: none;
-  text-transform: uppercase;
-  letter-spacing: var(--label-2-track);
+  text-transform: none;
+  letter-spacing: 0;
   font-size: var(--label-2-size);
   line-height: 1;
   color: rgba(15, 14, 12, 0.62);

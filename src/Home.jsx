@@ -1,9 +1,10 @@
-import { useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { DURATION, EASE, STAGGER } from "@/lib/animations";
 import TypedSectionLabel from "./components/TypedSectionLabel.jsx";
 import { POSITIONING } from "./lib/positioning.js";
+import CaseCursor from "./components/CaseCursor.jsx";
+import HeroMorph from "./components/HeroMorph.jsx";
 import PlayOnceVideo from "./components/PlayOnceVideo.jsx";
 import { getImageDims } from "./components/mockups/imageDims.js";
 import homeCss from "./styles/home.css?inline";
@@ -20,8 +21,6 @@ const WORK = [
     href: "/marcelo-gramas",
     context: "Paid client work, research, design system, shipped site, 2026",
     title: "What clients needed to see before asking for a quote",
-    description:
-      "A landscaping company with 30 years of work and no website. A homeowner, a city buyer, and the professionals on high-end builds each decided on different proof.",
     result: "8 contacts and 5 new jobs in its first month, 4 client interviews",
     imageSrc: "/assets/portfolio/2026/10/marcelo-gramas/mockup.webp",
     imageAlt:
@@ -37,8 +36,6 @@ const WORK = [
     href: "/delivery",
     context: "Paid client work, product redesign, field research, 2025",
     title: "Faster delivery confirmations, with complete records",
-    description:
-      "Drivers retyped data the system already had, and the app had no option for how packages actually changed hands.",
     result: "7 to 8s faster per stop, 2 fewer taps, 92% to 98% record compliance",
     imageSrc: "/assets/portfolio/2026/03/Mockup-Hero-scaled.png",
     imageAlt:
@@ -54,8 +51,6 @@ const WORK = [
     href: "/mappe",
     context: "Personal product, UI, design system, front end, 2026",
     title: "The tracker I built for my own job search",
-    description:
-      "Applications in a tracker file, replies in Gmail, PDFs in folders. I designed and built one app for all of it, and I use it every day.",
     result: "Daily AI job search, 3 inbox checks a day, 16 automated tests",
     imageSrc: "/assets/portfolio/2026/11/mappe/painel.webp",
     imageAlt:
@@ -71,8 +66,6 @@ const WORK = [
     href: "/artesano",
     context: "Client work, brand identity, 2026",
     title: "A café logo that only existed as a JPG",
-    description:
-      "A new café's logo lived in a blurry image. I rebuilt it as a print-ready mark with a 14-page brand guide.",
     result: "Approved the day after the brief, 4 logo files, 2-color system",
     imageSrc: "/assets/portfolio/2026/10/artesano/mockup-copos.webp",
     imageAlt:
@@ -87,7 +80,6 @@ const WORK = [
     href: "/doctor",
     context: "Paid client work, research, UI design, 2024",
     title: "The questions patients asked before booking",
-    description: "Patients could not find procedures, prices, or insurance before booking.",
     result: "Logo and palette still in use",
     imageSrc: "/assets/portfolio/2025/11/mockup-helio.png",
     imageAlt:
@@ -102,7 +94,6 @@ const WORK = [
     href: "/duopet",
     context: "Educational project, UX/UI, 2023",
     title: "DuoPet",
-    description: "Course prototype for booking vet visits without waiting on WhatsApp.",
     result: "164 survey responses, 2 usability-testing rounds",
     imageSrc: "/assets/portfolio/2024/05/iPhone-12-Pro.png",
     imageAlt:
@@ -114,58 +105,6 @@ const WORK = [
     },
   },
 ];
-
-function canPlayVp9Webm() {
-  if (typeof document === "undefined") return true;
-  const probe = document.createElement("video");
-  return Boolean(probe.canPlayType('video/webm; codecs="vp9"'));
-}
-
-/*
- * Animated hero character: five-second square loop with a real alpha
- * channel (VP9 WebM). Browsers without VP9 alpha get the same loop as
- * an animated WebP. Static transparent poster under reduced motion.
- * The circular crop is only the seal viewport; it is not the key.
- */
-function HeroVideo() {
-  const shouldReduceMotion = useReducedMotion();
-  const [useWebm, setUseWebm] = useState(canPlayVp9Webm);
-
-  if (shouldReduceMotion) {
-    return (
-      <img
-        className="hero-video"
-        src="/assets/hero-poses/hero-home-poster-2026.webp"
-        alt="Illustration of Matthias typing on a laptop"
-      />
-    );
-  }
-
-  if (!useWebm) {
-    return (
-      <img
-        className="hero-video"
-        src="/assets/hero-poses/hero-home-loop-2026.webp"
-        alt="Animated illustration of Matthias typing on a laptop"
-      />
-    );
-  }
-
-  return (
-    <video
-      className="hero-video"
-      poster="/assets/hero-poses/hero-home-poster-2026.webp"
-      autoPlay
-      muted
-      loop
-      playsInline
-      aria-label="Animated illustration of Matthias typing on a laptop"
-      onError={() => setUseWebm(false)}
-    >
-      <source src="/assets/hero-poses/hero-home-loop-2026.webm" type="video/webm" />
-    </video>
-  );
-}
 
 function TitleArrow() {
   return (
@@ -180,19 +119,6 @@ function TitleArrow() {
         <polyline points="9 18 15 12 9 6" />
       </svg>
     </span>
-  );
-}
-
-function wrapProductDesign(text) {
-  const marker = "Product Design";
-  const index = text.indexOf(marker);
-  if (index < 0) return text;
-  return (
-    <>
-      {text.slice(0, index)}
-      <span className="hero-nowrap">{marker}</span>
-      {text.slice(index + marker.length)}
-    </>
   );
 }
 
@@ -218,7 +144,6 @@ function WorkItem({
   href,
   context,
   title,
-  description,
   result,
   imageSrc,
   imageAlt,
@@ -273,7 +198,6 @@ function WorkItem({
         </div>
         <div className="work-main">
           <WorkTitle title={title} />
-          <p className="work-desc">{description}</p>
           {result ? <p className="work-result">{result}</p> : null}
         </div>
       </div>
@@ -288,50 +212,18 @@ export default function HomePage() {
     <>
       <style>{homeCss}</style>
 
+      <CaseCursor />
       <main id="main" className="page home-page">
         <div className="page-inner">
           {/* HERO */}
           <section className="hero">
-            <div className="hero-visual">
-              <div className="hero-badge-ring" aria-hidden="true">
-                <svg viewBox="0 0 238 238" xmlns="http://www.w3.org/2000/svg">
-                  <defs>
-                    <path
-                      id="badge-circle"
-                      d="M 119,119 m 0,-92 a 92,92 0 1,1 0,184 a 92,92 0 1,1 0,-184"
-                      fill="none"
-                    />
-                  </defs>
-                  <text
-                    fontFamily="Figtree, system-ui, sans-serif"
-                    fontSize="10"
-                    fontWeight="500"
-                    fill="#1A1815"
-                    letterSpacing="0.16em"
-                  >
-                    <textPath
-                      href="#badge-circle"
-                      startOffset="0"
-                      textLength="578"
-                      lengthAdjust="spacing"
-                    >
-                      MATTHIAS SCHAEFLE / UX/UI DESIGNER IN BERLIN / RESEARCH / INTERFACE DESIGN /
-                      PROTOTYPING / DESIGN SYSTEMS /
-                    </textPath>
-                  </text>
-                </svg>
-              </div>
-              <div className="hero-peeps">
-                <HeroVideo />
-              </div>
-            </div>
+            <HeroMorph />
 
             <div className="hero-content">
               <h1 className="hero-title">Matthias Schaefle</h1>
               <p className="hero-role">{POSITIONING.roleShort}</p>
               <div className="hero-copy">
                 <p className="hero-subtitle">{POSITIONING.heroLine}</p>
-                <p className="hero-subtitle">{wrapProductDesign(POSITIONING.heroMethod)}</p>
               </div>
             </div>
           </section>
@@ -373,9 +265,6 @@ export default function HomePage() {
               </TypedSectionLabel>
               <span className="section-line" />
             </div>
-            <p className="tools-intro">
-              Software I use to design and prototype, including AI assistants in that workflow.
-            </p>
             <p className="tools-group-label" id="build-process-label">
               Design and code
             </p>

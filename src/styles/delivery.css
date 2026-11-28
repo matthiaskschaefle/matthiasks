@@ -66,8 +66,8 @@ img {
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
   font-size: var(--label-1-size);
-  text-transform: uppercase;
-  letter-spacing: var(--label-1-track);
+  text-transform: none;
+  letter-spacing: 0;
   color: var(--ink-600);
 }
 .case-title-main {
@@ -122,8 +122,8 @@ img {
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
   font-size: var(--label-1-size);
-  text-transform: uppercase;
-  letter-spacing: var(--label-1-track);
+  text-transform: none;
+  letter-spacing: 0;
   color: var(--ink-600);
   margin-bottom: 6px;
 }
@@ -157,8 +157,8 @@ img {
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
   font-size: var(--label-1-size);
-  text-transform: uppercase;
-  letter-spacing: var(--label-1-track);
+  text-transform: none;
+  letter-spacing: 0;
   color: var(--ink-600);
   margin-bottom: 8px;
 }
@@ -208,8 +208,8 @@ img {
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
   font-size: var(--label-2-size);
-  text-transform: uppercase;
-  letter-spacing: var(--label-2-track);
+  text-transform: none;
+  letter-spacing: 0;
   color: var(--ink-600);
   opacity: 1;
   padding-top: 4px;
@@ -381,8 +381,8 @@ body.is-mobile .research-grid > * {
   font-variant-numeric: tabular-nums;
   font-size: var(--label-1-size);
   font-weight: 500;
-  text-transform: uppercase;
-  letter-spacing: var(--label-1-track);
+  text-transform: none;
+  letter-spacing: 0;
   color: var(--ink-600);
   margin-bottom: 16px;
 }
@@ -519,8 +519,8 @@ body.is-mobile .research-grid > * {
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
   font-size: var(--label-1-size);
-  text-transform: uppercase;
-  letter-spacing: var(--label-1-track);
+  text-transform: none;
+  letter-spacing: 0;
   color: var(--ink-300);
 }
 @media (max-width: 900px) {
@@ -605,8 +605,8 @@ body.is-mobile .research-grid > * {
   font-variant-numeric: tabular-nums;
   font-size: var(--label-1-size);
   font-weight: 500;
-  text-transform: uppercase;
-  letter-spacing: var(--label-1-track);
+  text-transform: none;
+  letter-spacing: 0;
   color: var(--ink-600);
   margin-bottom: 8px;
 }
@@ -705,8 +705,8 @@ body.is-mobile .research-grid > * {
   font-variant-numeric: tabular-nums;
   font-size: var(--label-1-size);
   font-weight: 500;
-  text-transform: uppercase;
-  letter-spacing: var(--label-1-track);
+  text-transform: none;
+  letter-spacing: 0;
   color: var(--ink-600);
   margin-bottom: 28px;
   display: block;
@@ -744,8 +744,8 @@ body.is-mobile .research-grid > * {
   font-variant-numeric: tabular-nums;
   font-size: var(--label-1-size);
   font-weight: 500;
-  text-transform: uppercase;
-  letter-spacing: var(--label-1-track);
+  text-transform: none;
+  letter-spacing: 0;
   color: var(--brand-500);
 }
 .context-card-context {
@@ -799,8 +799,8 @@ body.is-mobile .research-grid > * {
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
   font-size: var(--label-1-size);
-  text-transform: uppercase;
-  letter-spacing: var(--label-1-track);
+  text-transform: none;
+  letter-spacing: 0;
   font-weight: 700;
   color: var(--ink-600);
   transition: color 0.24s ease;
@@ -899,8 +899,8 @@ body.is-mobile .desktop-only {
   font-variant-numeric: tabular-nums;
   font-size: var(--label-1-size);
   font-weight: 500;
-  text-transform: uppercase;
-  letter-spacing: var(--label-1-track);
+  text-transform: none;
+  letter-spacing: 0;
   color: var(--ink-600);
 }
 .alt-block-intro {
@@ -931,8 +931,8 @@ body.is-mobile .desktop-only {
   font-variant-numeric: tabular-nums;
   font-size: var(--label-1-size);
   font-weight: 500;
-  text-transform: uppercase;
-  letter-spacing: var(--label-1-track);
+  text-transform: none;
+  letter-spacing: 0;
   color: var(--ink-600);
 }
 .alt-card-title {

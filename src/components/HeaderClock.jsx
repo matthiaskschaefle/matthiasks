@@ -16,13 +16,17 @@ const timeIn = (zone, date) =>
   }).format(date);
 
 /**
- * Relógio do header: Berlim e São Paulo se revezam a cada 4 segundos, girando
- * como uma placa (rotateX de 180°). Com reduced motion a troca é um fade curto.
+ * Relógio do header: Berlim e São Paulo se revezam a cada 4 segundos. A face que
+ * sai gira para cima e some, a que entra gira de baixo. Cada face anima sozinha,
+ * em 2D com perspective() no próprio transform: o header tem backdrop-filter, que
+ * no Safari achata o 3D (preserve-3d) e deixava as duas faces sobrepostas.
+ * Com reduced motion a troca é um fade curto.
  * Leitores de tela recebem as duas horas de uma vez, sem a troca.
  */
 export default function HeaderClock() {
   const [now, setNow] = useState(() => new Date());
   const [flipped, setFlipped] = useState(false);
+  const [swapped, setSwapped] = useState(false);
 
   useEffect(() => {
     // Acerta no começo de cada minuto, depois segue de minuto em minuto.
@@ -41,15 +45,22 @@ export default function HeaderClock() {
   }, []);
 
   useEffect(() => {
-    const id = setInterval(() => setFlipped((f) => !f), SWAP_MS);
+    const id = setInterval(() => {
+      setSwapped(true);
+      setFlipped((f) => !f);
+    }, SWAP_MS);
     return () => clearInterval(id);
   }, []);
 
   const [front, back] = CITIES.map((c) => ({ ...c, time: timeIn(c.zone, now) }));
   const label = `${front.name} ${front.time}, ${back.name} ${back.time}`;
 
-  const face = (c, cls) => (
-    <span className={`header-clock__face ${cls}`} aria-hidden="true">
+  const face = (c, active) => (
+    <span
+      className={`header-clock__face ${active ? "is-in" : "is-out"}`}
+      aria-hidden="true"
+      key={c.zone}
+    >
       <span className="header-clock__city">
         <span className="header-clock__long">{c.name}</span>
         <span className="header-clock__short">{c.short}</span>
@@ -60,9 +71,9 @@ export default function HeaderClock() {
 
   return (
     <p className="header-clock" role="img" aria-label={label} title={label}>
-      <span className={`header-clock__card${flipped ? " is-flipped" : ""}`}>
-        {face(front, "header-clock__face--front")}
-        {face(back, "header-clock__face--back")}
+      <span className={`header-clock__card${swapped ? " is-live" : ""}`}>
+        {face(front, !flipped)}
+        {face(back, flipped)}
       </span>
     </p>
   );
