@@ -12,6 +12,7 @@
     "scene": 3,
     "at": 0.15
   },
+  "date": "2026-11-19T10:00:00",
   "scenes": [
     {
       "type": "statement",
@@ -38,9 +39,9 @@
     },
     {
       "type": "demo",
-      "url": "http://localhost:5175/#painel",
+      "url": "http://localhost:5175/?lang=en#painel",
       "settle": 1500,
-      "caption": "Dashboard, with demo data: the summary comes first. A late follow-up has its own buttons, and the list filters by status in one tap.\n[Interface in Portuguese.]",
+      "caption": "Dashboard, with demo data: the summary comes first. A late follow-up has its own buttons, and the list filters by status in one tap.",
       "steps": [
         {
           "scroll": 170,
@@ -69,7 +70,7 @@
           "clearNotes": true
         },
         {
-          "click": "button:has-text(\"Adiar 3 dias\")",
+          "click": "button:has-text(\"Snooze 3 days\")",
           "settle": 500,
           "hold": 0.8
         },
@@ -78,7 +79,7 @@
           "seconds": 1.2
         },
         {
-          "click": ".c-seg__opt:has-text(\"Sem resposta\")",
+          "click": ".c-seg__opt:has-text(\"No reply\")",
           "settle": 500,
           "scroll": 650
         },
@@ -91,12 +92,12 @@
     },
     {
       "type": "demo",
-      "url": "http://localhost:5175/#painel",
+      "url": "http://localhost:5175/?lang=en#painel",
       "settle": 1500,
       "caption": "One sheet per application: status, next step and timeline. Changing the status is one click.",
       "steps": [
         {
-          "click": "button:has-text(\"Ver detalhes\")",
+          "click": "button:has-text(\"See details\")",
           "settle": 700,
           "hold": 0.6
         },
@@ -110,7 +111,7 @@
           "clearNotes": true
         },
         {
-          "click": ".c-drawer .c-menu >> text=Recusada",
+          "click": ".c-drawer .c-menu >> text=Rejected",
           "settle": 500,
           "hold": 1.2
         },
@@ -129,7 +130,7 @@
     },
     {
       "type": "demo",
-      "url": "http://localhost:5175/#vagas",
+      "url": "http://localhost:5175/?lang=en#vagas",
       "settle": 1500,
       "caption": "Jobs: Claude searches every morning and drops new jobs in an inbox. I decide to apply or discard.",
       "steps": [
@@ -147,7 +148,7 @@
           "clearNotes": true
         },
         {
-          "click": ".c-job >> nth=0 >> button:has-text(\"Quero candidatar\")",
+          "click": ".c-job >> nth=0 >> button:has-text(\"Want to apply\")",
           "settle": 600,
           "hold": 1.4
         }

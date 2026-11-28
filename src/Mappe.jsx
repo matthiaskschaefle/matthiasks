@@ -79,7 +79,8 @@ export default function MappeCase() {
             </figure>
 
             <motion.p className="case-hero-byline" {...fadeUpImmediate(0, prefersReducedMotion)}>
-              Product design, UI, design system, and front end, 2026. Interface in Portuguese.
+              Product design, UI, design system, and front end, 2026. Interface in Portuguese and
+              English.
             </motion.p>
 
             <dl className="mg-stats">
@@ -180,7 +181,7 @@ export default function MappeCase() {
                       src={`${IMG}/painel.webp`}
                       alt="The Mappe dashboard with demo data: sent applications, statuses, response time, and two action cards"
                       zoom
-                      caption={{ kicker: "Dashboard", text: "Demo data. Interface in Portuguese." }}
+                      caption={{ kicker: "Dashboard", text: "Demo data, English interface." }}
                     />
                     <h3 className="case-subsection-title">Status has a word, not only a color</h3>
                     <p>

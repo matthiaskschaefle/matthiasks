@@ -411,6 +411,9 @@ async function recordDemo(scene, push) {
     colorScheme: "light",
   });
   const pg = await ctx2.newPage();
+  // "date" no film.json (ou na cena) fixa o dia do app filmado, para o filme não mudar com o calendário.
+  const fixed = scene.date ?? film.date;
+  if (fixed) await pg.clock.setFixedTime(new Date(fixed));
   // Um arquivo da pasta do filme (um protótipo, por exemplo) também serve de url.
   const url = /^(https?|file):/.test(scene.url)
     ? scene.url

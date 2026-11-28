@@ -33,9 +33,10 @@ As cenas demo filmam o Mappe em modo local, com dados de demonstração e empres
 Nunca filme as candidaturas reais.
 
 1. Copie o repositório do Mappe para uma pasta temporária.
-2. Troque `src/data/seed/applications.json` e `src/data/seed/jobs.json` pelos arquivos de `films/mappe/demo-data/`.
+2. Troque `src/data/seed/applications.json` e `src/data/seed/jobs.json` pelos arquivos de `films/mappe/demo-data-en/`
+   (o filme é em inglês: as cenas abrem o Mappe com `?lang=en`; `demo-data/` tem a versão em português).
 3. Rode `npx vite --port 5175` nessa cópia, sem as variáveis do Supabase.
-4. Rode `npm run film -- mappe` aqui.
+4. Rode `npm run film -- mappe` aqui. O `"date"` do film.json fixa o dia do app, para o filme não mudar com o calendário.
 
 ## Delivery
 
