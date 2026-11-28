@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useState } from "react";
 import { Link } from "react-router-dom";
+import CaseSideNav from "./CaseSideNav.jsx";
 
 const CONTENTS_ID = "case-contents";
 const DESKTOP_MQ = "(min-width: 769px)";
@@ -216,24 +217,27 @@ export default function CaseContents({ sections }) {
   }
 
   return (
-    <nav id={CONTENTS_ID} className="case-contents" aria-label="In this case">
-      <details className="case-contents-box" open={open} onToggle={onToggle}>
-        <summary className="case-contents-summary" tabIndex={isDesktop ? -1 : undefined}>
-          In this case
-        </summary>
-        <ol className="case-contents-list">
-          {sections.map(({ id, label }) => (
-            <li key={id}>
-              {/* A router Link, not a bare anchor: the router records the
+    <>
+      <CaseSideNav sections={sections} />
+      <nav id={CONTENTS_ID} className="case-contents" aria-label="In this case">
+        <details className="case-contents-box" open={open} onToggle={onToggle}>
+          <summary className="case-contents-summary" tabIndex={isDesktop ? -1 : undefined}>
+            In this case
+          </summary>
+          <ol className="case-contents-list">
+            {sections.map(({ id, label }) => (
+              <li key={id}>
+                {/* A router Link, not a bare anchor: the router records the
                   scroll position before the jump, so Back returns there. */}
-              <Link to={`#${id}`} onClick={onHashClick}>
-                {label}
-              </Link>
-            </li>
-          ))}
-        </ol>
-      </details>
-    </nav>
+                <Link to={`#${id}`} onClick={onHashClick}>
+                  {label}
+                </Link>
+              </li>
+            ))}
+          </ol>
+        </details>
+      </nav>
+    </>
   );
 }
 

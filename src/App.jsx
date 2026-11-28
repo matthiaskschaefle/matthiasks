@@ -16,6 +16,7 @@ import SiteFooter from "./components/SiteFooter.jsx";
 import CaseCursor from "./components/CaseCursor.jsx";
 import ScrollProgress from "./components/ScrollProgress.jsx";
 import { startSiteMotion } from "@/lib/siteMotion";
+import { startSmoothScroll } from "@/lib/smoothScroll";
 import { findRoute, ROUTES } from "@/lib/routes";
 import { applySeo } from "@/lib/seo";
 import { isStaleChunkError, reloadOnceForNewDeploy } from "@/lib/staleDeploy";
@@ -144,6 +145,16 @@ function RootLayout() {
   useEffect(() => {
     applySeo(pathname);
   }, [pathname]);
+  // Rolagem leve com mouse e trackpad, para o site inteiro.
+  useEffect(() => startSmoothScroll(), []);
+  // Os cases carregam em segundo plano quando o navegador fica livre: abrir um
+  // card não espera o download da página.
+  useEffect(() => {
+    const idle = window.requestIdleCallback ?? ((fn) => window.setTimeout(fn, 1500));
+    const cancel = window.cancelIdleCallback ?? window.clearTimeout;
+    const id = idle(() => Object.values(PAGES).forEach((load) => load().catch(() => {})));
+    return () => cancel(id);
+  }, []);
   // Motion do site: entrada da página, título e blocos que aparecem ao rolar.
   useEffect(() => startSiteMotion(document.getElementById("main")), [pathname]);
   const isCase = ["delivery", "marcelo", "doctor", "duopet", "mappe", "artesano"].includes(

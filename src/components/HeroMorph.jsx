@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { registerFocus } from "../lib/focusMotion.js";
 
 /*
  * HeroMorph: uma forma só, que vira um componente de interface atrás do outro
@@ -127,7 +128,7 @@ export default function HeroMorph() {
   useEffect(() => {
     if (reduce || paused) return undefined;
     let raf = 0;
-    let visible = true;
+    let visible = false;
     let offset = null;
 
     const draw = (now) => {
@@ -201,17 +202,21 @@ export default function HeroMorph() {
       if (visible) raf = requestAnimationFrame(draw);
     };
 
-    const io = new IntersectionObserver(([e]) => {
-      visible = e.isIntersecting;
-      if (visible) {
+    // Só anima quando é o foco da tela (src/lib/focusMotion.js).
+    const unregister = registerFocus(
+      stageRef.current,
+      () => {
+        visible = true;
         cancelAnimationFrame(raf);
         raf = requestAnimationFrame(draw);
-      }
-    });
-    io.observe(stageRef.current);
-    raf = requestAnimationFrame(draw);
+      },
+      () => {
+        visible = false;
+        cancelAnimationFrame(raf);
+      },
+    );
     return () => {
-      io.disconnect();
+      unregister();
       cancelAnimationFrame(raf);
     };
   }, [reduce, paused]);

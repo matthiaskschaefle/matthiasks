@@ -804,7 +804,28 @@ try {
       "+faststart",
       finalTmp,
     ]);
-    renameSync(finalTmp, join(media, `${base}.mp4`));
+    // Passada final mais leve para a web: as cenas saem em CRF 18 e o filme pronto
+    // é comprimido de novo (CRF 27, preset slow), uns 2,5x menor sem perda visível.
+    const lightTmp = join(media, `${base}.light.tmp.mp4`);
+    await run(ffmpeg, [
+      "-y",
+      "-i",
+      finalTmp,
+      "-c:v",
+      "libx264",
+      "-crf",
+      String(film.crf ?? 27),
+      "-preset",
+      "slow",
+      "-pix_fmt",
+      "yuv420p",
+      "-movflags",
+      "+faststart",
+      "-an",
+      lightTmp,
+    ]);
+    rmSync(finalTmp, { force: true });
+    renameSync(lightTmp, join(media, `${base}.mp4`));
 
     const stamp = (s) => {
       const m = Math.floor(s / 60);

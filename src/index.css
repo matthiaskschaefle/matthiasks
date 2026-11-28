@@ -1068,8 +1068,8 @@ h3 {
   text-wrap: pretty;
 }
 
-/* Rótulos sem caixa alta: frase normal, peso 600, e um ponto da cor da marca
-   na frente para continuar marcando o começo de cada bloco. */
+/* Rótulos sem caixa alta: frase normal em peso 600, cor de texto forte.
+   Sem marcador: o peso e o espaço já separam o rótulo do conteúdo. */
 :is(
   .section-label,
   .in-short-label,
@@ -1083,27 +1083,7 @@ h3 {
   .footer-email-label
 ) {
   font-weight: 600;
-  color: var(--ink-800);
-}
-:is(
-  .section-label,
-  .in-short-label,
-  .about-label,
-  .tools-group-label,
-  .resume-label,
-  .legal-section-label,
-  .legal-eyebrow,
-  .case-eyebrow,
-  .case-label
-)::before {
-  content: "";
-  display: inline-block;
-  width: 6px;
-  height: 6px;
-  margin-right: 8px;
-  border-radius: 50%;
-  background: var(--brand-600);
-  vertical-align: 0.12em;
+  color: var(--ink-900);
 }
 .case-section-label {
   font-weight: 600;
@@ -1227,20 +1207,24 @@ h3 {
   z-index: 1100;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 8px 12px;
+  gap: 4px;
+  padding: 5px 9px;
   border-radius: 999px;
-  background: var(--ink-950);
-  color: #fff;
-  font: 600 13px/1 var(--font-body);
+  background: rgba(255, 255, 255, 0.86);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  color: var(--ink-900);
+  font: 600 12px/1 var(--font-body);
   white-space: nowrap;
   pointer-events: none;
   opacity: 0;
-  scale: 0.6;
+  scale: 0.85;
   transition:
-    opacity 0.18s ease,
-    scale 0.28s cubic-bezier(0.22, 1, 0.36, 1);
-  box-shadow: 0 10px 24px -10px rgba(15, 14, 12, 0.5);
+    opacity 0.15s ease,
+    scale 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+  box-shadow:
+    0 4px 14px -6px rgba(15, 14, 12, 0.35),
+    0 0 0 1px rgba(15, 14, 12, 0.06);
 }
 .case-cursor.is-on {
   opacity: 1;
@@ -1250,5 +1234,73 @@ h3 {
   .case-cursor {
     transition: opacity 0.15s ease;
     scale: 1;
+  }
+}
+
+/* Lenis (rolagem suave): o mínimo que a biblioteca pede. */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+
+/* Menu lateral dos cases: só aparece quando sobra espaço ao lado do texto. */
+.case-side-nav {
+  display: none;
+}
+@media (min-width: 1280px) {
+  .case-side-nav {
+    position: fixed;
+    left: max(24px, calc(50% - 436px - 210px));
+    top: 50%;
+    z-index: 900;
+    display: block;
+    width: 168px;
+    transform: translateY(-50%);
+  }
+  .case-side-nav ol {
+    margin: 0;
+    padding: 0 0 0 14px;
+    list-style: none;
+  }
+  .case-side-nav a {
+    display: flex;
+    align-items: center;
+    height: 30px;
+    font: 500 13px/1.2 var(--font-body);
+    color: var(--ink-600);
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
+  .case-side-nav a:hover,
+  .case-side-nav a[aria-current="true"] {
+    color: var(--ink-950);
+  }
+  .case-side-nav a[aria-current="true"] {
+    font-weight: 600;
+  }
+  .case-side-nav__marker {
+    position: absolute;
+    left: 0;
+    top: 7px;
+    width: 2px;
+    height: 16px;
+    border-radius: 2px;
+    background: var(--brand-600);
+    transform: translateY(calc(var(--i, 0) * 30px));
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+@media (min-width: 1280px) and (prefers-reduced-motion: reduce) {
+  .case-side-nav__marker {
+    transition: none;
   }
 }
