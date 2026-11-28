@@ -3,9 +3,8 @@ import { Link } from "react-router-dom";
 import { DURATION, EASE, STAGGER } from "@/lib/animations";
 import TypedSectionLabel from "./components/TypedSectionLabel.jsx";
 import { POSITIONING } from "./lib/positioning.js";
-import CaseCursor from "./components/CaseCursor.jsx";
 import HeroMorph from "./components/HeroMorph.jsx";
-import PlayOnceVideo from "./components/PlayOnceVideo.jsx";
+import AmbientVideo from "./components/AmbientVideo.jsx";
 import { getImageDims } from "./components/mockups/imageDims.js";
 import homeCss from "./styles/home.css?inline";
 
@@ -171,11 +170,10 @@ function WorkItem({
       <div className="work-media">
         <div className="work-media-motion">
           {video ? (
-            <PlayOnceVideo
+            <AmbientVideo
               className="work-media-video"
               sources={video.sources}
               poster={video.poster}
-              endFrame={video.endFrame}
               alt={imageAlt}
             />
           ) : (
@@ -212,7 +210,6 @@ export default function HomePage() {
     <>
       <style>{homeCss}</style>
 
-      <CaseCursor />
       <main id="main" className="page home-page">
         <div className="page-inner">
           {/* HERO */}
