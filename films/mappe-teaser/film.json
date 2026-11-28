@@ -1,0 +1,126 @@
+{
+  "size": [1280, 720],
+  "output": "films/mappe-teaser/out",
+  "theme": {
+    "light": "#f1f1f3",
+    "ink": "#18181b",
+    "dark": "#1f165a",
+    "darkTop": "#3c2baa",
+    "onDark": "#ffffff",
+    "accent": "#4b37d1"
+  },
+  "poster": {
+    "scene": 2,
+    "at": 0.5
+  },
+  "scenes": [
+    {
+      "type": "kinetic",
+      "dark": true,
+      "duration": 5,
+      "eyebrow": "Mappe, 2026",
+      "lines": ["Every application.", "Every answer.", "One *Mappe*."],
+      "caption": "Mappe, 2026. Every application. Every answer. One Mappe."
+    },
+    {
+      "type": "fragments",
+      "dark": true,
+      "duration": 5.5,
+      "eyebrow": "The interface",
+      "text": "Built to be read\nin five seconds.",
+      "pieces": [
+        {
+          "src": "../mappe/painel.jpg",
+          "x": 0.096,
+          "y": 0.415,
+          "w": 0.3,
+          "h": 0.575,
+          "left": 0,
+          "top": 20,
+          "z": 90,
+          "size": 0.2
+        },
+        {
+          "src": "../mappe/painel.jpg",
+          "x": 0.43,
+          "y": 0.48,
+          "w": 0.43,
+          "h": 0.43,
+          "left": 34,
+          "top": 8,
+          "z": -120,
+          "size": 0.28
+        },
+        {
+          "src": "../mappe/vagas.jpg",
+          "x": 0.075,
+          "y": 0.205,
+          "w": 0.555,
+          "h": 0.345,
+          "left": 16,
+          "top": 58,
+          "z": 40,
+          "size": 0.32
+        },
+        {
+          "src": "../mappe/vagas.jpg",
+          "x": 0.675,
+          "y": 0.0,
+          "w": 0.265,
+          "h": 0.41,
+          "left": 58,
+          "top": 32,
+          "z": 150,
+          "size": 0.17
+        }
+      ],
+      "caption": "Pieces of the Mappe interface: the sent count, the status grid, a job card and the daily search. Built to be read in five seconds."
+    },
+    {
+      "type": "zoom",
+      "duration": 8,
+      "src": "../mappe/painel.jpg",
+      "url": "mappe-iota.vercel.app",
+      "focus": [
+        {
+          "x": 0.09,
+          "y": 0.405,
+          "w": 0.31,
+          "h": 0.585,
+          "label": "Everything sent, in one number"
+        },
+        {
+          "x": 0.43,
+          "y": 0.485,
+          "w": 0.43,
+          "h": 0.2,
+          "label": "Who answered, and who did not"
+        },
+        {
+          "x": 0.575,
+          "y": 0.715,
+          "w": 0.23,
+          "h": 0.2,
+          "label": "How long companies take to reply"
+        }
+      ],
+      "out": true,
+      "caption": "The camera moves through the Mappe dashboard: everything sent in one number, who answered, and how long companies take to reply. Demo data, interface in Portuguese."
+    },
+    {
+      "type": "html",
+      "file": "flow.html",
+      "duration": 6,
+      "caption": "Fourteen applications fly from Sent into their columns: waiting, no reply, rejected, closed. One became an interview."
+    },
+    {
+      "type": "end",
+      "dark": true,
+      "duration": 4,
+      "logo": "../mappe/logo-white.svg",
+      "text": "Designed, built\nand used by me.",
+      "sub": "React, TypeScript, Supabase",
+      "caption": "Designed, built and used by me. React, TypeScript, Supabase."
+    }
+  ]
+}

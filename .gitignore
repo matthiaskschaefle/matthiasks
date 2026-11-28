@@ -45,3 +45,6 @@ Desktop.ini
 
 # Private working notes (kept locally, not published)
 HANDOFF.md
+
+# Filmes de teste do estúdio
+films/*/out/
