@@ -92,5 +92,12 @@ canvas, carregue as fontes antes e avise em `window.__ready` (uma promise), como
 Para usar um prompt do repo: escolha o vídeo, peça ao agente o HTML com o seu tema e a sua
 história, salve na pasta do filme e chame como cena `html`.
 
-`"output"` no `film.json` manda o filme para outra pasta (o teaser vai para `films/mappe-teaser/out`,
-fora do Git e fora do site).
+Opções de saída no `film.json`: `"output"` manda o filme para outra pasta (fora do site, para
+testes), `"file"` troca o nome do arquivo, `"endframe": true` grava o último quadro e
+`"captions": false` pula a legenda.
+
+## Curtos da home
+
+Cada case tem um curto de uns 7 segundos em `films/short-<case>` que abre com o resultado e depois
+mostra o trabalho. Saem como `public/media/<case>-short.mp4`, com pôster e último quadro:
+`npm run film -- short-delivery`.

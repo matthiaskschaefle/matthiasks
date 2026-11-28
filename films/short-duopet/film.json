@@ -1,0 +1,55 @@
+{
+  "size": [1120, 630],
+  "endframe": true,
+  "poster": {
+    "scene": 0,
+    "at": 0.95
+  },
+  "file": "duopet-short",
+  "theme": {
+    "light": "#eef3f8",
+    "ink": "#1d3047",
+    "dark": "#1e3a5c",
+    "darkTop": "#4f84b0",
+    "onDark": "#ffffff",
+    "accent": "#3f78a8",
+    "highlightDark": "#a9d0ef"
+  },
+  "scenes": [
+    {
+      "type": "numbers",
+      "dark": true,
+      "duration": 3.2,
+      "eyebrow": "DuoPet, course project",
+      "items": [
+        {
+          "value": 164,
+          "label": "survey responses"
+        },
+        {
+          "value": 2,
+          "label": "usability-testing rounds"
+        }
+      ]
+    },
+    {
+      "type": "shot",
+      "duration": 3.8,
+      "eyebrow": "Vet booking app",
+      "text": "Tested twice,\nthen redesigned.",
+      "shots": [
+        {
+          "src": "../../public/assets/portfolio/2026/07/duopet-mobile-01.png",
+          "frame": "plain",
+          "style": "max-height:470px"
+        },
+        {
+          "src": "../../public/assets/portfolio/2026/07/duopet-mobile-02.png",
+          "frame": "plain",
+          "style": "max-height:470px"
+        }
+      ]
+    }
+  ],
+  "captions": false
+}

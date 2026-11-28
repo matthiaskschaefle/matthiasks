@@ -1,6 +1,5 @@
 {
   "size": [1280, 720],
-  "output": "films/mappe-teaser/out",
   "theme": {
     "light": "#f1f1f3",
     "ink": "#18181b",
@@ -122,5 +121,6 @@
       "sub": "React, TypeScript, Supabase",
       "caption": "Designed, built and used by me. React, TypeScript, Supabase."
     }
-  ]
+  ],
+  "file": "mappe-teaser"
 }

@@ -437,6 +437,79 @@ body {
   flex-shrink: 0;
 }
 
+/* Relógio do header: Berlim e São Paulo girando como uma placa. */
+.header-clock {
+  margin: 0;
+  flex-shrink: 0;
+  perspective: 240px;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  color: var(--ink-700);
+}
+.header-clock__card {
+  position: relative;
+  display: grid;
+  transform-style: preserve-3d;
+  transition: transform 0.7s cubic-bezier(0.65, 0, 0.35, 1);
+}
+.header-clock__card.is-flipped {
+  transform: rotateX(180deg);
+}
+.header-clock__face {
+  grid-area: 1 / 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  white-space: nowrap;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.header-clock__face--back {
+  transform: rotateX(180deg);
+}
+.header-clock__city {
+  color: var(--ink-600);
+}
+.header-clock__time {
+  color: var(--ink-900);
+  font-weight: 500;
+}
+.header-clock__short {
+  display: none;
+}
+@media (max-width: 480px) {
+  .header-clock {
+    font-size: 12px;
+  }
+  .header-clock__long {
+    display: none;
+  }
+  .header-clock__short {
+    display: inline;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .header-clock__card {
+    transform: none !important;
+    transition: none;
+  }
+  .header-clock__face {
+    backface-visibility: visible;
+    transform: none;
+    transition: opacity 0.3s ease;
+  }
+  .header-clock__card .header-clock__face--back,
+  .header-clock__card.is-flipped .header-clock__face--front {
+    opacity: 0;
+  }
+  .header-clock__card.is-flipped .header-clock__face--back {
+    opacity: 1;
+  }
+}
+
 @media (max-width: 480px) {
   .site-header {
     top: 10px;

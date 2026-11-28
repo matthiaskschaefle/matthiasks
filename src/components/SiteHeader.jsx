@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { Link, NavLink } from "react-router-dom";
 import logoMks from "../assets/logo-mks.svg";
+import HeaderClock from "./HeaderClock.jsx";
 
 // A URL do PDF vive em src/lib/resumeData.js (RESUME_PDF_URL), junto do
 // conteudo do CV. O header e o footer apontam para a pagina /resume, que
@@ -61,6 +62,7 @@ export default function SiteHeader() {
               about
             </NavLink>
           </nav>
+          <HeaderClock />
           {/* Vai para a pagina /resume, nao direto para o PDF: la o CV e legivel
             na tela (responsivo e com texto real) e o download fica ao lado. */}
           <NavLink

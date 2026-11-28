@@ -147,16 +147,19 @@ function end(s) {
 // (tipografia cinética, câmera dentro da UI, peças de UI em profundidade, HTML livre)
 
 // Uma palavra entre *asteriscos* vira destaque.
-const words = (text, at, step = 90) =>
-  String(text)
+const words = (text, at, step = 90) => {
+  let inEm = false;
+  return String(text)
     .split(/\s+/)
     .filter(Boolean)
     .map((w, i) => {
-      const em = /^\*.*\*[.,!?:;]*$/.test(w);
-      const clean = esc(w.replace(/\*/g, ""));
-      return `<span class="kin-word${em ? " kin-em" : ""}" style="--d:${Math.round(at + i * step)}ms">${clean}</span>`;
+      if (w.startsWith("*")) inEm = true;
+      const em = inEm;
+      if (/\*[.,!?:;]*$/.test(w)) inEm = false;
+      return `<span class="kin-word${em ? " kin-em" : ""}" style="--d:${Math.round(at + i * step)}ms">${esc(w.replace(/\*/g, ""))}</span>`;
     })
     .join(" ");
+};
 
 function kinetic(s) {
   const n = s.lines.length;
@@ -780,7 +783,9 @@ try {
     // "output" no film.json manda o filme para outra pasta (um teste, por exemplo).
     const media = film.output ? join(root, film.output) : join(root, "public", "media");
     mkdirSync(media, { recursive: true });
-    const finalTmp = join(media, `${name}-film.tmp.mp4`);
+    // "file" no film.json troca o nome de saída (os curtos da home são <case>-short).
+    const base = film.file ?? `${name}-film`;
+    const finalTmp = join(media, `${base}.tmp.mp4`);
     await run(ffmpeg, [
       "-y",
       "-f",
@@ -795,16 +800,18 @@ try {
       "+faststart",
       finalTmp,
     ]);
-    renameSync(finalTmp, join(media, `${name}-film.mp4`));
+    renameSync(finalTmp, join(media, `${base}.mp4`));
 
     const stamp = (s) => {
       const m = Math.floor(s / 60);
       return `${String(m).padStart(2, "0")}:${(s - m * 60).toFixed(3).padStart(6, "0")}`;
     };
-    writeFileSync(
-      join(media, `${name}-film.en.vtt`),
-      `WEBVTT\n\n${cues.map((c) => `${stamp(c.start)} --> ${stamp(c.end)}\n${c.text}`).join("\n\n")}\n`,
-    );
+    // Os curtos da home não têm legenda ("captions": false): são mudos e sem fala.
+    if (film.captions !== false)
+      writeFileSync(
+        join(media, `${base}.en.vtt`),
+        `WEBVTT\n\n${cues.map((c) => `${stamp(c.start)} --> ${stamp(c.end)}\n${c.text}`).join("\n\n")}\n`,
+      );
     const poster = film.poster ?? { scene: 1, at: 0.9 };
     const posterAt =
       cues[poster.scene].start + (cues[poster.scene].end - cues[poster.scene].start) * poster.at;
@@ -813,15 +820,30 @@ try {
       "-ss",
       String(posterAt),
       "-i",
-      join(media, `${name}-film.mp4`),
+      join(media, `${base}.mp4`),
       "-frames:v",
       "1",
       "-q:v",
       "3",
-      join(media, `${name}-film-poster.jpg`),
+      join(media, `${base}-poster.jpg`),
     ]);
+    // "endframe": true grava também o último quadro (os cards da home usam).
+    if (film.endframe) {
+      await run(ffmpeg, [
+        "-y",
+        "-sseof",
+        "-0.1",
+        "-i",
+        join(media, `${base}.mp4`),
+        "-frames:v",
+        "1",
+        "-q:v",
+        "3",
+        join(media, `${base}-endframe.jpg`),
+      ]);
+    }
     rmSync(workDir, { recursive: true, force: true });
-    console.log(`pronto: ${film.output ?? "public/media"}/${name}-film.mp4 (${clock.toFixed(1)}s)`);
+    console.log(`pronto: ${film.output ?? "public/media"}/${base}.mp4 (${clock.toFixed(1)}s)`);
   }
 } finally {
   await browser.close();

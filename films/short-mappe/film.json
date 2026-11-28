@@ -1,0 +1,92 @@
+{
+  "size": [1120, 630],
+  "endframe": true,
+  "poster": {
+    "scene": 0,
+    "at": 0.95
+  },
+  "file": "mappe-short",
+  "theme": {
+    "light": "#f1f1f3",
+    "ink": "#18181b",
+    "dark": "#1f165a",
+    "darkTop": "#3c2baa",
+    "onDark": "#ffffff",
+    "accent": "#4b37d1"
+  },
+  "scenes": [
+    {
+      "type": "numbers",
+      "dark": true,
+      "duration": 3.4,
+      "eyebrow": "Mappe, my own job-search tracker",
+      "items": [
+        {
+          "text": "Daily",
+          "label": "AI job search"
+        },
+        {
+          "value": 3,
+          "label": "inbox checks a day"
+        },
+        {
+          "value": 16,
+          "label": "automated tests"
+        }
+      ]
+    },
+    {
+      "type": "fragments",
+      "dark": true,
+      "duration": 3.8,
+      "text": "Designed, built\nand used by me.",
+      "pieces": [
+        {
+          "src": "../mappe/painel.jpg",
+          "x": 0.096,
+          "y": 0.415,
+          "w": 0.3,
+          "h": 0.575,
+          "left": 0,
+          "top": 20,
+          "z": 90,
+          "size": 0.2
+        },
+        {
+          "src": "../mappe/painel.jpg",
+          "x": 0.43,
+          "y": 0.48,
+          "w": 0.43,
+          "h": 0.43,
+          "left": 34,
+          "top": 8,
+          "z": -120,
+          "size": 0.28
+        },
+        {
+          "src": "../mappe/vagas.jpg",
+          "x": 0.075,
+          "y": 0.205,
+          "w": 0.555,
+          "h": 0.345,
+          "left": 16,
+          "top": 58,
+          "z": 40,
+          "size": 0.32
+        },
+        {
+          "src": "../mappe/vagas.jpg",
+          "x": 0.675,
+          "y": 0.0,
+          "w": 0.265,
+          "h": 0.41,
+          "left": 58,
+          "top": 32,
+          "z": 150,
+          "size": 0.17
+        }
+      ]
+    }
+  ],
+  "captions": false
+}

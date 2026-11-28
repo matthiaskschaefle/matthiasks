@@ -1,0 +1,46 @@
+{
+  "size": [1120, 630],
+  "endframe": true,
+  "poster": {
+    "scene": 0,
+    "at": 0.95
+  },
+  "file": "doctor-short",
+  "theme": {
+    "light": "#f4f5f7",
+    "ink": "#1d2b3f",
+    "dark": "#14233a",
+    "darkTop": "#2c4566",
+    "onDark": "#ffffff",
+    "accent": "#c98a1c",
+    "highlightDark": "#f0b54a"
+  },
+  "scenes": [
+    {
+      "type": "kinetic",
+      "dark": true,
+      "duration": 3.2,
+      "eyebrow": "Dr. Hélio, client website",
+      "lines": ["Logo and palette,", "*still in use.*"]
+    },
+    {
+      "type": "shot",
+      "duration": 3.8,
+      "eyebrow": "Research first",
+      "text": "Built around what\npatients asked\nbefore booking.",
+      "shots": [
+        {
+          "src": "../../public/assets/portfolio/2025/09/doctor-mobile-01.png",
+          "frame": "plain",
+          "style": "max-height:420px"
+        },
+        {
+          "src": "../../public/assets/portfolio/2025/09/doctor-mobile-02.png",
+          "frame": "plain",
+          "style": "max-height:420px"
+        }
+      ]
+    }
+  ],
+  "captions": false
+}
