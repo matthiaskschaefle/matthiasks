@@ -187,7 +187,10 @@ const router = createBrowserRouter([
       { path: "*", Component: NotFound },
     ],
   },
-]);
+],
+  // Em produção a base é "/". A prévia do GitHub Pages roda em /matthiasks/.
+  { basename: import.meta.env.BASE_URL.replace(/\/$/, "") || "/" },
+);
 
 export default function App() {
   return (
