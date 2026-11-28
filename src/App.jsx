@@ -13,6 +13,9 @@ import { MotionConfig } from "framer-motion";
 import { LightboxProvider } from "./components/mockups/Lightbox.jsx";
 import SiteHeader from "./components/SiteHeader.jsx";
 import SiteFooter from "./components/SiteFooter.jsx";
+import CaseCursor from "./components/CaseCursor.jsx";
+import ScrollProgress from "./components/ScrollProgress.jsx";
+import { startSiteMotion } from "@/lib/siteMotion";
 import { findRoute, ROUTES } from "@/lib/routes";
 import { applySeo } from "@/lib/seo";
 import { isStaleChunkError, reloadOnceForNewDeploy } from "@/lib/staleDeploy";
@@ -141,11 +144,18 @@ function RootLayout() {
   useEffect(() => {
     applySeo(pathname);
   }, [pathname]);
+  // Motion do site: entrada da página, título e blocos que aparecem ao rolar.
+  useEffect(() => startSiteMotion(document.getElementById("main")), [pathname]);
+  const isCase = ["delivery", "marcelo", "doctor", "duopet", "mappe", "artesano"].includes(
+    route?.page,
+  );
 
   return (
     <>
       {/* New pages open at the top; Back and Forward return to where the reader was. */}
       <ScrollRestoration />
+      {isCase && <ScrollProgress key={pathname} />}
+      <CaseCursor key={pathname} selector=".work-item, .case-pagination a" />
       <SiteHeader />
       <Outlet />
       <SiteFooter tagline={route?.footerTagline} />

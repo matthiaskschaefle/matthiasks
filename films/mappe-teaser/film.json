@@ -122,5 +122,6 @@
       "caption": "Designed, built and used by me. React, TypeScript, Supabase."
     }
   ],
-  "file": "mappe-teaser"
+  "file": "mappe-teaser",
+  "output": "films/mappe-teaser/out"
 }

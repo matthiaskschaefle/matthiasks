@@ -65,16 +65,17 @@ export default function MappeCase() {
             <figure className="case-film">
               <PlayOnceVideo
                 className="case-film-frame"
-                sources={[{ src: "/media/mappe-teaser.mp4", type: "video/mp4" }]}
-                poster="/media/mappe-teaser-poster.jpg"
-                alt="Mappe teaser with demo data: kinetic type, pieces of the interface floating in depth, a camera move through the dashboard, and fourteen applications flying into their status columns"
+                sources={[{ src: "/media/mappe-film.mp4", type: "video/mp4" }]}
+                poster="/media/mappe-film-poster.jpg"
+                alt="Mappe case film with demo data: a cursor uses the dashboard, snoozes a late follow-up, filters the list, changes a status, and saves a job from the daily search"
                 threshold={0.6}
                 controls
                 reducedMotion="player"
-                tracks={[{ src: "/media/mappe-teaser.en.vtt", srcLang: "en", label: "English" }]}
+                tracks={[{ src: "/media/mappe-film.en.vtt", srcLang: "en", label: "English" }]}
               />
               <figcaption className="case-film-caption">
-                Mappe in 28 seconds. Silent, all text on screen, demo data.
+                The case in 54 seconds, with the product in use. Silent, all text on screen. Every
+                screen shows demo data.
               </figcaption>
             </figure>
 
@@ -115,23 +116,6 @@ export default function MappeCase() {
                 </p>
               </div>
             </div>
-
-            <figure className="case-film">
-              <PlayOnceVideo
-                className="case-film-frame"
-                sources={[{ src: "/media/mappe-film.mp4", type: "video/mp4" }]}
-                poster="/media/mappe-film-poster.jpg"
-                alt="Mappe case film with demo data: a cursor uses the dashboard, snoozes a late follow-up, filters the list, changes a status, and saves a job from the daily search"
-                threshold={0.6}
-                controls
-                reducedMotion="player"
-                tracks={[{ src: "/media/mappe-film.en.vtt", srcLang: "en", label: "English" }]}
-              />
-              <figcaption className="case-film-caption">
-                The product in use, in 54 seconds. Silent, all text on screen. Every screen shows
-                demo data.
-              </figcaption>
-            </figure>
 
             <CaseContents sections={CASE_SECTIONS} />
           </section>

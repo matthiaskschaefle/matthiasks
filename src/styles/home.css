@@ -265,6 +265,7 @@ img {
   box-shadow: 0 22px 36px rgba(15, 14, 12, 0.2);
 }
 
+.work-media-video .ambient-video__media,
 .work-media-video .play-once-media {
   width: 100%;
   height: 100%;
@@ -738,36 +739,6 @@ img {
   }
 }
 
-/* Pílula que segue o mouse sobre os cards de case. */
-.case-cursor {
-  position: fixed;
-  left: 0;
-  top: 0;
-  z-index: 1100;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 8px 12px;
-  border-radius: 999px;
-  background: var(--ink-950);
-  color: #fff;
-  font: 600 13px/1 var(--font-body);
-  white-space: nowrap;
+.ambient-video__media {
   pointer-events: none;
-  opacity: 0;
-  scale: 0.6;
-  transition:
-    opacity 0.18s ease,
-    scale 0.28s cubic-bezier(0.22, 1, 0.36, 1);
-  box-shadow: 0 10px 24px -10px rgba(15, 14, 12, 0.5);
-}
-.case-cursor.is-on {
-  opacity: 1;
-  scale: 1;
-}
-@media (prefers-reduced-motion: reduce) {
-  .case-cursor {
-    transition: opacity 0.15s ease;
-    scale: 1;
-  }
 }

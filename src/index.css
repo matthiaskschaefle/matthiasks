@@ -1109,3 +1109,146 @@ h3 {
   font-weight: 600;
   color: var(--ink-800);
 }
+
+/* ════════ Motion do site (src/lib/siteMotion.js) ════════ */
+@media (prefers-reduced-motion: no-preference) {
+  /* A página entra com um fade e uma subida curta. */
+  .page-enter {
+    animation: page-enter 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  @keyframes page-enter {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+  }
+
+  /* O título principal sobe de trás de uma máscara. */
+  .title-reveal {
+    animation: title-reveal 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
+  }
+  @keyframes title-reveal {
+    from {
+      clip-path: inset(0 0 100% 0);
+      transform: translateY(0.35em);
+      opacity: 0;
+    }
+    to {
+      clip-path: inset(0 0 -0.2em 0);
+      transform: none;
+      opacity: 1;
+    }
+  }
+
+  /* Blocos que entram ao aparecer na tela, em cascata (--rv-d). */
+  .rv {
+    opacity: 0;
+    transform: translateY(22px);
+    transition:
+      opacity 0.6s ease var(--rv-d, 0ms),
+      transform 0.8s cubic-bezier(0.22, 1, 0.36, 1) var(--rv-d, 0ms);
+  }
+  .rv.is-in {
+    opacity: 1;
+    transform: none;
+  }
+  /* Imagens das figuras assentam de um leve zoom. */
+  figure.rv img,
+  figure.rv video {
+    transform: scale(1.045);
+    transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1) var(--rv-d, 0ms);
+  }
+  figure.rv.is-in img,
+  figure.rv.is-in video {
+    transform: none;
+  }
+
+  /* Botões: sobem um pouco no hover e afundam no clique. */
+  .btn {
+    transition:
+      transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+      background-color 0.16s ease,
+      box-shadow 0.25s ease;
+  }
+  .btn:hover {
+    transform: translateY(-1px);
+  }
+  .btn:active {
+    transform: translateY(0) scale(0.97);
+  }
+
+  /* Cards de case: a mídia aproxima de leve no hover. */
+  .work-media-video,
+  .work-media img {
+    transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .work-item:hover .work-media-video,
+  .work-item:hover .work-media img {
+    transform: scale(1.025);
+  }
+
+  /* Links do texto: o sublinhado engrossa no hover. */
+  .case-section-body a,
+  .about-highlight-text a,
+  .in-short-text a {
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+    transition:
+      text-decoration-thickness 0.2s ease,
+      text-underline-offset 0.2s ease;
+  }
+  .case-section-body a:hover,
+  .about-highlight-text a:hover,
+  .in-short-text a:hover {
+    text-decoration-thickness: 2px;
+    text-underline-offset: 5px;
+  }
+}
+
+/* Progresso de leitura dos cases. */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1200;
+  height: 3px;
+  background: var(--brand-600);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  pointer-events: none;
+}
+
+/* Pílula que segue o mouse sobre os cards de case. */
+.case-cursor {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 1100;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: var(--ink-950);
+  color: #fff;
+  font: 600 13px/1 var(--font-body);
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  scale: 0.6;
+  transition:
+    opacity 0.18s ease,
+    scale 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  box-shadow: 0 10px 24px -10px rgba(15, 14, 12, 0.5);
+}
+.case-cursor.is-on {
+  opacity: 1;
+  scale: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .case-cursor {
+    transition: opacity 0.15s ease;
+    scale: 1;
+  }
+}
