@@ -1,0 +1,190 @@
+<!doctype html>
+<!--
+  Cena em canvas, no estilo dos vídeos de awesome-opus5-5-videos: tudo é código, e o
+  tempo vem de requestAnimationFrame e performance.now. O render troca esses relógios por um
+  relógio virtual, então a cena sai quadro a quadro. Números são os dados de demonstração do Mappe.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      @font-face {
+        font-family: Display;
+        src: url(../../public/assets/fonts/mona-sans-latin-standard.woff2);
+        font-weight: 200 900;
+        font-stretch: 75% 125%;
+      }
+      @font-face {
+        font-family: Body;
+        src: url(../../public/assets/fonts/figtree-latin-wght.woff2);
+        font-weight: 300 900;
+      }
+      html,
+      body {
+        margin: 0;
+        overflow: hidden;
+        background: var(--film-light, #f1f1f3);
+      }
+      canvas {
+        display: block;
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="c"></canvas>
+    <script>
+      const F = window.FILM ?? {
+        W: 1280,
+        H: 720,
+        theme: { light: "#f1f1f3", ink: "#18181b", accent: "#4b37d1" },
+      };
+      const { W, H, theme } = F;
+      const c = document.getElementById("c");
+      c.width = W;
+      c.height = H;
+      const g = c.getContext("2d");
+
+      // Colunas com as cores de status do próprio Mappe
+      const COLS = [
+        { label: "Waiting", n: 3, color: theme.accent },
+        { label: "No reply", n: 3, color: "#c9a45c" },
+        { label: "Rejected", n: 7, color: "#c98577" },
+        { label: "Closed by me", n: 1, color: "#a1a1aa" },
+      ];
+      const R = H * 0.018;
+      const colX = (i) => W * 0.36 + i * W * 0.155;
+      const baseY = H * 0.74;
+
+      // Cada candidatura sai do ponto de envio e cai na coluna dela, uma atrás da outra
+      const dots = [];
+      let k = 0;
+      const order = [2, 0, 2, 1, 2, 3, 0, 2, 1, 2, 0, 2, 1, 2];
+      const filled = COLS.map(() => 0);
+      for (const col of order) {
+        const slot = filled[col]++;
+        dots.push({ col, slot, t0: 700 + k * 210 });
+        k++;
+      }
+      const FLY = 900;
+      const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+      const out = (t) => 1 - Math.pow(1 - t, 3);
+
+      function text(str, x, y, font, color, align = "left", alpha = 1) {
+        g.globalAlpha = alpha;
+        g.font = font;
+        g.fillStyle = color;
+        g.textAlign = align;
+        g.textBaseline = "alphabetic";
+        g.fillText(str, x, y);
+        g.globalAlpha = 1;
+      }
+
+      function frame(now) {
+        g.fillStyle = theme.light;
+        g.fillRect(0, 0, W, H);
+
+        // Título
+        const a = Math.min(1, now / 500);
+        text(
+          "WHERE EVERY APPLICATION STANDS",
+          W * 0.06,
+          H * 0.2,
+          `600 ${H * 0.019}px Body`,
+          theme.ink,
+          "left",
+          0.7 * a,
+        );
+        text("14 sent.", W * 0.06, H * 0.3, `800 ${H * 0.072}px Display`, theme.ink, "left", a);
+        const b = Math.min(1, Math.max(0, (now - 3900) / 500));
+        text(
+          "1 interview.",
+          W * 0.06,
+          H * 0.4,
+          `800 ${H * 0.072}px Display`,
+          theme.accent,
+          "left",
+          b,
+        );
+
+        // Ponto de envio
+        const sx = W * 0.2,
+          sy = H * 0.62;
+        g.globalAlpha = a;
+        g.strokeStyle = theme.ink;
+        g.lineWidth = 2;
+        g.beginPath();
+        g.arc(sx, sy, R * 1.9, 0, Math.PI * 2);
+        g.stroke();
+        g.globalAlpha = 1;
+        text("Sent", sx, sy + R * 4.2, `600 ${H * 0.024}px Body`, theme.ink, "center", 0.7 * a);
+
+        // Colunas e contadores
+        COLS.forEach((col, i) => {
+          const x = colX(i);
+          const landed = dots.filter((d) => d.col === i && now >= d.t0 + FLY).length;
+          g.globalAlpha = a * 0.25;
+          g.fillStyle = col.color;
+          g.fillRect(x - R * 2, baseY + R * 1.6, R * 4, 3);
+          g.globalAlpha = 1;
+          text(
+            String(landed),
+            x,
+            baseY + R * 5.4,
+            `800 ${H * 0.05}px Display`,
+            theme.ink,
+            "center",
+            a,
+          );
+          text(
+            col.label,
+            x,
+            baseY + R * 7.4,
+            `600 ${H * 0.022}px Body`,
+            theme.ink,
+            "center",
+            0.7 * a,
+          );
+        });
+
+        // Candidaturas em voo
+        for (const d of dots) {
+          const p = (now - d.t0) / FLY;
+          if (p < 0) continue;
+          const tx = colX(d.col),
+            ty = baseY - d.slot * R * 2.5;
+          const q = ease(Math.min(1, p));
+          const x = sx + (tx - sx) * q;
+          const arc = Math.sin(Math.PI * Math.min(1, p)) * H * 0.16;
+          const y = sy + (ty - sy) * q - arc;
+          const pop = p < 1 ? 1 : 1 + 0.35 * Math.max(0, 1 - (p - 1) * 6) * Math.sin((p - 1) * 30);
+          g.fillStyle = COLS[d.col].color;
+          g.beginPath();
+          g.arc(x, y, R * pop, 0, Math.PI * 2);
+          g.fill();
+        }
+
+        // A entrevista: um anel pulsa em volta da primeira candidatura que esperava
+        if (now > 3900) {
+          const first = dots.find((d) => d.col === 0);
+          const x = colX(0),
+            y = baseY - first.slot * R * 2.5;
+          const t = ((now - 3900) % 1400) / 1400;
+          g.strokeStyle = theme.accent;
+          g.lineWidth = 3;
+          g.globalAlpha = 1 - t;
+          g.beginPath();
+          g.arc(x, y, R * (1.3 + out(t) * 2.2), 0, Math.PI * 2);
+          g.stroke();
+          g.globalAlpha = 1;
+        }
+
+        requestAnimationFrame(frame);
+      }
+      // Canvas não pede fonte sozinho: carrega antes e avisa o render em window.__ready.
+      window.__ready = Promise.all([
+        document.fonts.load(`800 ${H * 0.07}px Display`),
+        document.fonts.load(`600 ${H * 0.02}px Body`),
+      ]).then(() => requestAnimationFrame(frame));
+    </script>
+  </body>
+</html>

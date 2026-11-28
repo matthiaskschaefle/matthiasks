@@ -1,0 +1,144 @@
+{
+  "size": [1280, 720],
+  "theme": {
+    "light": "#f3f1e5",
+    "ink": "#1c2a1f",
+    "dark": "#122218",
+    "darkTop": "#2b4a32",
+    "onDark": "#ffffff",
+    "accent": "#2f6b3c",
+    "highlightDark": "#9fd3a6"
+  },
+  "poster": {
+    "scene": 2,
+    "at": 0.6
+  },
+  "scenes": [
+    {
+      "type": "kinetic",
+      "dark": true,
+      "duration": 3.6,
+      "eyebrow": "Marcelo Gramas, client project, 2026",
+      "lines": ["30 years of gardens.", "*No website.*"],
+      "caption": "Marcelo Gramas, client project, 2026. 30 years of gardens. No website."
+    },
+    {
+      "type": "statement",
+      "duration": 3.4,
+      "eyebrow": "Before any pixel",
+      "text": "4 client interviews.\n3 kinds of buyer.",
+      "sub": "One ask: show real work.",
+      "caption": "Before any pixel: 4 client interviews, 3 kinds of buyer. One ask: show real work."
+    },
+    {
+      "type": "shot",
+      "duration": 4.4,
+      "eyebrow": "marcelogramas.com.br",
+      "text": "Live since\nOctober 2026.",
+      "sub": "The cover is an AI visualization, labeled on the site.",
+      "shots": {
+        "src": "home.jpg",
+        "url": "marcelogramas.com.br"
+      },
+      "caption": "marcelogramas.com.br, live since October 2026. The cover image is an AI visualization, labeled on the site."
+    },
+    {
+      "type": "zoom",
+      "duration": 6,
+      "src": "proof.jpg",
+      "url": "marcelogramas.com.br",
+      "focus": [
+        {
+          "x": 0.12,
+          "y": 0.17,
+          "w": 0.76,
+          "h": 0.13,
+          "label": "Facts a client can check"
+        },
+        {
+          "x": 0.12,
+          "y": 0.35,
+          "w": 0.66,
+          "h": 0.42,
+          "label": "Named public works. No star ratings."
+        }
+      ],
+      "caption": "Proof first. Facts a client can check: since 1996, own team, named sod producer, area served. Named public works, no star ratings."
+    },
+    {
+      "type": "shot",
+      "duration": 3.8,
+      "eyebrow": "Services",
+      "text": "Every service,\na real job.",
+      "shots": {
+        "src": "services.jpg",
+        "url": "marcelogramas.com.br"
+      },
+      "caption": "Services. Every service shows a real job, with a captioned photo."
+    },
+    {
+      "type": "shot",
+      "duration": 3.4,
+      "eyebrow": "From the team's own record",
+      "text": "Real before\nand after.",
+      "shots": [
+        {
+          "src": "backyard-before.jpg",
+          "frame": "plain",
+          "style": "max-height:440px"
+        },
+        {
+          "src": "backyard-after.jpg",
+          "frame": "plain",
+          "style": "max-height:440px"
+        }
+      ],
+      "caption": "From the team's own record: a walled backyard of bare earth, then covered in sod."
+    },
+    {
+      "type": "shot",
+      "duration": 4.6,
+      "eyebrow": "The quote form",
+      "text": "5 questions.\nThe message\nwrites itself.",
+      "sub": "Then WhatsApp opens with it ready.",
+      "shots": [
+        {
+          "src": "quote-1.jpg",
+          "frame": "phone",
+          "style": "width:220px"
+        },
+        {
+          "src": "quote-2.jpg",
+          "frame": "phone",
+          "style": "width:220px"
+        }
+      ],
+      "caption": "The quote form: 5 questions, then the message writes itself and WhatsApp opens with it ready.\n[Interface in Portuguese.]"
+    },
+    {
+      "type": "numbers",
+      "dark": true,
+      "duration": 4,
+      "eyebrow": "First month live",
+      "items": [
+        {
+          "value": 8,
+          "label": "contacts through the site"
+        },
+        {
+          "value": 5,
+          "label": "became new jobs"
+        }
+      ],
+      "caption": "First month live: 8 contacts through the site. 5 became new jobs."
+    },
+    {
+      "type": "end",
+      "duration": 3.4,
+      "logo": "logo.png",
+      "text": "Garden and landscaping,\nMinas Gerais, Brazil.",
+      "sub": "Research and design, 2026",
+      "caption": "Marcelo Gramas. Garden and landscaping, Minas Gerais, Brazil. Research and design, 2026."
+    }
+  ]
+}

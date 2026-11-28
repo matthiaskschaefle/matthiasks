@@ -1,0 +1,50 @@
+{
+  "size": [1120, 630],
+  "endframe": true,
+  "poster": {
+    "scene": 0,
+    "at": 0.95
+  },
+  "file": "artesano-short",
+  "theme": {
+    "light": "#f7f7f7",
+    "ink": "#3d2b29",
+    "dark": "#2e201e",
+    "darkTop": "#4a3633",
+    "onDark": "#ffffff",
+    "accent": "#3d2b29"
+  },
+  "scenes": [
+    {
+      "type": "numbers",
+      "dark": true,
+      "duration": 3.2,
+      "eyebrow": "Artesano Cafeteria, brand identity",
+      "items": [
+        {
+          "text": "1 day",
+          "label": "from brief to approval"
+        },
+        {
+          "value": 4,
+          "label": "logo files"
+        },
+        {
+          "value": 2,
+          "label": "brand colors"
+        }
+      ]
+    },
+    {
+      "type": "shot",
+      "duration": 3.8,
+      "eyebrow": "From a blurry JPG",
+      "text": "To a mark\nready for print.",
+      "shots": {
+        "src": "../../public/assets/portfolio/2026/10/artesano/mockup-copos.webp",
+        "frame": "plain"
+      }
+    }
+  ],
+  "captions": false
+}

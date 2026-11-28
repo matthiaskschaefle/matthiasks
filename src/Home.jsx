@@ -25,7 +25,7 @@ const WORK = [
     result: "8 contacts and 5 new jobs in its first month, 4 client interviews",
     imageSrc: "/assets/portfolio/2026/10/marcelo-gramas/mockup.webp",
     imageAlt:
-      "Clip from the Marcelo Gramas case film: the live site on desktop and phone, then 8 contacts and 5 new jobs in the first month",
+      "Short film: 8 contacts and 5 new jobs in the first month, then the live Marcelo Gramas site",
     video: {
       sources: [{ src: "/media/marcelo-short.mp4", type: "video/mp4" }],
       poster: "/media/marcelo-short-poster.jpg",
@@ -42,7 +42,7 @@ const WORK = [
     result: "7 to 8s faster per stop, 2 fewer taps, 92% to 98% record compliance",
     imageSrc: "/assets/portfolio/2026/03/Mockup-Hero-scaled.png",
     imageAlt:
-      "Clip from the Delivery case film, with invented data: a dark photo is flagged at capture, and Deliver unlocks after two valid photos",
+      "Short film: 7 to 8 seconds faster per stop and 98% record compliance, then the redesigned flow with invented data, where a dark photo is flagged and Deliver unlocks after two valid photos",
     video: {
       sources: [{ src: "/media/delivery-short.mp4", type: "video/mp4" }],
       poster: "/media/delivery-short-poster.jpg",
@@ -59,7 +59,7 @@ const WORK = [
     result: "Daily AI job search, 3 inbox checks a day, 16 automated tests",
     imageSrc: "/assets/portfolio/2026/11/mappe/painel.webp",
     imageAlt:
-      "Clip from the Mappe case film, with demo data: a cursor snoozes a late follow-up and filters the list by status",
+      "Short film: daily AI job search, 3 inbox checks a day, 16 automated tests, then pieces of the Mappe interface with demo data",
     video: {
       sources: [{ src: "/media/mappe-short.mp4", type: "video/mp4" }],
       poster: "/media/mappe-short-poster.jpg",
@@ -75,7 +75,13 @@ const WORK = [
       "A new café's logo lived in a blurry image. I rebuilt it as a print-ready mark with a 14-page brand guide.",
     result: "Approved the day after the brief, 4 logo files, 2-color system",
     imageSrc: "/assets/portfolio/2026/10/artesano/mockup-copos.webp",
-    imageAlt: "AI mockup of two takeaway cups with the new Artesano Cafeteria logo",
+    imageAlt:
+      "Short film: from brief to approval in 1 day, 4 logo files, 2 brand colors, then the Artesano logo on takeaway cups (AI mockup)",
+    video: {
+      sources: [{ src: "/media/artesano-short.mp4", type: "video/mp4" }],
+      poster: "/media/artesano-short-poster.jpg",
+      endFrame: "/media/artesano-short-endframe.jpg",
+    },
   },
   {
     href: "/doctor",
@@ -84,7 +90,13 @@ const WORK = [
     description: "Patients could not find procedures, prices, or insurance before booking.",
     result: "Logo and palette still in use",
     imageSrc: "/assets/portfolio/2025/11/mockup-helio.png",
-    imageAlt: "The redesigned Dr. Hélio homepage on desktop and mobile",
+    imageAlt:
+      "Short film: the logo and palette are still in use, then two screens of the Dr. Hélio site on mobile",
+    video: {
+      sources: [{ src: "/media/doctor-short.mp4", type: "video/mp4" }],
+      poster: "/media/doctor-short-poster.jpg",
+      endFrame: "/media/doctor-short-endframe.jpg",
+    },
   },
   {
     href: "/duopet",
@@ -93,7 +105,13 @@ const WORK = [
     description: "Course prototype for booking vet visits without waiting on WhatsApp.",
     result: "164 survey responses, 2 usability-testing rounds",
     imageSrc: "/assets/portfolio/2024/05/iPhone-12-Pro.png",
-    imageAlt: "DuoPet prototype mockup",
+    imageAlt:
+      "Short film: 164 survey responses and 2 usability-testing rounds, then two DuoPet prototype screens",
+    video: {
+      sources: [{ src: "/media/duopet-short.mp4", type: "video/mp4" }],
+      poster: "/media/duopet-short-poster.jpg",
+      endFrame: "/media/duopet-short-endframe.jpg",
+    },
   },
 ];
 

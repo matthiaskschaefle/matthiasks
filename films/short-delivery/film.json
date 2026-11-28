@@ -1,0 +1,70 @@
+{
+  "size": [1120, 630],
+  "endframe": true,
+  "poster": {
+    "scene": 0,
+    "at": 0.95
+  },
+  "file": "delivery-short",
+  "theme": {
+    "light": "#eef1f6",
+    "ink": "#16181d",
+    "dark": "#0d1630",
+    "darkTop": "#1e3a8a",
+    "onDark": "#ffffff",
+    "accent": "#2563eb"
+  },
+  "scenes": [
+    {
+      "type": "numbers",
+      "dark": true,
+      "duration": 3.4,
+      "eyebrow": "Delivery app, pilot with 12 drivers",
+      "items": [
+        {
+          "text": "7 to 8",
+          "label": "seconds faster per stop"
+        },
+        {
+          "value": 98,
+          "suffix": "%",
+          "label": "record compliance, up from 92%"
+        }
+      ]
+    },
+    {
+      "type": "demo",
+      "url": "../delivery/prototype.html#photos",
+      "viewport": [1024, 576],
+      "pointer": "touch",
+      "settle": 700,
+      "steps": [
+        {
+          "click": "#slot-1",
+          "seconds": 0.5,
+          "settle": 300,
+          "hold": 0.6
+        },
+        {
+          "click": "#slot-2",
+          "seconds": 0.4,
+          "settle": 300,
+          "hold": 0.9
+        },
+        {
+          "click": "#slot-2",
+          "seconds": 0.3,
+          "settle": 300,
+          "hold": 0.5
+        },
+        {
+          "click": "#btn-submit",
+          "seconds": 0.4,
+          "settle": 400,
+          "hold": 1.1
+        }
+      ]
+    }
+  ],
+  "captions": false
+}

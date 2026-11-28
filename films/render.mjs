@@ -143,7 +143,150 @@ function end(s) {
     </section>`;
 }
 
-const TYPES = { statement, shot, numbers, end };
+// ── Cenas novas, tiradas das técnicas mais repetidas em awesome-opus5-5-videos ──
+// (tipografia cinética, câmera dentro da UI, peças de UI em profundidade, HTML livre)
+
+// Uma palavra entre *asteriscos* vira destaque.
+const words = (text, at, step = 90) => {
+  let inEm = false;
+  return String(text)
+    .split(/\s+/)
+    .filter(Boolean)
+    .map((w, i) => {
+      if (w.startsWith("*")) inEm = true;
+      const em = inEm;
+      if (/\*[.,!?:;]*$/.test(w)) inEm = false;
+      return `<span class="kin-word${em ? " kin-em" : ""}" style="--d:${Math.round(at + i * step)}ms">${esc(w.replace(/\*/g, ""))}</span>`;
+    })
+    .join(" ");
+};
+
+function kinetic(s) {
+  const n = s.lines.length;
+  const gap = (s.duration - 1.4) / Math.max(1, n);
+  const at = s.lines.map((l, i) => (typeof l === "object" && l.at != null ? l.at : 0.25 + i * gap));
+  at.push(s.duration);
+  return `
+    <section class="scene ${s.dark ? "dark" : "light"} kinetic">
+      ${s.eyebrow ? `<p class="eyebrow in" style="--d:0ms">${esc(s.eyebrow)}</p>` : ""}
+      <div class="kin-stack">
+        ${s.lines
+          .map((l, i) => {
+            const text = typeof l === "string" ? l : l.text;
+            const dim = s.dim !== false && i < n - 1;
+            return `<span class="kin-line${i === n - 1 ? " kin-last" : ""}${dim ? " kin-dim" : ""}" style="--dd:${Math.round(at[i + 1] * 1000)}ms;--ld:${Math.round(at[i] * 1000)}ms">${words(text, at[i] * 1000)}</span>`;
+          })
+          .join("")}
+      </div>
+      ${s.sub ? `<p class="sub in" style="--d:${Math.round((at[n - 1] + 0.7) * 1000)}ms">${esc(s.sub)}</p>` : ""}
+    </section>`;
+}
+
+// Câmera que entra na tela: cada foco é um retângulo em frações da imagem (0 a 1).
+function zoom(s) {
+  const frame = s.frame ?? "browser";
+  const img = `<img id="zimg" src="${asset(s.src)}" alt="">`;
+  const rings = s.focus
+    .map(
+      (f, i) =>
+        `<i class="zring" data-i="${i}" style="left:${f.x * 100}%;top:${f.y * 100}%;width:${f.w * 100}%;height:${f.h * 100}%"></i>`,
+    )
+    .join("");
+  const inner =
+    frame === "plain"
+      ? `<div class="zframe plain-frame">${img}${rings}</div>`
+      : `<div class="zframe browser"><div class="browser-bar"><i></i><i></i><i></i>${s.url ? `<span>${esc(s.url)}</span>` : ""}</div><div class="zview">${img}${rings}</div></div>`;
+  return `
+    <section class="scene ${s.dark ? "dark" : "light"} zoom">
+      <div class="cam">${inner}</div>
+      <div class="zlabels">${s.focus.map((f, i) => (f.label ? `<p class="zlabel" data-i="${i}">${esc(f.label)}</p>` : "")).join("")}</div>
+    </section>
+    <script>
+    window.__setup = async () => {
+      const img = document.getElementById("zimg");
+      await img.decode().catch(() => {});
+      const W = ${W}, H = ${H}, D = ${Math.round(s.duration * 1000)};
+      const focus = ${JSON.stringify(s.focus.map((f, i) => ({ ...f, at: Math.round((f.at ?? 0.6 + i * ((s.duration - 1.2) / s.focus.length)) * 1000) })))};
+      const view = document.querySelector(".zview") ?? document.querySelector(".zframe");
+      const box = view.getBoundingClientRect();
+      const cam = document.querySelector(".cam");
+      const tf = (f) => {
+        if (!f) return "translate(0px,0px) scale(1)";
+        const rw = f.w * box.width, rh = f.h * box.height;
+        const cx = box.left + (f.x + f.w / 2) * box.width, cy = box.top + (f.y + f.h / 2) * box.height;
+        const k = Math.min((W * 0.74) / rw, (H * 0.62) / rh, ${s.maxScale ?? 2});
+        return { k, t: \`translate(\${W / 2 - k * cx}px,\${H * 0.46 - k * cy}px) scale(\${k})\` };
+      };
+      const MOVE = 900, ease = "cubic-bezier(.65,0,.35,1)";
+      const frames = [{ offset: 0, transform: "translate(0px,0px) scale(1)", easing: ease }];
+      let last = "translate(0px,0px) scale(1)";
+      focus.forEach((f, i) => {
+        const { k, t } = tf(f);
+        frames.push({ offset: Math.min(1, f.at / D), transform: last, easing: ease });
+        frames.push({ offset: Math.min(1, (f.at + MOVE) / D), transform: t, easing: ease });
+        last = t;
+        const ring = document.querySelector('.zring[data-i="' + i + '"]');
+        ring.style.borderWidth = 3 / k + "px";
+        ring.style.borderRadius = 10 / k + "px";
+        const end = i < focus.length - 1 ? focus[i + 1].at : D;
+        const show = [{ opacity: 0, offset: 0 }, { opacity: 0, offset: (f.at + MOVE * 0.7) / D }, { opacity: 1, offset: (f.at + MOVE) / D }, { opacity: 1, offset: Math.max((f.at + MOVE) / D, (end - 150) / D) }, { opacity: 0, offset: Math.min(1, end / D) }];
+        if (show[4].offset >= 1) show.splice(4, 1);
+        ring.animate(show, { duration: D, fill: "both" });
+        const label = document.querySelector('.zlabel[data-i="' + i + '"]');
+        if (label) label.animate(show.map((x) => ({ ...x, transform: "translateY(" + (x.opacity ? 0 : 10) + "px)" })), { duration: D, fill: "both" });
+      });
+      ${s.out ? `frames.push({ offset: Math.max(frames[frames.length - 1].offset, (D - 1100) / D), transform: last, easing: ease }, { offset: Math.max(frames[frames.length - 1].offset, (D - 200) / D), transform: "translate(0px,0px) scale(1)" });` : ""}
+      frames.push({ offset: 1, transform: frames[frames.length - 1].transform });
+      cam.animate(frames, { duration: D, fill: "both" });
+    };
+    </script>`;
+}
+
+// Recortes da interface flutuando em profundidade, com a câmera se movendo devagar.
+function fragments(s) {
+  const pieces = s.pieces
+    .map((p, i) => {
+      const left = p.left ?? 8 + (i % 3) * 30;
+      const top = p.top ?? 14 + Math.floor(i / 3) * 42;
+      const z = p.z ?? (i % 2 ? -140 : 70);
+      const width = (p.size ?? 0.3) * W;
+      const src = asset(p.src ?? s.src);
+      return `<div class="frag" data-src="${src}" data-crop="${p.x},${p.y},${p.w},${p.h}"
+        style="left:${left}%;top:${top}%;width:${width}px;--z:${z}px;--r:${p.rot ?? (i % 2 ? 3 : -2)}deg;--d:${300 + i * 220}ms"></div>`;
+    })
+    .join("");
+  return `
+    <section class="scene ${s.dark ? "dark" : "light"} fragments">
+      <div class="space"><div class="rig">${pieces}</div></div>
+      <div class="frag-copy">
+        ${s.eyebrow ? `<p class="eyebrow in" style="--d:0ms">${esc(s.eyebrow)}</p>` : ""}
+        ${s.text ? `<h2 class="mid">${lines(s.text)}</h2>` : ""}
+      </div>
+    </section>
+    <script>
+    window.__setup = async () => {
+      const cache = {};
+      for (const el of document.querySelectorAll(".frag")) {
+        const src = el.dataset.src;
+        if (!cache[src]) { const im = new Image(); im.src = src; await im.decode().catch(() => {}); cache[src] = im; }
+        const im = cache[src];
+        const [x, y, w, h] = el.dataset.crop.split(",").map(Number);
+        el.style.aspectRatio = (w * im.naturalWidth) / (h * im.naturalHeight);
+        el.style.backgroundImage = "url(" + src + ")";
+        el.style.backgroundSize = (100 / w) + "% auto";
+        el.style.backgroundPosition = (w < 1 ? (x / (1 - w)) * 100 : 0) + "% " + (h < 1 ? (y / (1 - h)) * 100 : 0) + "%";
+      }
+    };
+    </script>`;
+}
+
+// HTML livre: um arquivo da pasta do filme, como os que os prompts do repo geram.
+// O relógio virtual faz requestAnimationFrame, setTimeout, GSAP e canvas andarem quadro a quadro.
+function html() {
+  return "";
+}
+
+const TYPES = { statement, shot, numbers, end, kinetic, zoom, fragments, html };
 
 function page(scene) {
   const t = film.theme;
@@ -196,6 +339,32 @@ body{font-family:Body,sans-serif;-webkit-font-smoothing:antialiased}
 @keyframes count{from{--n:0}to{--n:var(--to)}}
 .end{align-items:flex-start}
 .end .eyebrow{margin:${H * 0.035}px 0 0}
+.kinetic{align-items:flex-start}
+.kin-line{display:block;font:800 ${H * 0.104}px/1.04 Display;font-stretch:112.5%;letter-spacing:-.028em;animation-delay:var(--dd)}
+.kin-dim{animation:kdim 600ms cubic-bezier(.22,1,.36,1) both;animation-delay:var(--dd)}
+.kin-word{display:inline-block;animation:kword 620ms cubic-bezier(.22,1,.36,1) both;animation-delay:var(--d)}
+.kin-last .kin-word{animation-name:kpunch;animation-duration:760ms}
+.kin-em{color:${t.highlight ?? t.accent}}
+.dark .kin-em{color:${t.highlightDark ?? `color-mix(in srgb, ${t.accent} 45%, white)`}}
+@keyframes kword{from{opacity:0;transform:translateY(.42em);filter:blur(10px)}}
+@keyframes kpunch{0%{opacity:0;transform:translateY(.3em) scale(.86);filter:blur(12px)}70%{transform:scale(1.03);filter:blur(0)}100%{transform:none}}
+@keyframes kdim{to{opacity:.24}}
+.zoom{padding:0;overflow:hidden}
+.cam{position:absolute;inset:0;transform-origin:0 0;display:flex;align-items:center;justify-content:center}
+.zframe.browser{width:${W * 0.72}px;border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 30px 60px -20px rgba(20,18,40,.35),0 0 0 1px rgba(20,18,40,.06)}
+.zview,.plain-frame{position:relative}
+.zview img,.plain-frame img{display:block;width:100%}
+.plain-frame{width:${W * 0.72}px;border-radius:12px;overflow:hidden;box-shadow:0 30px 60px -24px rgba(20,18,40,.35)}
+.zring{position:absolute;border:3px solid ${t.accent};box-shadow:0 0 0 9999px rgba(15,12,40,.16);opacity:0;pointer-events:none}
+.zlabels{position:absolute;left:${W * 0.06}px;bottom:${H * 0.08}px}
+.zlabel{position:absolute;left:0;bottom:0;white-space:nowrap;opacity:0;font:700 ${H * 0.034}px/1.2 Display;font-stretch:112.5%;background:${t.ink};color:#fff;padding:${H * 0.016}px ${H * 0.026}px;border-radius:${H * 0.02}px;box-shadow:0 18px 40px -16px rgba(0,0,0,.4)}
+.fragments{padding:0;overflow:hidden}
+.space{position:absolute;inset:0;perspective:${W * 1.1}px;perspective-origin:50% 40%}
+.rig{position:absolute;inset:-4% 0 0 36%;transform-style:preserve-3d;animation:rig ${Math.round((scene.duration ?? 6) * 1000)}ms linear both}
+.frag{position:absolute;border-radius:14px;background-color:#fff;background-repeat:no-repeat;box-shadow:0 40px 70px -30px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.08);transform:translateZ(var(--z)) rotate(var(--r));animation:fragin 1100ms cubic-bezier(.22,1,.36,1) both;animation-delay:var(--d)}
+@keyframes fragin{from{opacity:0;transform:translateZ(calc(var(--z) - 520px)) translateY(60px) rotate(var(--r))}}
+@keyframes rig{from{transform:rotateX(16deg) rotateY(-20deg) translateZ(-80px)}to{transform:rotateX(9deg) rotateY(-8deg) translateZ(40px)}}
+.frag-copy{position:absolute;left:${W * 0.06}px;top:${H * 0.12}px;max-width:${W * 0.32}px;z-index:2}
 ${film.css ?? ""}
 </style></head><body>${TYPES[scene.type](scene)}</body></html>`;
 }
@@ -406,13 +575,52 @@ function run(bin, argv, input) {
   });
 }
 
-async function seek(pageObj, ms) {
-  await pageObj.evaluate((t) => {
+// Relógio virtual. Toda página de cena (menos as demo, que gravam o app em tempo real) roda
+// com o tempo parado: performance.now, Date.now, requestAnimationFrame, setTimeout e
+// setInterval só andam quando o render pede o próximo quadro. Assim canvas, GSAP e qualquer
+// HTML gerado por prompt saem quadro a quadro, sem pular nem engasgar.
+const CLOCK = `(() => {
+  let now = 0;
+  const epoch = Date.now();
+  const rafs = new Map();
+  let rafId = 0, timerId = 0, timers = [];
+  const born = new WeakMap();
+  performance.now = () => now;
+  Date.now = () => epoch + now;
+  window.requestAnimationFrame = (cb) => (rafs.set(++rafId, cb), rafId);
+  window.cancelAnimationFrame = (id) => rafs.delete(id);
+  window.setTimeout = (cb, ms = 0, ...a) => (timers.push({ id: ++timerId, at: now + Math.max(0, +ms || 0), cb, a }), timerId);
+  window.setInterval = (cb, ms = 0, ...a) => {
+    const id = ++timerId, every = Math.max(1, +ms || 0);
+    const tick = () => { cb(...a); timers.push({ id, at: now + every, cb: tick, a: [] }); };
+    timers.push({ id, at: now + every, cb: tick, a: [] });
+    return id;
+  };
+  window.clearTimeout = window.clearInterval = (id) => { timers = timers.filter((x) => x.id !== id); };
+  const mark = () => { for (const a of document.getAnimations()) if (!born.has(a)) born.set(a, now); };
+  window.__seek = (t) => {
+    mark();
+    while (now < t) {
+      now = Math.min(t, now + 1000 / 60);
+      timers.sort((x, y) => x.at - y.at);
+      while (timers.length && timers[0].at <= now) {
+        const x = timers.shift();
+        try { typeof x.cb === "function" && x.cb(...x.a); } catch (e) { console.error(e); }
+      }
+      const cbs = [...rafs.values()];
+      rafs.clear();
+      for (const cb of cbs) { try { cb(now); } catch (e) { console.error(e); } }
+      mark();
+    }
     for (const a of document.getAnimations()) {
       a.pause();
-      a.currentTime = t;
+      a.currentTime = Math.max(0, t - (born.get(a) ?? 0));
     }
-  }, ms);
+  };
+})();`;
+
+async function seek(pageObj, ms) {
+  await pageObj.evaluate((t) => window.__seek(t), ms);
 }
 
 const ffmpeg = await ffmpegPath();
@@ -422,6 +630,7 @@ const browser = await chromium.launch({
 });
 const ctx = await browser.newContext({ viewport: { width: W, height: H }, deviceScaleFactor: 1 });
 const tab = await ctx.newPage();
+await tab.addInitScript(CLOCK);
 
 const parts = [];
 let clock = 0;
@@ -493,9 +702,24 @@ try {
     if (onlyScene !== null && onlyScene !== index) continue;
 
     const htmlPath = join(workDir, `scene-${index}.html`);
-    writeFileSync(htmlPath, page(scene));
+    if (scene.type === "html") {
+      // O arquivo ganha <base> (para achar os próprios assets) e o tema do filme em
+      // variáveis CSS e em window.FILM, para o HTML gerado por prompt herdar a marca.
+      const t = film.theme;
+      const head = `<base href="${fileUrl(filmDir)}/"><script>window.FILM=${JSON.stringify({ W, H, duration: scene.duration, theme: t, params: scene.params ?? {} })}</script><style>:root{--film-light:${t.light};--film-ink:${t.ink};--film-dark:${t.dark};--film-dark-top:${t.darkTop};--film-on-dark:${t.onDark};--film-accent:${t.accent}}</style>`;
+      const src = readFileSync(join(filmDir, scene.file), "utf8");
+      writeFileSync(
+        htmlPath,
+        /<head[^>]*>/i.test(src) ? src.replace(/<head[^>]*>/i, (m) => m + head) : head + src,
+      );
+    } else {
+      writeFileSync(htmlPath, page(scene));
+    }
     await tab.goto(fileUrl(htmlPath), { waitUntil: "load" });
     await tab.evaluate(() => document.fonts.ready);
+    await tab.evaluate(() => (window.__setup ? window.__setup() : null));
+    // Um HTML livre pode prometer que está pronto (fontes do canvas, imagens) em window.__ready.
+    await tab.evaluate(() => window.__ready ?? null);
 
     if (stillsOnly) {
       for (const at of [0.35, 0.7, 0.98]) {
@@ -556,8 +780,12 @@ try {
   if (!stillsOnly && onlyScene === null) {
     const list = join(workDir, "list.txt");
     writeFileSync(list, parts.map((p) => `file '${p.replace(/\\/g, "/")}'`).join("\n"));
-    const media = join(root, "public", "media");
-    const finalTmp = join(media, `${name}-film.tmp.mp4`);
+    // "output" no film.json manda o filme para outra pasta (um teste, por exemplo).
+    const media = film.output ? join(root, film.output) : join(root, "public", "media");
+    mkdirSync(media, { recursive: true });
+    // "file" no film.json troca o nome de saída (os curtos da home são <case>-short).
+    const base = film.file ?? `${name}-film`;
+    const finalTmp = join(media, `${base}.tmp.mp4`);
     await run(ffmpeg, [
       "-y",
       "-f",
@@ -572,16 +800,18 @@ try {
       "+faststart",
       finalTmp,
     ]);
-    renameSync(finalTmp, join(media, `${name}-film.mp4`));
+    renameSync(finalTmp, join(media, `${base}.mp4`));
 
     const stamp = (s) => {
       const m = Math.floor(s / 60);
       return `${String(m).padStart(2, "0")}:${(s - m * 60).toFixed(3).padStart(6, "0")}`;
     };
-    writeFileSync(
-      join(media, `${name}-film.en.vtt`),
-      `WEBVTT\n\n${cues.map((c) => `${stamp(c.start)} --> ${stamp(c.end)}\n${c.text}`).join("\n\n")}\n`,
-    );
+    // Os curtos da home não têm legenda ("captions": false): são mudos e sem fala.
+    if (film.captions !== false)
+      writeFileSync(
+        join(media, `${base}.en.vtt`),
+        `WEBVTT\n\n${cues.map((c) => `${stamp(c.start)} --> ${stamp(c.end)}\n${c.text}`).join("\n\n")}\n`,
+      );
     const poster = film.poster ?? { scene: 1, at: 0.9 };
     const posterAt =
       cues[poster.scene].start + (cues[poster.scene].end - cues[poster.scene].start) * poster.at;
@@ -590,15 +820,30 @@ try {
       "-ss",
       String(posterAt),
       "-i",
-      join(media, `${name}-film.mp4`),
+      join(media, `${base}.mp4`),
       "-frames:v",
       "1",
       "-q:v",
       "3",
-      join(media, `${name}-film-poster.jpg`),
+      join(media, `${base}-poster.jpg`),
     ]);
+    // "endframe": true grava também o último quadro (os cards da home usam).
+    if (film.endframe) {
+      await run(ffmpeg, [
+        "-y",
+        "-sseof",
+        "-0.1",
+        "-i",
+        join(media, `${base}.mp4`),
+        "-frames:v",
+        "1",
+        "-q:v",
+        "3",
+        join(media, `${base}-endframe.jpg`),
+      ]);
+    }
     rmSync(workDir, { recursive: true, force: true });
-    console.log(`pronto: public/media/${name}-film.mp4 (${clock.toFixed(1)}s)`);
+    console.log(`pronto: ${film.output ?? "public/media"}/${base}.mp4 (${clock.toFixed(1)}s)`);
   }
 } finally {
   await browser.close();
