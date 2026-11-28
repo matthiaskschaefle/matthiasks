@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { registerFocus } from "../lib/focusMotion.js";
 
 /**
  * Vídeo curto que se comporta como uma animação: mudo, em loop, sem controles
@@ -21,24 +22,27 @@ export default function AmbientVideo({ sources, poster, alt, className = "" }) {
     if (still) return undefined;
     const video = ref.current;
     if (!video) return undefined;
-    let inView = false;
+    let focused = false;
     const play = () => {
       const attempt = video.play();
       if (attempt?.catch) attempt.catch(() => {});
     };
-    const io = new IntersectionObserver(
-      ([entry]) => {
-        inView = entry.isIntersecting;
-        if (inView) play();
-        else video.pause();
+    // Só toca quando é o foco da tela: um vídeo por vez.
+    const unregister = registerFocus(
+      video,
+      () => {
+        focused = true;
+        play();
       },
-      { threshold: 0.35 },
+      () => {
+        focused = false;
+        video.pause();
+      },
     );
-    io.observe(video);
-    const retry = () => inView && video.paused && play();
+    const retry = () => focused && video.paused && play();
     document.addEventListener("touchend", retry, { passive: true });
     return () => {
-      io.disconnect();
+      unregister();
       document.removeEventListener("touchend", retry);
     };
   }, [still]);

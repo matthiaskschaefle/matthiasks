@@ -22,9 +22,9 @@ export default function CaseCursor({ selector = ".work-item", label = "Open case
     let raf = 0;
 
     const tick = () => {
-      x += (tx - x) * (reduce ? 1 : 0.22);
-      y += (ty - y) * (reduce ? 1 : 0.22);
-      el.style.transform = `translate3d(${x + 18}px, ${y + 18}px, 0)`;
+      x += (tx - x) * (reduce ? 1 : 0.45);
+      y += (ty - y) * (reduce ? 1 : 0.45);
+      el.style.transform = `translate3d(${x + 14}px, ${y + 16}px, 0)`;
       if (shown || Math.abs(tx - x) > 0.5 || Math.abs(ty - y) > 0.5)
         raf = requestAnimationFrame(tick);
     };
@@ -64,7 +64,7 @@ export default function CaseCursor({ selector = ".work-item", label = "Open case
   return (
     <div className="case-cursor" ref={ref} aria-hidden="true">
       {label}
-      <svg width="12" height="12" viewBox="0 0 12 12">
+      <svg width="10" height="10" viewBox="0 0 12 12">
         <path
           d="M3 9l6-6M4.5 3H9v4.5"
           fill="none"
