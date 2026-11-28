@@ -27,8 +27,13 @@ export const fadeUp = {
   },
 };
 
+// True while the first page, pre-rendered in the HTML, is being taken over by
+// React (src/main.jsx). What is already on screen then starts in place.
+export const fromHtml = () =>
+  typeof document !== "undefined" && document.documentElement.classList.contains("is-prerendered");
+
 export const fadeUpImmediate = (i = 0, reducedMotion = false) => ({
-  initial: reducedMotion ? { opacity: 0 } : { opacity: 0, y: 12 },
+  initial: fromHtml() ? false : reducedMotion ? { opacity: 0 } : { opacity: 0, y: 12 },
   animate: reducedMotion ? { opacity: 1 } : { opacity: 1, y: 0 },
   transition: {
     duration: reducedMotion ? 0.1 : DURATION.base,

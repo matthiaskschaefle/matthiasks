@@ -7,23 +7,12 @@
 //   npm run build && node scripts/smoke.mjs
 //
 // Browser: CHROME_PATH if set, else Chrome, else Microsoft Edge.
-import { existsSync } from "node:fs";
 import { preview } from "vite";
 import { chromium } from "playwright-core";
+import { chromePath } from "./lib/browser.mjs";
 import { NOT_FOUND, ROUTES } from "../src/lib/routes.js";
 
-const CANDIDATES = [
-  process.env.CHROME_PATH,
-  "/usr/bin/google-chrome",
-  "/usr/bin/chromium",
-  "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
-  "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe",
-  "C:\\Program Files\\Microsoft\\Edge\\Application\\msedge.exe",
-  "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
-].filter(Boolean);
-
-const executablePath = CANDIDATES.find((path) => existsSync(path));
-if (!executablePath) throw new Error("No Chrome or Edge found. Set CHROME_PATH.");
+const executablePath = chromePath();
 
 const failures = [];
 const check = (ok, message) => {
@@ -84,6 +73,8 @@ try {
   // Back returns to where the reader was.
   const { page, problems } = await openPage(1440);
   await page.goto(base + "/", { waitUntil: "load" });
+  // The pre-rendered HTML is replaced by the live page; wait until React owns it.
+  await page.waitForFunction(() => !document.documentElement.classList.contains("is-prerendered"));
   const link = page.locator('main a[href="/delivery"]').first();
   await link.scrollIntoViewIfNeeded();
   // Read the position at the moment of the click: when the fixed header covers

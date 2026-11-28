@@ -1,4 +1,4 @@
-// Vite plugin: one HTML file per route, plus 404.html and sitemap.xml.
+// Vite plugin: one HTML file per route, plus 404.html, sitemap.xml and llms.txt.
 //
 // The site is a client-rendered SPA, but link previews (LinkedIn, Slack,
 // WhatsApp) and some crawlers read only the HTML. Each route therefore gets a
@@ -8,6 +8,7 @@
 // 404.html with a real 404 status for unknown paths.
 import { NOT_FOUND, ROUTES, SITE_ORIGIN, routeFileName } from "../src/lib/routes.js";
 import { renderHeadTags } from "../src/lib/seo.js";
+import { POSITIONING } from "../src/lib/positioning.js";
 
 const MARKER = "<!-- route-head -->";
 const START = "<!-- route-head:start -->";
@@ -33,6 +34,37 @@ export function sitemapXml(routes = ROUTES) {
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
     ...urls,
     "</urlset>",
+    "",
+  ].join("\n");
+}
+
+/**
+ * llms.txt (llmstxt.org): a plain-text map of the site for AI assistants and
+ * answer engines, built from the same route list as the sitemap.
+ */
+export function llmsTxt(routes = ROUTES) {
+  const url = (route) => `${SITE_ORIGIN}${route.path === "/" ? "/" : route.path}`;
+  const line = (route) =>
+    `- [${route.ogTitle ?? route.title}](${url(route)}): ${route.description}`;
+  const listed = routes.filter((route) => route.inSitemap !== false);
+  const home = listed.find((route) => route.path === "/");
+  return [
+    "# Matthias Schaefle",
+    "",
+    `> ${POSITIONING.seoDescription}`,
+    "",
+    "UX/UI Designer and Design Engineer based in Berlin, Germany. Brazilian-German.",
+    "Open to UX/UI and Product Design roles in Germany. Works in English, German and Portuguese.",
+    "Contact: https://www.linkedin.com/in/matthiasks/",
+    "",
+    "## Case studies",
+    "",
+    ...listed.filter((route) => route.caseStudy).map(line),
+    "",
+    "## About",
+    "",
+    line(home),
+    ...listed.filter((route) => !route.caseStudy && route !== home).map(line),
     "",
   ].join("\n");
 }
@@ -71,6 +103,7 @@ export default function routeHtml() {
           source: replaceHead(html, NOT_FOUND),
         });
         this.emitFile({ type: "asset", fileName: "sitemap.xml", source: sitemapXml() });
+        this.emitFile({ type: "asset", fileName: "llms.txt", source: llmsTxt() });
       },
     },
   };

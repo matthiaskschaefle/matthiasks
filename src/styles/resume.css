@@ -53,7 +53,6 @@
   font-family: var(--font-display);
   font-stretch: var(--display-stretch);
   font-weight: 700;
-  font-size: clamp(30px, 5vw, 42px);
   letter-spacing: -0.025em;
   color: var(--ink-900);
   margin: 0;
@@ -107,7 +106,6 @@
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
   font-weight: 500;
-  font-size: 12px;
   letter-spacing: 0;
   text-transform: none;
   color: var(--brand-600);
@@ -127,7 +125,6 @@
   font-family: var(--font-display);
   font-stretch: var(--display-stretch);
   font-weight: 700;
-  font-size: 19px;
   letter-spacing: -0.015em;
   color: var(--ink-900);
   margin: 0;
@@ -273,7 +270,6 @@
   }
 
   .resume-name {
-    font-size: 22pt;
   }
   .resume-role {
     font-size: 8.5pt;
@@ -297,7 +293,6 @@
     margin-top: 14px;
   }
   .resume-label {
-    font-size: 8.5pt;
     padding-bottom: 4px;
     margin-bottom: 8px;
   }
@@ -306,7 +301,6 @@
     margin-top: 10px;
   }
   .resume-job-title {
-    font-size: 11pt;
   }
   .resume-job-meta {
     font-size: 8.5pt;

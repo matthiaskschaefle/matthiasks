@@ -2,7 +2,7 @@
 
 Source of [matthiasks.com](https://matthiasks.com), the portfolio of Matthias Schaefle, UX/UI Designer in Berlin. Designed in Figma, built and shipped by me in React and Vite.
 
-The site is a client-rendered React app compiled to static files and served by Apache. There is no backend, no cookies, no analytics and no third-party request: fonts, images, video and captions are all self-hosted.
+The site is a React app compiled to static files and served by Apache. Every page is pre-rendered at build time (`scripts/prerender.mjs`), so its HTML carries the full content, structured data (JSON-LD) and its own head tags before any script runs; React then takes over. There is no backend, no cookies, no analytics and no third-party request: fonts, images, video and captions are all self-hosted.
 
 ## Run it
 
@@ -74,4 +74,4 @@ The production policy only allows scripts, styles, fonts, images, media and conn
 
 ## Deploy
 
-`npm run build` writes the static site to `dist/`. Production is that folder on Apache with `public/.htaccess`; no server code is involved.
+`npm run build` writes the static site to `dist/` (Vite build, then the pre-render in Chrome; `llms.txt` and `sitemap.xml` are generated from `src/lib/routes.js`). Production is that folder on Apache with `public/.htaccess`; no server code is involved.

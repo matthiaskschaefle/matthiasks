@@ -1884,7 +1884,7 @@ export default function DuoPetCase() {
                 </div>
 
                 <div className="research-full">
-                  <div className="result-paired-grid">
+                  <div className="result-paired-grid" data-focus-group>
                     {[
                       {
                         t: "Finding nearby care",

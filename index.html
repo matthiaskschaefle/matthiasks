@@ -3,27 +3,29 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f7f6f2" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <!-- The two fonts of the first screen, fetched before the CSS asks for them. -->
+    <link
+      rel="preload"
+      href="/assets/fonts/mona-sans-latin-standard.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="/assets/fonts/figtree-latin-wght.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
     <!-- Title, description, Open Graph and canonical come from src/lib/routes.js.
          The build writes one HTML file per route with its own tags (see
          scripts/vite-plugin-route-html.js); in the browser, applySeo() updates
-         them on every navigation. -->
+         them on every navigation. The JSON-LD structured data comes from the
+         same place (structuredData in src/lib/seo.js). -->
     <!-- route-head -->
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "Person",
-        "name": "Matthias Schaefle",
-        "url": "https://matthiasks.com/",
-        "jobTitle": "UX/UI Designer",
-        "address": {
-          "@type": "PostalAddress",
-          "addressLocality": "Berlin",
-          "addressCountry": "DE"
-        },
-        "sameAs": ["https://www.linkedin.com/in/matthiasks/"]
-      }
-    </script>
   </head>
   <body>
     <div id="root"></div>

@@ -868,7 +868,6 @@ html {
 .pinned-story-step-label {
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
-  font-size: 11px;
   text-transform: none;
   letter-spacing: 0;
   color: var(--brand-600);
@@ -887,7 +886,6 @@ html {
 .pinned-story-title {
   font-family: var(--font-display);
   font-stretch: var(--display-stretch);
-  font-size: 30px;
   font-weight: 600;
   letter-spacing: -0.01em;
   line-height: 1.15;
@@ -896,7 +894,6 @@ html {
 }
 .pinned-story-body {
   font-family: var(--font-body);
-  font-size: 15.5px;
   line-height: 1.75;
   color: var(--ink-600);
   margin: 0;
@@ -952,7 +949,6 @@ html {
     max-height: 38vh;
   }
   .pinned-story-title {
-    font-size: 24px;
   }
 }
 
@@ -1317,4 +1313,73 @@ html.lenis body {
   height: 100%;
   object-fit: cover;
   pointer-events: none;
+}
+
+/* ===== Escala tipográfica =====
+   Uma escala só para o site inteiro. Os tamanhos fluem entre o celular e o
+   desktop (clamp), então não há font-size de título espalhado em media
+   queries. Para mudar a hierarquia, mude aqui. */
+:root {
+  --text-display: clamp(2.5rem, 1.6rem + 4vw, 4.25rem); /* nome no topo: 40 a 68 */
+  --text-h1: clamp(2rem, 1.45rem + 2.2vw, 3rem); /* título de página: 32 a 48 */
+  --text-role: clamp(1.25rem, 1rem + 1vw, 1.75rem); /* cargo: 20 a 28 */
+  --text-h2: clamp(1.5rem, 1.2rem + 1.2vw, 2rem); /* 24 a 32 */
+  --text-h3: clamp(1.125rem, 1rem + 0.5vw, 1.3125rem); /* 18 a 21 */
+  --text-lead: clamp(1.0625rem, 0.95rem + 0.45vw, 1.25rem); /* 17 a 20 */
+  --text-body: clamp(1rem, 0.95rem + 0.2vw, 1.0625rem); /* 16 a 17 */
+  --text-small: 0.875rem; /* 14 */
+  --text-label: 0.8125rem; /* 13 */
+}
+
+.hero-title {
+  font-size: var(--text-display);
+}
+
+.hero-role {
+  font-size: var(--text-role);
+}
+
+.hero-subtitle,
+.case-subtitle {
+  font-size: var(--text-lead);
+}
+
+.case-title-main,
+.story-hero-line,
+.resume-name,
+.legal-title {
+  font-size: var(--text-h1);
+}
+
+.work-title,
+.pinned-story-title {
+  font-size: var(--text-h2);
+}
+
+.case-subsection-title,
+.about-highlight-title,
+.about-skill-title,
+.resume-job-title,
+.research-title {
+  font-size: var(--text-h3);
+}
+
+.section-label,
+.case-section-label,
+.about-label,
+.resume-label {
+  font-size: var(--label-2-size);
+}
+
+.pinned-story-step-label {
+  font-size: var(--text-label);
+}
+
+.work-result {
+  font-size: var(--text-small);
+}
+
+.in-short-text,
+.pinned-story-body {
+  font-size: var(--text-body);
 }

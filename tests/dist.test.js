@@ -51,3 +51,40 @@ test("the build contains no NDA name, no source maps and no rejected assets", { 
   assert.deepEqual(listFiles("dist", /\.map$/), []);
   assert.deepEqual(listFiles("dist", /delivery-route-sketch/), []);
 });
+
+test("each page is pre-rendered: its <h1> and text are in the HTML file", { skip }, () => {
+  for (const route of ROUTES) {
+    const html = read(`dist/${routeFileName(route)}`);
+    const root = html.slice(html.indexOf('<div id="root">'));
+    assert.equal((root.match(/<h1[\s>]/g) ?? []).length, 1, `${route.path}: one <h1>`);
+    assert.match(root, /<main id="main"/, `${route.path}: <main>`);
+    const text = root
+      .replace(/<(script|style)[\s\S]*?<\/\1>/g, "")
+      .replace(/<[^>]+>/g, " ")
+      .replace(/\s+/g, " ");
+    assert.ok(text.length > 400, `${route.path}: only ${text.length} characters of text`);
+  }
+  assert.match(read("dist/index.html"), /<h1 class="hero-title">Matthias Schaefle<\/h1>/);
+});
+
+test("structured data: the Person on every page, a CreativeWork on each case", { skip }, () => {
+  for (const route of ROUTES) {
+    const html = read(`dist/${routeFileName(route)}`);
+    const blocks = [...html.matchAll(/<script type="application\/ld\+json">([^<]*)<\/script>/g)];
+    assert.equal(blocks.length, 1, `${route.path}: one JSON-LD block`);
+    const graph = JSON.parse(blocks[0][1])["@graph"];
+    assert.ok(
+      graph.some((node) => node["@type"] === "Person"),
+      `${route.path}: Person`,
+    );
+    const work = graph.find((node) => node["@type"] === "CreativeWork");
+    assert.equal(Boolean(work), Boolean(route.caseStudy), `${route.path}: CreativeWork`);
+  }
+});
+
+test("llms.txt lists every indexed page", { skip }, () => {
+  const text = read("dist/llms.txt");
+  for (const route of ROUTES.filter((r) => r.inSitemap !== false)) {
+    assert.ok(text.includes(`${SITE_ORIGIN}${route.path === "/" ? "/" : route.path})`), route.path);
+  }
+});

@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import {
   createBrowserRouter,
   isRouteErrorResponse,
@@ -20,22 +20,7 @@ import { startSmoothScroll } from "@/lib/smoothScroll";
 import { findRoute, ROUTES } from "@/lib/routes";
 import { applySeo } from "@/lib/seo";
 import { isStaleChunkError, reloadOnceForNewDeploy } from "@/lib/staleDeploy";
-
-// One chunk per page. The router loads it before the navigation commits, so
-// the old page stays on screen until the new one can render (no blank frame),
-// and ScrollRestoration measures the real page.
-const PAGES = {
-  home: () => import("./Home.jsx"),
-  about: () => import("./About.jsx"),
-  resume: () => import("./Resume.jsx"),
-  delivery: () => import("./Delivery.jsx"),
-  marcelo: () => import("./MarceloGramas.jsx"),
-  doctor: () => import("./Doctor.jsx"),
-  duopet: () => import("./DuoPet.jsx"),
-  mappe: () => import("./Mappe.jsx"),
-  artesano: () => import("./Artesano.jsx"),
-  legal: () => import("./Legal.jsx"),
-};
+import { PAGES } from "./pages.js";
 
 const centeredLayout = {
   minHeight: "70vh",
@@ -174,26 +159,34 @@ function RootLayout() {
   );
 }
 
-const router = createBrowserRouter(
-  [
-    {
-      element: <RootLayout />,
-      errorElement: <RouteError />,
-      HydrateFallback: RouteFallback,
-      children: [
-        ...ROUTES.map(({ path, page }) => ({
-          path,
-          lazy: async () => ({ Component: (await PAGES[page]()).default }),
-        })),
-        { path: "*", Component: NotFound },
-      ],
-    },
-  ],
-  // Em produção a base é "/". A prévia do GitHub Pages roda em /matthiasks/.
-  { basename: import.meta.env.BASE_URL.replace(/\/$/, "") || "/" },
-);
+// `preloaded` is the page of the first URL, already downloaded by main.jsx.
+// Giving it to the router directly (not lazy) lets the first render show the
+// page at once, so the pre-rendered HTML is replaced by the same page without
+// a loading frame in between.
+function createRouter(preloaded) {
+  return createBrowserRouter(
+    [
+      {
+        element: <RootLayout />,
+        errorElement: <RouteError />,
+        HydrateFallback: RouteFallback,
+        children: [
+          ...ROUTES.map(({ path, page }) =>
+            preloaded?.page === page
+              ? { path, Component: preloaded.Component }
+              : { path, lazy: async () => ({ Component: (await PAGES[page]()).default }) },
+          ),
+          { path: "*", Component: NotFound },
+        ],
+      },
+    ],
+    // Em produção a base é "/". A prévia do GitHub Pages roda em /matthiasks/.
+    { basename: import.meta.env.BASE_URL.replace(/\/$/, "") || "/" },
+  );
+}
 
-export default function App() {
+export default function App({ preloaded = null }) {
+  const [router] = useState(() => createRouter(preloaded));
   return (
     <MotionConfig reducedMotion="user">
       <LightboxProvider>

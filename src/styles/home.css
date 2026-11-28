@@ -76,13 +76,12 @@ img {
   flex: 1 1 auto;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 0;
 }
 
 .hero-title {
   font-family: var(--font-display);
   font-stretch: var(--display-stretch);
-  font-size: 58px;
   font-weight: 700;
   color: var(--ink-900);
   margin: 0;
@@ -90,28 +89,29 @@ img {
   letter-spacing: -0.025em;
 }
 
+/* O cargo é o segundo nível do topo: menor que o nome, maior que a frase. */
 .hero-role {
-  margin: 0;
-  font-family: var(--font-mono);
-  font-variant-numeric: tabular-nums;
+  margin: 0.35em 0 0;
+  font-family: var(--font-display);
+  font-stretch: var(--display-stretch);
   font-weight: 500;
-  font-size: 15px;
-  letter-spacing: 0;
-  text-transform: none;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
   color: var(--brand-600);
+  text-wrap: balance;
 }
 
 .hero-copy {
   display: flex;
   flex-direction: column;
   gap: 8px;
-  max-width: 460px;
+  max-width: 34rem;
+  margin-top: 20px;
 }
 
 .hero-subtitle {
   font-family: var(--font-body);
-  font-size: 17px;
-  line-height: 1.65;
+  line-height: 1.55;
   font-weight: 400;
   margin: 0;
   color: var(--ink-600);
@@ -126,7 +126,6 @@ img {
 
 @media (max-width: 1024px) {
   .hero-title {
-    font-size: 52px;
   }
 }
 
@@ -149,23 +148,19 @@ img {
     max-width: none;
   }
   .hero-title {
-    font-size: 40px;
     line-height: 1.08;
     overflow-wrap: break-word;
     word-break: break-word;
     hyphens: none;
   }
   .hero-role {
-    font-size: 14px;
   }
   .hero-subtitle {
-    font-size: 15px;
   }
 }
 
 @media (max-width: 400px) {
   .hero-title {
-    font-size: 34px;
   }
 }
 
@@ -179,7 +174,6 @@ img {
 .section-label {
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
-  font-size: 11px;
   text-transform: none;
   letter-spacing: 0;
   color: var(--ink-600);
@@ -353,7 +347,6 @@ img {
 .work-title {
   font-family: var(--font-display);
   font-stretch: var(--display-stretch);
-  font-size: 30px;
   font-weight: 600;
   letter-spacing: -0.015em;
   line-height: 1.15;
@@ -420,12 +413,12 @@ img {
 }
 
 .work-result {
-  font-family: var(--font-mono);
+  font-family: var(--font-body);
   font-variant-numeric: tabular-nums;
-  font-size: 12px;
-  letter-spacing: 0.04em;
+  font-weight: 500;
+  line-height: 1.45;
   color: var(--brand-700);
-  margin: 14px 0 0;
+  margin: 12px 0 0;
 }
 
 @media (max-width: 768px) {
@@ -456,7 +449,6 @@ img {
     flex: 1 1 0;
   }
   .work-title {
-    font-size: 24px;
   }
   .work-pair .work-title {
     font-size: 22px;
@@ -770,7 +762,9 @@ img {
 }
 .cf-eyebrow {
   margin: 0 0 2.4cqw;
-  font-size: 2.3cqw;
+  /* Texto de verdade: nunca abaixo de 11px, mesmo no card pequeno do celular. */
+  font-size: max(11px, 2.3cqw);
+  overflow-wrap: anywhere;
   font-weight: 600;
   opacity: 0.8;
 }
@@ -796,14 +790,14 @@ img {
   counter-reset: n var(--cf-n);
   animation-name: cf-count;
 }
-.cf-count span::after {
+.cf-count .cf-digits::after {
   content: counter(n);
 }
 .cf-label {
   display: block;
   max-width: 15ch;
   margin-top: 1.3cqw;
-  font-size: 2.3cqw;
+  font-size: max(11px, 2.3cqw);
   font-weight: 600;
   line-height: 1.25;
 }
@@ -815,7 +809,7 @@ img {
   font-family: var(--font-display);
   font-stretch: var(--display-stretch);
   font-weight: 750;
-  font-size: 4.2cqw;
+  font-size: max(15px, 4.2cqw);
   line-height: 1.08;
   letter-spacing: -0.02em;
 }
@@ -955,7 +949,7 @@ img {
 @keyframes cf-count {
   0%,
   3% {
-    --cf-n: 0;
+    --cf-n: var(--from, 0);
     animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
   }
   20%,

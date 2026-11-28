@@ -36,6 +36,9 @@ const legal = {
  * @property {string} [canonical]      path of the canonical URL, defaults to path
  * @property {boolean} [inSitemap]     defaults to true
  * @property {string} [footerTagline]  footer middle line, defaults to the general one
+ * @property {{ year: string, image?: string }} [caseStudy]  marks a case study page:
+ *   og:type article and a CreativeWork in the structured data; image is a
+ *   1280x720 poster used for link previews
  */
 
 /** @type {Route[]} */
@@ -50,23 +53,25 @@ export const ROUTES = [
   {
     path: "/about",
     page: "about",
-    title: "About Matthias Schaefle | UX/UI Designer in Berlin",
+    title: "About Matthias Schaefle | UX/UI Designer and Design Engineer in Berlin",
     description:
-      "About Matthias Schaefle, a Brazilian-German UX/UI Designer in Berlin focused on user research, interface design, and prototyping.",
-    ogDescription: "A research-driven UX/UI Designer in Berlin with a Brazilian-German background.",
+      "About Matthias Schaefle, a Brazilian-German UX/UI Designer and Design Engineer in Berlin: user research, interface design, and front-end prototypes in React.",
+    ogDescription:
+      "A research-driven UX/UI Designer and Design Engineer in Berlin with a Brazilian-German background.",
   },
   {
     path: "/resume",
     page: "resume",
-    title: "Resume | Matthias Schaefle | UX/UI Designer in Berlin",
+    title: "Resume | Matthias Schaefle | UX/UI Designer and Design Engineer",
     description:
-      "Resume of Matthias Schaefle, UX/UI Designer based in Berlin. Research-led product design and prototyping in React and Vite.",
+      "Resume of Matthias Schaefle, UX/UI Designer and Design Engineer based in Berlin. Research-led product design and prototyping in React and Vite.",
     ogTitle: "Resume | Matthias Schaefle",
     ogDescription:
       "UX/UI Designer in Berlin. Research-led product design and technical prototyping.",
   },
   {
     path: "/delivery",
+    caseStudy: { year: "2025", image: "/media/delivery-film-poster.jpg" },
     page: "delivery",
     title: "Delivery App Redesign | UX Case Study | Matthias Schaefle",
     description:
@@ -78,6 +83,7 @@ export const ROUTES = [
   },
   {
     path: "/marcelo-gramas",
+    caseStudy: { year: "2026", image: "/media/marcelo-film-poster.jpg" },
     page: "marcelo",
     title: "Landscaping Website UX Case Study | Matthias Schaefle",
     description:
@@ -89,6 +95,7 @@ export const ROUTES = [
   },
   {
     path: "/mappe",
+    caseStudy: { year: "2026", image: "/media/mappe-film-poster.jpg" },
     page: "mappe",
     title: "Job Search Tracker Product Case Study | Matthias Schaefle",
     description:
@@ -100,6 +107,7 @@ export const ROUTES = [
   },
   {
     path: "/artesano",
+    caseStudy: { year: "2026", image: "/media/artesano-film-poster.jpg" },
     page: "artesano",
     title: "Café Brand Identity Case Study | Matthias Schaefle",
     description:
@@ -111,6 +119,7 @@ export const ROUTES = [
   },
   {
     path: "/doctor",
+    caseStudy: { year: "2024" },
     page: "doctor",
     title: "Healthcare Website UX Case Study | Matthias Schaefle",
     description:
@@ -122,6 +131,7 @@ export const ROUTES = [
   },
   {
     path: "/duopet",
+    caseStudy: { year: "2023" },
     page: "duopet",
     title: "DuoPet Vet Booking | Educational UX Case Study | Matthias Schaefle",
     description:

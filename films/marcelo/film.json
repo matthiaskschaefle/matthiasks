@@ -50,16 +50,16 @@
       "focus": [
         {
           "x": 0.12,
-          "y": 0.17,
+          "y": 0.074,
           "w": 0.76,
-          "h": 0.13,
+          "h": 0.181,
           "label": "Facts a client can check"
         },
         {
           "x": 0.12,
-          "y": 0.35,
+          "y": 0.326,
           "w": 0.66,
-          "h": 0.42,
+          "h": 0.586,
           "label": "Named public works. No star ratings."
         }
       ],

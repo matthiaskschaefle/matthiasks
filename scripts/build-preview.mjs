@@ -10,6 +10,7 @@ import { extname, join } from "node:path";
 const BASE = "/matthiasks/";
 const OUT = "dist-preview";
 execSync(`npx vite build --base=${BASE} --outDir ${OUT} --emptyOutDir`, { stdio: "inherit" });
+execSync(`node scripts/prerender.mjs --dir ${OUT} --base ${BASE}`, { stdio: "inherit" });
 
 const TEXT = new Set([".html", ".js", ".css", ".json", ".xml", ".txt", ".webmanifest", ".vtt"]);
 const walk = (dir) =>

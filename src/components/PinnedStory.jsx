@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { motion, AnimatePresence, useScroll, useMotionValueEvent } from "framer-motion";
 import { DURATION, EASE } from "@/lib/animations";
 import { getImageDims } from "./mockups/imageDims.js";
@@ -16,6 +16,7 @@ import { getImageDims } from "./mockups/imageDims.js";
  *  - steps: [{ id, label, title, body, img, alt }]
  */
 export default function PinnedStory({ steps }) {
+  const headingId = useId();
   const trackRef = useRef(null);
   const [index, setIndex] = useState(0);
   const [isStatic, setIsStatic] = useState(() => {
@@ -51,7 +52,10 @@ export default function PinnedStory({ steps }) {
 
   if (isStatic) {
     return (
-      <section className="pinned-story pinned-story--static" aria-label="Case story">
+      <section className="pinned-story pinned-story--static" aria-labelledby={headingId}>
+        <h2 id={headingId} className="ms-visually-hidden">
+          The case in short
+        </h2>
         {steps.map((step) => (
           <div className="pinned-story-step" key={step.id}>
             <div className="pinned-story-media">
@@ -78,7 +82,10 @@ export default function PinnedStory({ steps }) {
   const step = steps[index];
 
   return (
-    <section className="pinned-story" aria-label="Case story">
+    <section className="pinned-story" aria-labelledby={headingId}>
+      <h2 id={headingId} className="ms-visually-hidden">
+        The case in short
+      </h2>
       <div className="pinned-story-track" ref={trackRef} style={{ height: `${trackHeight}vh` }}>
         <div className="pinned-story-viewport">
           <div className="pinned-story-grid">

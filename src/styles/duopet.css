@@ -92,7 +92,6 @@ img {
 .case-title-main {
   font-family: var(--font-display);
   font-stretch: var(--display-stretch);
-  font-size: 40px;
   font-weight: 500;
   letter-spacing: -0.02em;
   margin: 0;
@@ -102,7 +101,6 @@ img {
 
 .case-subtitle {
   font-family: var(--font-body);
-  font-size: 16px;
   line-height: 1.7;
   font-weight: 400;
   max-width: 520px;
@@ -173,7 +171,6 @@ img {
 
 .in-short-text {
   font-family: var(--font-body);
-  font-size: 15px;
   line-height: 1.6;
   color: var(--ink-700);
   margin: 0;
@@ -209,7 +206,6 @@ img {
 
 @media (max-width: 1024px) {
   .case-title-main {
-    font-size: 34px;
   }
 
   .case-meta-grid {
@@ -219,7 +215,6 @@ img {
 
 @media (max-width: 768px) {
   .case-title-main {
-    font-size: 32px;
   }
 
   .case-hero-mockup-wrap {
@@ -518,7 +513,6 @@ body.is-mobile .result-video-slot {
 .case-section-label {
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
-  font-size: var(--label-2-size);
   text-transform: none;
   letter-spacing: 0;
   color: var(--ink-600);
@@ -570,7 +564,6 @@ body.is-mobile .result-video-slot {
 .case-subsection-title {
   font-family: var(--font-display);
   font-stretch: var(--display-stretch);
-  font-size: 17px;
   font-weight: 600;
   margin: 18px 0 6px;
   color: var(--ink-800);
@@ -1728,7 +1721,6 @@ body.is-mobile .result-video-slot {
   }
 
   .case-section-label {
-    font-size: var(--label-1-size);
     letter-spacing: var(--label-2-track);
     opacity: 1;
     height: auto !important;
@@ -1779,7 +1771,6 @@ body.is-mobile .result-video-slot {
 .research-title {
   font-family: var(--font-display);
   font-stretch: var(--display-stretch);
-  font-size: 17px;
   font-weight: 700;
   margin: 0 0 10px;
   color: var(--ink-900);
