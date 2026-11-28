@@ -3,7 +3,7 @@
 // Read by the Home hero and by src/lib/routes.js (home page title and descriptions).
 export const POSITIONING = {
   roleShort: "UX/UI Designer",
-  heroLine: "I design clear interfaces informed by user research.",
+  heroLine: "Interfaces informed by research. Based in Berlin, open to roles in Germany.",
   heroMethod: "Based in Berlin. Open to UX/UI and Product Design roles in Germany.",
   seoTitle: "Matthias Schaefle: UX/UI Designer in Berlin",
   seoDescription:

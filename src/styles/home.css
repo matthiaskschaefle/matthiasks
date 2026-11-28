@@ -72,94 +72,6 @@ img {
   align-items: center;
 }
 
-.hero-visual {
-  flex: 0 0 auto;
-  position: relative;
-  width: 260px;
-  height: 260px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.hero-badge-ring {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  /* static typographic seal; stays in front of the video */
-  z-index: 2;
-  pointer-events: none;
-}
-
-.hero-badge-ring svg {
-  width: 238px;
-  height: 238px;
-  transform-origin: center;
-  animation: spin-slow 18s linear infinite;
-  animation-play-state: paused;
-}
-
-/* The ring turns only while someone is looking at the portrait. */
-@media (hover: hover) {
-  .hero-visual:hover .hero-badge-ring svg {
-    animation-play-state: running;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .hero-badge-ring svg {
-    animation: none;
-  }
-}
-
-@keyframes spin-slow {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .hero-badge-ring svg {
-    animation-play-state: paused;
-  }
-}
-
-/* Circular viewport centers the square video inside the typographic seal. */
-.hero-peeps {
-  position: absolute;
-  inset: 17%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-  border-radius: 50%;
-  background: transparent;
-  z-index: 1;
-}
-
-.hero-peeps .hero-video {
-  position: static;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center;
-  transform: translateX(6px) scale(1.02);
-}
-
-.hero-video {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  filter: drop-shadow(0 4px 6px rgba(26, 24, 21, 0.12));
-}
-
 .hero-content {
   flex: 1 1 auto;
   display: flex;
@@ -184,8 +96,8 @@ img {
   font-variant-numeric: tabular-nums;
   font-weight: 500;
   font-size: 15px;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
+  letter-spacing: 0;
+  text-transform: none;
   color: var(--brand-600);
 }
 
@@ -225,20 +137,9 @@ img {
     gap: 32px;
     margin-bottom: 72px;
   }
-  .hero-visual {
-    width: 220px;
-    height: 220px;
-  }
-  .hero-badge-ring svg {
-    width: 210px;
-    height: 210px;
-  }
-  .hero-peeps {
-    inset: 16%;
-  }
-  .hero-peeps .hero-video {
-    width: 100%;
-    height: 100%;
+  .hero-morph {
+    width: 240px;
+    height: 240px;
   }
   .hero-content {
     width: 100%;
@@ -279,8 +180,8 @@ img {
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
   font-size: 11px;
-  text-transform: uppercase;
-  letter-spacing: 0.2em;
+  text-transform: none;
+  letter-spacing: 0;
   color: var(--ink-600);
   white-space: nowrap;
   margin: 0;
@@ -388,8 +289,8 @@ img {
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
   font-size: 10px;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
+  letter-spacing: 0;
+  text-transform: none;
   pointer-events: none;
 }
 
@@ -434,8 +335,8 @@ img {
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
   font-size: 11px;
-  text-transform: uppercase;
-  letter-spacing: 0.14em;
+  text-transform: none;
+  letter-spacing: 0;
   line-height: 1.7;
   color: var(--ink-600);
   display: flex;
@@ -594,8 +495,8 @@ img {
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
   font-size: var(--label-2-size);
-  letter-spacing: var(--label-2-track);
-  text-transform: uppercase;
+  letter-spacing: 0;
+  text-transform: none;
   color: var(--ink-600);
 }
 .tool-item {
@@ -651,5 +552,222 @@ img {
   }
   .tools-row {
     gap: 12px 16px;
+  }
+}
+
+/* ════════ Hero motion: uma forma que vira componentes de interface ════════ */
+.hero-morph {
+  position: relative;
+  width: 260px;
+  height: 260px;
+  flex: 0 0 auto;
+}
+.morph-stage {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 28px;
+  background:
+    radial-gradient(120% 90% at 30% 20%, rgba(255, 255, 255, 0.9), transparent 60%),
+    linear-gradient(140deg, var(--ink-100) 0%, var(--brand-50) 100%);
+}
+.morph-shape {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 156px;
+  height: 46px;
+  border-radius: 23px;
+  background: rgb(26, 24, 21);
+  transform: translate(-50%, -50%);
+  box-shadow: 0 14px 30px -16px rgba(26, 24, 21, 0.45);
+}
+.morph-layer {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.morph-label {
+  font: 600 15px/1 var(--font-body);
+  color: #fff;
+  white-space: nowrap;
+}
+.morph-spinner {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 2.5px solid rgba(255, 255, 255, 0.25);
+  border-top-color: #fff;
+}
+.morph-check {
+  width: 24px;
+  height: 24px;
+}
+.morph-toggle {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.morph-knob {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 2px 6px rgba(26, 24, 21, 0.25);
+}
+.morph-slider {
+  position: absolute;
+  inset: 0;
+}
+.morph-fill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  border-radius: inherit;
+  background: var(--brand-600);
+}
+.morph-thumb {
+  position: absolute;
+  top: 50%;
+  width: 22px;
+  height: 22px;
+  margin: -11px 0 0 -11px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow:
+    0 2px 6px rgba(26, 24, 21, 0.3),
+    0 0 0 1px rgba(26, 24, 21, 0.08);
+}
+.morph-chart {
+  position: absolute;
+  inset: 18px 18px 16px;
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+}
+.morph-bar {
+  flex: 1;
+  border-radius: 5px 5px 2px 2px;
+  background: var(--ink-200);
+  transform-origin: bottom;
+}
+.morph-bar.is-hot {
+  background: var(--brand-600);
+}
+.morph-tip {
+  position: absolute;
+  left: 58%;
+  top: -10px;
+  padding: 4px 7px;
+  border-radius: 6px;
+  background: var(--ink-950);
+  color: #fff;
+  font: 600 11px/1 var(--font-body);
+  opacity: 0;
+}
+.morph-toast {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font: 600 15px/1 var(--font-body);
+  color: #fff;
+}
+.morph-toast-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #6fcf8a;
+}
+.morph-cursor,
+.morph-ripple {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  pointer-events: none;
+}
+.morph-cursor {
+  margin: -2px 0 0 -3px;
+  transform: translate(78px, 74px);
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.25));
+}
+.morph-ripple {
+  width: 40px;
+  height: 40px;
+  margin: -20px 0 0 -20px;
+  border-radius: 50%;
+  border: 2px solid var(--brand-600);
+  opacity: 0;
+}
+.morph-pause {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.8);
+  color: var(--ink-800);
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+.hero-morph:hover .morph-pause,
+.morph-pause:focus-visible,
+.morph-pause[aria-pressed="true"] {
+  opacity: 1;
+}
+@media (hover: none) {
+  .morph-pause {
+    opacity: 0.8;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .morph-cursor {
+    display: none;
+  }
+}
+
+/* Pílula que segue o mouse sobre os cards de case. */
+.case-cursor {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 1100;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: var(--ink-950);
+  color: #fff;
+  font: 600 13px/1 var(--font-body);
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  scale: 0.6;
+  transition:
+    opacity 0.18s ease,
+    scale 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  box-shadow: 0 10px 24px -10px rgba(15, 14, 12, 0.5);
+}
+.case-cursor.is-on {
+  opacity: 1;
+  scale: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .case-cursor {
+    transition: opacity 0.15s ease;
+    scale: 1;
   }
 }

@@ -29,8 +29,8 @@
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
   font-size: var(--label-1-size);
-  text-transform: uppercase;
-  letter-spacing: var(--label-1-track);
+  text-transform: none;
+  letter-spacing: 0;
   color: var(--ink-600);
   margin: 0 0 14px;
 }
@@ -76,8 +76,8 @@
   font-variant-numeric: tabular-nums;
   font-size: var(--label-2-size);
   font-weight: 400;
-  text-transform: uppercase;
-  letter-spacing: var(--label-2-track);
+  text-transform: none;
+  letter-spacing: 0;
   color: var(--ink-600);
   opacity: 1;
 }
@@ -225,8 +225,8 @@
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
   font-size: var(--label-1-size);
-  text-transform: uppercase;
-  letter-spacing: var(--label-1-track);
+  text-transform: none;
+  letter-spacing: 0;
   color: var(--ink-600);
   margin: 36px 0 0;
   padding-top: 20px;

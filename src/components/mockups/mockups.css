@@ -122,8 +122,8 @@
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
   font-size: 11px;
-  text-transform: uppercase;
-  letter-spacing: 0.16em;
+  text-transform: none;
+  letter-spacing: 0;
   color: var(--ink-600);
 }
 .ms-figure__text {
@@ -384,8 +384,8 @@
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
   font-size: 11px;
-  text-transform: uppercase;
-  letter-spacing: 0.14em;
+  text-transform: none;
+  letter-spacing: 0;
   color: var(--ink-600);
 }
 .ms-ba__label--after::before {
@@ -455,8 +455,8 @@
   font-variant-numeric: tabular-nums;
   font-size: var(--label-1-size);
   font-weight: 500;
-  letter-spacing: var(--label-1-track);
-  text-transform: uppercase;
+  letter-spacing: 0;
+  text-transform: none;
   color: var(--brand-600);
 }
 .ms-ba__caption {

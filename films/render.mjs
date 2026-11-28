@@ -301,7 +301,8 @@ body{font-family:Body,sans-serif;-webkit-font-smoothing:antialiased}
 .scene{position:absolute;inset:0;padding:${H * 0.12}px ${W * 0.06}px;display:flex;flex-direction:column;justify-content:center}
 .light{background:${t.light};color:${t.ink}}
 .dark{background:radial-gradient(120% 90% at 30% 20%, ${t.darkTop}, ${t.dark});color:${t.onDark}}
-.eyebrow{font:600 ${H * 0.019}px/1.2 Body;letter-spacing:.16em;text-transform:uppercase;opacity:.7;margin-bottom:${H * 0.025}px}
+.eyebrow{display:flex;align-items:center;gap:${H * 0.014}px;font:600 ${H * 0.026}px/1.2 Body;opacity:.8;margin-bottom:${H * 0.025}px}
+.eyebrow::before{content:"";width:${H * 0.011}px;height:${H * 0.011}px;border-radius:50%;background:currentColor;opacity:.75;flex:none}
 .big{font:800 ${H * 0.1}px/1.02 Display;font-stretch:112.5%;letter-spacing:-.025em}
 .mid{font:750 ${H * 0.056}px/1.08 Display;font-stretch:112.5%;letter-spacing:-.02em}
 .sub{font:500 ${H * 0.026}px/1.45 Body;opacity:.8;margin-top:${H * 0.03}px;max-width:34ch}

@@ -113,10 +113,10 @@
   --shadow-header: 0 4px 12px rgba(15, 14, 12, 0.08), 0 22px 52px rgba(15, 14, 12, 0.16);
   --elev-1: 0 10px 24px rgba(26, 24, 21, 0.1);
   --elev-2: 0 24px 48px rgba(26, 24, 21, 0.2);
-  --label-1-size: 11px;
-  --label-1-track: 0.18em;
-  --label-2-size: 12px;
-  --label-2-track: 0.2em;
+  --label-1-size: 13px;
+  --label-1-track: 0;
+  --label-2-size: 14px;
+  --label-2-track: 0;
   --measure-body: 68ch;
   --measure-aside: 46ch;
   --radius-chrome: 18px;
@@ -437,25 +437,19 @@ body {
   flex-shrink: 0;
 }
 
-/* Relógio do header: Berlim e São Paulo girando como uma placa. */
+/* Relógio do header: Berlim e São Paulo se revezam girando. Cada face anima
+   sozinha em 2D (perspective dentro do transform), sem preserve-3d. */
 .header-clock {
   margin: 0;
   flex-shrink: 0;
-  perspective: 240px;
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
   font-size: 13px;
-  letter-spacing: 0.04em;
   color: var(--ink-700);
+  overflow: hidden;
 }
 .header-clock__card {
-  position: relative;
   display: grid;
-  transform-style: preserve-3d;
-  transition: transform 0.7s cubic-bezier(0.65, 0, 0.35, 1);
-}
-.header-clock__card.is-flipped {
-  transform: rotateX(180deg);
 }
 .header-clock__face {
   grid-area: 1 / 1;
@@ -464,11 +458,41 @@ body {
   justify-content: flex-end;
   gap: 6px;
   white-space: nowrap;
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
+  transform-origin: 50% 50%;
 }
-.header-clock__face--back {
-  transform: rotateX(180deg);
+.header-clock__face.is-out {
+  opacity: 0;
+  visibility: hidden;
+}
+.header-clock__card.is-live .header-clock__face.is-in {
+  animation: clock-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.header-clock__card.is-live .header-clock__face.is-out {
+  animation: clock-out 0.45s cubic-bezier(0.65, 0, 0.35, 1) both;
+}
+@keyframes clock-in {
+  from {
+    opacity: 0;
+    visibility: visible;
+    transform: perspective(120px) rotateX(-80deg) translateY(40%);
+  }
+  to {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+  }
+}
+@keyframes clock-out {
+  from {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+  }
+  to {
+    opacity: 0;
+    visibility: hidden;
+    transform: perspective(120px) rotateX(80deg) translateY(-40%);
+  }
 }
 .header-clock__city {
   color: var(--ink-600);
@@ -492,21 +516,22 @@ body {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .header-clock__card {
-    transform: none !important;
-    transition: none;
+  .header-clock__card.is-live .header-clock__face.is-in {
+    animation: clock-fade-in 0.3s ease both;
   }
-  .header-clock__face {
-    backface-visibility: visible;
-    transform: none;
-    transition: opacity 0.3s ease;
+  .header-clock__card.is-live .header-clock__face.is-out {
+    animation: clock-fade-out 0.2s ease both;
   }
-  .header-clock__card .header-clock__face--back,
-  .header-clock__card.is-flipped .header-clock__face--front {
+}
+@keyframes clock-fade-in {
+  from {
     opacity: 0;
   }
-  .header-clock__card.is-flipped .header-clock__face--back {
-    opacity: 1;
+}
+@keyframes clock-fade-out {
+  to {
+    opacity: 0;
+    visibility: hidden;
   }
 }
 
@@ -557,8 +582,8 @@ body {
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
   font-size: 11px;
-  text-transform: uppercase;
-  letter-spacing: 0.18em;
+  text-transform: none;
+  letter-spacing: 0;
   color: var(--ink-600);
 }
 /* Padding cancelado por margem negativa: a area de toque sobe de 21 para 27px
@@ -612,8 +637,8 @@ body {
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
   font-size: 11px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  letter-spacing: 0;
+  text-transform: none;
   color: var(--ink-600);
 }
 .footer-bottom-links {
@@ -694,8 +719,8 @@ html {
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
   font-size: var(--label-1-size);
-  text-transform: uppercase;
-  letter-spacing: var(--label-1-track);
+  text-transform: none;
+  letter-spacing: 0;
   color: var(--ink-600);
   cursor: pointer;
   min-height: 44px;
@@ -759,8 +784,8 @@ html {
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
   font-size: var(--label-1-size);
-  letter-spacing: var(--label-1-track);
-  text-transform: uppercase;
+  letter-spacing: 0;
+  text-transform: none;
   color: var(--ink-600);
   text-decoration: underline;
   text-underline-offset: 3px;
@@ -844,8 +869,8 @@ html {
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
   font-size: 11px;
-  text-transform: uppercase;
-  letter-spacing: 0.2em;
+  text-transform: none;
+  letter-spacing: 0;
   color: var(--brand-600);
   display: inline-flex;
   align-items: center;
@@ -1041,4 +1066,46 @@ h3 {
   line-height: 1.6;
   color: var(--ink-600);
   text-wrap: pretty;
+}
+
+/* Rótulos sem caixa alta: frase normal, peso 600, e um ponto da cor da marca
+   na frente para continuar marcando o começo de cada bloco. */
+:is(
+  .section-label,
+  .in-short-label,
+  .about-label,
+  .tools-group-label,
+  .resume-label,
+  .legal-section-label,
+  .legal-eyebrow,
+  .case-eyebrow,
+  .case-label,
+  .footer-email-label
+) {
+  font-weight: 600;
+  color: var(--ink-800);
+}
+:is(
+  .section-label,
+  .in-short-label,
+  .about-label,
+  .tools-group-label,
+  .resume-label,
+  .legal-section-label,
+  .legal-eyebrow,
+  .case-eyebrow,
+  .case-label
+)::before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-right: 8px;
+  border-radius: 50%;
+  background: var(--brand-600);
+  vertical-align: 0.12em;
+}
+.case-section-label {
+  font-weight: 600;
+  color: var(--ink-800);
 }

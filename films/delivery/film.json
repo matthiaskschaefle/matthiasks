@@ -35,7 +35,7 @@
       "viewport": [1024, 576],
       "pointer": "touch",
       "settle": 900,
-      "caption": "The redesigned flow, in a prototype with invented data. Same screens as before: the route, the order, then the proof of delivery, which arrives already filled from the route data.\n[Interface in Portuguese.]",
+      "caption": "The redesigned flow, in a prototype with invented data. Same screens as before: the route, the order, then the proof of delivery, which arrives already filled from the route data.",
       "steps": [
         { "move": "#stop-1", "seconds": 0.8, "hold": 0.6 },
         { "click": "#stop-1", "settle": 450, "hold": 0.7 },
