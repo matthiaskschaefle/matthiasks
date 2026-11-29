@@ -173,7 +173,7 @@ const WORK = [
   {
     href: "/artesano",
     context: "Client work, brand identity, 2026",
-    title: "A café logo that only existed as a JPG",
+    title: "A coffee shop logo that only existed as a JPG",
     result: "Approved the day after the brief, 4 logo files, 2-color system",
     imageSrc: "/assets/portfolio/2026/10/artesano/mockup-copos.webp",
     imageAlt:

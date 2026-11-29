@@ -8,7 +8,7 @@ import Figure from "./components/mockups/Figure.jsx";
 import TypedSectionLabel from "./components/TypedSectionLabel.jsx";
 import marceloCss from "./styles/marcelo.css?inline";
 
-// Brand identity for a café that has not opened yet. The symbol options came
+// Brand identity for a coffee shop that has not opened yet. The symbol options came
 // from an AI image tool and the mockups are AI images: both are said on the page.
 
 const CASE_SECTIONS = [
@@ -55,10 +55,10 @@ export default function ArtesanoCase() {
         <div className="page-inner">
           <section className="case-hero">
             <div>
-              <h1 className="case-title-main">A café logo that only existed as a JPG</h1>
+              <h1 className="case-title-main">A coffee shop logo that only existed as a JPG</h1>
               <p className="case-subtitle">
-                Brand identity in 2026 for Artesano Cafeteria, the new café of a bakery in Minas
-                Gerais, Brazil. My first logo project.
+                Brand identity in 2026 for Artesano Cafeteria, the new coffee shop of a bakery in
+                Minas Gerais, Brazil. My first logo project.
               </p>
             </div>
 
@@ -75,8 +75,8 @@ export default function ArtesanoCase() {
             </figure>
 
             <motion.p className="case-hero-byline" {...fadeUpImmediate(0, prefersReducedMotion)}>
-              Logo, visual identity, and brand guide, October 2026. The café has not opened yet, so
-              every application shown is a mockup made with AI.
+              Logo, visual identity, and brand guide, October 2026. The coffee shop has not opened
+              yet, so every application shown is a mockup made with AI.
             </motion.p>
 
             <dl className="mg-stats">
@@ -130,10 +130,10 @@ export default function ArtesanoCase() {
                   <div className="case-section-body">
                     <h3 className="case-subsection-title">Three JPGs, one color, one typeface</h3>
                     <p>
-                      A bakery in Minas Gerais was opening a café and asked me to create or improve
-                      its logo. The client sent three JPG versions of the old seal, a steaming cup
-                      with two wheat stalks, and two rules: the brown of the logo and the typeface
-                      Garamond.
+                      A bakery in Minas Gerais was opening a coffee shop and asked me to create or
+                      improve its logo. The client sent three JPG versions of the old seal, a
+                      steaming cup with two wheat stalks, and two rules: the brown of the logo and
+                      the typeface Garamond.
                     </p>
                     <p>
                       None of it worked for print. The edges were jagged, the transparent background
@@ -144,8 +144,8 @@ export default function ArtesanoCase() {
                     <p>
                       There was no formal research. My references were the old logo, the
                       client&apos;s color and typeface, and the visual languages common in specialty
-                      cafés: the editorial wordmark, the arched badge, the stamp for kraft paper,
-                      and the monogram.
+                      coffee shops: the editorial wordmark, the arched badge, the stamp for kraft
+                      paper, and the monogram.
                     </p>
                   </div>
                 </Section>
@@ -161,8 +161,8 @@ export default function ArtesanoCase() {
                     <p>
                       The first round, done with Claude, redrew the old seal as a clean vector, then
                       rebuilt it with the client&apos;s own symbol. Both were tidier and still
-                      looked like the old logo. The café was new, with no history to keep, so I
-                      asked for more modern options.
+                      looked like the old logo. The coffee shop was new, with no history to keep, so
+                      I asked for more modern options.
                     </p>
                     <p>
                       Four new directions followed, drawn in code by Claude: wheat steam, editorial,
@@ -228,7 +228,7 @@ export default function ArtesanoCase() {
                       zoom
                       caption={{
                         kicker: "Mockup made with AI",
-                        text: "The café has not opened; these are illustrations, not real products.",
+                        text: "The coffee shop has not opened; these are illustrations, not real products.",
                       }}
                     />
                   </div>
@@ -266,8 +266,8 @@ export default function ArtesanoCase() {
                     PDF with an editable Figma file, a presentation film, and three mockups.
                   </p>
                   <p>
-                    The café has not opened yet, so there are no real applications or numbers to
-                    show.
+                    The coffee shop has not opened yet, so there are no real applications or numbers
+                    to show.
                   </p>
                 </div>
               </Section>

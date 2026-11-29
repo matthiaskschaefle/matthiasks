@@ -1086,10 +1086,10 @@ export default function DoctorCase() {
                           />
                         </svg>
                       </span>
-                      A café logo that only existed as a JPG
+                      A coffee shop logo that only existed as a JPG
                     </div>
                     <div className="case-pagination-desc">
-                      A print-ready mark and brand guide for a new café.
+                      A print-ready mark and brand guide for a new coffee shop.
                     </div>
                   </Link>
                   <Link to="/duopet" className="case-pagination-card case-pagination-next">

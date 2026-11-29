@@ -109,12 +109,12 @@ export const ROUTES = [
     path: "/artesano",
     caseStudy: { year: "2026", image: "/media/artesano-film-poster.jpg" },
     page: "artesano",
-    title: "Café Brand Identity Case Study | Matthias Schaefle",
+    title: "Coffee Shop Brand Identity Case Study | Matthias Schaefle",
     description:
-      "Brand identity for Artesano Cafeteria, a new café in Brazil: a logo that only existed as a JPG, rebuilt as a print-ready mark with a 14-page brand guide.",
-    ogTitle: "A café logo that only existed as a JPG",
+      "Brand identity for Artesano Cafeteria, a new coffee shop in Brazil: a logo that only existed as a JPG, rebuilt as a print-ready mark with a 14-page brand guide.",
+    ogTitle: "A coffee shop logo that only existed as a JPG",
     ogDescription:
-      "A new mark and brand guide for a café in Brazil, approved the day after the brief.",
+      "A new mark and brand guide for a coffee shop in Brazil, approved the day after the brief.",
     footerTagline: "Thanks for visiting. Research, interface design, and prototyping.",
   },
   {

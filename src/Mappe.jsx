@@ -306,7 +306,7 @@ export default function MappeCase() {
                   <Link to="/artesano" className="case-pagination-card case-pagination-next">
                     <div className="case-pagination-label">Next case</div>
                     <div className="case-pagination-title">
-                      A café logo that only existed as a JPG
+                      A coffee shop logo that only existed as a JPG
                       <span className="case-pagination-arrow" aria-hidden="true">
                         <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
                           <path
@@ -320,7 +320,7 @@ export default function MappeCase() {
                       </span>
                     </div>
                     <div className="case-pagination-desc">
-                      A print-ready mark and brand guide for a new café.
+                      A print-ready mark and brand guide for a new coffee shop.
                     </div>
                   </Link>
                 </div>
