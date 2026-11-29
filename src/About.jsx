@@ -56,7 +56,7 @@ export default function AboutPage() {
                 </p>
                 <p>
                   Since 2024 I have worked as a freelancer: a delivery app, a doctor&apos;s site, a
-                  landscaping company site, and a café brand. In 2026 I also built{" "}
+                  landscaping company site, and a coffee shop brand. In 2026 I also built{" "}
                   <Link to="/mappe">Mappe</Link>, the app I use every day to run my own job search.
                 </p>
                 <p>
@@ -129,8 +129,9 @@ export default function AboutPage() {
                   <div>
                     <h3 className="about-highlight-title">Brand to the last file</h3>
                     <div className="about-highlight-text">
-                      For <Link to="/artesano">Artesano</Link>, a new café, I turned a JPG seal into
-                      a logo in four versions, two colors, a type pairing, and a usage guide.
+                      For <Link to="/artesano">Artesano</Link>, a new coffee shop, I turned a JPG
+                      seal into a logo in four versions, two colors, a type pairing, and a usage
+                      guide.
                     </div>
                   </div>
                 </div>

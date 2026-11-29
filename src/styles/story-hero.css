@@ -79,7 +79,6 @@
   margin: 22px 0 0;
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
-  font-size: clamp(18px, 2.6vw, 24px);
   line-height: 1.45;
   min-height: 2.9em;
   text-align: center;

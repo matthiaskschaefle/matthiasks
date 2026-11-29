@@ -50,12 +50,22 @@ function eligible(el) {
 export function startSiteMotion(main) {
   if (!main || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return () => {};
 
-  main.classList.remove("page-enter");
-  void main.offsetWidth; // reinicia a animação de entrada a cada rota
-  main.classList.add("page-enter");
+  // Primeira página vinda pronta do HTML (src/main.jsx): o que já está na tela
+  // fica como está. Só o que estiver abaixo da dobra entra ao rolar.
+  const fromHtml = document.documentElement.classList.contains("is-prerendered");
+  const onScreen = (el) => {
+    const r = el.getBoundingClientRect();
+    return r.top < window.innerHeight && r.bottom > 0;
+  };
 
-  const title = main.querySelector("h1");
-  if (title && eligible(title)) title.classList.add("title-reveal");
+  if (!fromHtml) {
+    main.classList.remove("page-enter");
+    void main.offsetWidth; // reinicia a animação de entrada a cada rota
+    main.classList.add("page-enter");
+
+    const title = main.querySelector("h1");
+    if (title && eligible(title)) title.classList.add("title-reveal");
+  }
 
   const io = new IntersectionObserver(
     (entries) => {
@@ -77,6 +87,7 @@ export function startSiteMotion(main) {
     root.querySelectorAll?.(TARGETS).forEach((el) => found.push(el));
     found.forEach((el) => {
       if (!eligible(el)) return;
+      if (fromHtml && onScreen(el)) return;
       el.classList.add("rv");
       io.observe(el);
     });

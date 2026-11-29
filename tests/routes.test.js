@@ -24,13 +24,13 @@ test("route paths are unique, absolute and lowercase", () => {
   for (const path of paths) assert.match(path, /^\/([a-z0-9-]+)?$/);
 });
 
-test("every route has a title, a description and a page module wired in App.jsx", () => {
-  const app = read("src/App.jsx");
+test("every route has a title, a description and a page module in src/pages.js", () => {
+  const app = read("src/pages.js");
   for (const route of ROUTES) {
     assert.ok(route.title.length > 10, `${route.path}: title`);
     assert.ok(route.description.length > 50, `${route.path}: description`);
     const wiring = app.match(new RegExp(`\\b${route.page}: \\(\\) => import\\("\\./([\\w.]+)"\\)`));
-    assert.ok(wiring, `${route.path}: page "${route.page}" missing from PAGES in App.jsx`);
+    assert.ok(wiring, `${route.path}: page "${route.page}" missing from PAGES in src/pages.js`);
     assert.ok(
       existsSync(join(ROOT, "src", wiring[1])),
       `${route.path}: ${wiring[1]} does not exist`,

@@ -15,10 +15,21 @@ const Count = ({ item, k }) =>
   item.text ? (
     <b className="cf-num">{item.text}</b>
   ) : (
-    <b className="cf-num cf-count" style={{ "--to": item.value, "--k": k }}>
-      {item.prefix}
-      <span />
-      {item.suffix}
+    <b
+      className="cf-num cf-count"
+      style={{ "--to": item.value, "--from": item.from ?? 0, "--k": k }}
+    >
+      {/* O número de verdade fica no texto; a contagem desenhada é só visual. */}
+      <span className="ms-visually-hidden">
+        {item.prefix}
+        {item.value}
+        {item.suffix}
+      </span>
+      <span aria-hidden="true">
+        {item.prefix}
+        <span className="cf-digits" />
+        {item.suffix}
+      </span>
     </b>
   );
 

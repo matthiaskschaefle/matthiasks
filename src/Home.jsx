@@ -69,7 +69,7 @@ const WORK = [
         eyebrow: "Delivery app, pilot with 12 drivers",
         items: [
           { text: "7 to 8", label: "seconds faster per stop" },
-          { value: 98, suffix: "%", label: "record compliance, up from 92%" },
+          { value: 98, from: 92, suffix: "%", label: "record compliance, up from 92%" },
         ],
       },
       visual: {
@@ -173,7 +173,7 @@ const WORK = [
   {
     href: "/artesano",
     context: "Client work, brand identity, 2026",
-    title: "A café logo that only existed as a JPG",
+    title: "A coffee shop logo that only existed as a JPG",
     result: "Approved the day after the brief, 4 logo files, 2-color system",
     imageSrc: "/assets/portfolio/2026/10/artesano/mockup-copos.webp",
     imageAlt:
@@ -289,13 +289,13 @@ function WorkTitle({ title }) {
   const words = title.split(" ");
   const last = words.pop();
   return (
-    <h2 className="work-title">
+    <h3 className="work-title">
       {words.length > 0 ? `${words.join(" ")} ` : null}
       <span className="work-title-end">
         {last}
         <TitleArrow />
       </span>
-    </h2>
+    </h3>
   );
 }
 
@@ -377,9 +377,10 @@ export default function HomePage() {
           </section>
 
           {/* WORK INDEX */}
-          <section className="work" aria-label="Selected work">
+          <section className="work" aria-labelledby="work-heading">
             <div className="section-header">
               <TypedSectionLabel
+                id="work-heading"
                 className="section-label"
                 prefersReducedMotion={shouldReduceMotion}
                 standalone

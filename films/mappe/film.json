@@ -44,10 +44,6 @@
       "caption": "Dashboard, with demo data: the summary comes first. A late follow-up has its own buttons, and the list filters by status in one tap.",
       "steps": [
         {
-          "scroll": 170,
-          "seconds": 0.8
-        },
-        {
           "note": ".c-stat--hero",
           "text": "Summary first",
           "hold": 1.6,
@@ -134,10 +130,6 @@
       "settle": 1500,
       "caption": "Jobs: Claude searches every morning and drops new jobs in an inbox. I decide to apply or discard.",
       "steps": [
-        {
-          "scroll": 200,
-          "seconds": 0.8
-        },
         {
           "note": ".c-job >> nth=0",
           "text": "Found this morning, with a note on why it fits",
