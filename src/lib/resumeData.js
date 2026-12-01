@@ -27,9 +27,20 @@ export const resume = {
   site: { value: "www.matthiasks.com", href: "https://matthiasks.com" },
 
   intro:
-    "UX/UI Designer in Berlin. Paid client work on operational flows and service websites, from research to delivered interface design. This portfolio is built in React and Vite.",
+    "UX/UI Designer in Berlin who designs and ships. Paid client work from research to delivered interface, and live front-end in React and TypeScript built with Claude Code.",
 
   experience: [
+    {
+      title: "Designer and builder: Mappe",
+      kind: "Own product, live",
+      period: "2026",
+      summary:
+        "Job-application tracker I designed and built for my own job search, live on Vercel with a Supabase backend.",
+      bullets: [
+        "Built in React and TypeScript with Claude Code, on my own design system: tokens in one source file, documented components, spring-based motion.",
+        "A scheduled AI agent searches for jobs every day and writes the results into the app.",
+      ],
+    },
     {
       title: "UX/UI Designer: Marcelo Gramas website",
       kind: "Paid freelance client project",
@@ -48,8 +59,7 @@ export const resume = {
       summary:
         "Redesign of a delivery confirmation flow for a regional delivery company in Brazil.",
       bullets: [
-        "I led the field sessions and designed the receiver confirmation flow.",
-        "Field research with 5 couriers. Pilot with 12 drivers over three weeks.",
+        "I led the field sessions with 5 couriers and designed the receiver confirmation flow. Pilot with 12 drivers over three weeks.",
         "7 to 8 seconds faster per stop and 2 fewer taps. Record compliance from 92% to 98%, figures from the development and data team.",
       ],
     },
@@ -60,37 +70,21 @@ export const resume = {
       summary:
         "Research, information architecture, visual identity, responsive UI, and website delivery for a plastic surgeon.",
       bullets: [
-        "Used patient interviews and recurring social-media questions to define the information architecture, content hierarchy, and responsive interface.",
-        "Created the visual identity and delivered the website for independent client updates; the identity remains in use.",
+        "Patient interviews and recurring social-media questions shaped the information architecture. The visual identity remains in use.",
       ],
     },
   ],
 
-  educationalProjects: [
-    {
-      title: "DuoPet",
-      kind: "Course project",
-      period: "2023",
-      summary:
-        "Educational UX course prototype for veterinary appointment booking, pair work with Leticia Magri.",
-      bullets: [
-        "Both of us worked across a survey of 164 pet owners, 5 interviews, and two small-sample usability rounds.",
-      ],
-    },
-  ],
+  educationalProjects: [],
 
   skills: [
     {
       title: "UX Design",
-      body: "Field observation and interviews, interaction design, prototyping, and a client style guide. Usability rounds on the DuoPet course project.",
+      body: "Field observation and interviews, interaction design, prototyping, and a client style guide. Usability rounds and design systems shared by Figma and code.",
     },
     {
       title: "Tools",
-      body: "Figma, FigJam, React/Vite, HTML/CSS, Tailwind, Cursor, Codex, Claude, Notion, Linear.",
-    },
-    {
-      title: "Technical prototyping",
-      body: "Figma to responsive React prototypes, including this portfolio.",
+      body: "Figma, FigJam, React/Vite, TypeScript, HTML/CSS, Tailwind, Supabase, Vercel, Claude Code, Cursor, Codex, Notion, Linear.",
     },
     {
       title: "Languages",

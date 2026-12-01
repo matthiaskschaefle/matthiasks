@@ -73,14 +73,16 @@ export default function Resume() {
               ))}
             </section>
 
-            <section className="resume-section" aria-labelledby="resume-edu-projects">
-              <h2 className="resume-label" id="resume-edu-projects">
-                Selected educational project
-              </h2>
-              {resume.educationalProjects.map((job) => (
-                <ResumeEntry key={job.title} job={job} />
-              ))}
-            </section>
+            {resume.educationalProjects.length > 0 && (
+              <section className="resume-section" aria-labelledby="resume-edu-projects">
+                <h2 className="resume-label" id="resume-edu-projects">
+                  Selected educational project
+                </h2>
+                {resume.educationalProjects.map((job) => (
+                  <ResumeEntry key={job.title} job={job} />
+                ))}
+              </section>
+            )}
 
             <div className="resume-section resume-cols">
               <section aria-labelledby="resume-skills">

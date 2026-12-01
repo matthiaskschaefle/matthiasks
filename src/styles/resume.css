@@ -280,11 +280,11 @@
   .resume-intro {
     font-size: 10pt;
     line-height: 1.45;
-    margin-top: 12px;
+    margin-top: 8px;
   }
 
   .resume-section {
-    margin-top: 14px;
+    margin-top: 10px;
   }
   .resume-label {
     font-size: 8.5pt;
@@ -293,7 +293,7 @@
   }
 
   .resume-job + .resume-job {
-    margin-top: 10px;
+    margin-top: 7px;
   }
   .resume-job-title {
     font-size: 11pt;
