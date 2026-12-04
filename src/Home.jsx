@@ -4,6 +4,7 @@ import { DURATION, EASE, STAGGER } from "@/lib/animations";
 import TypedSectionLabel from "./components/TypedSectionLabel.jsx";
 import { POSITIONING } from "./lib/positioning.js";
 import HeroMorph from "./components/HeroMorph.jsx";
+import GridField from "./components/GridField.jsx";
 import CardFilm from "./components/CardFilm.jsx";
 import { getImageDims } from "./components/mockups/imageDims.js";
 import homeCss from "./styles/home.css?inline";
@@ -362,6 +363,7 @@ export default function HomePage() {
       <style>{homeCss}</style>
 
       <main id="main" className="page home-page">
+        <GridField />
         <div className="page-inner">
           {/* HERO */}
           <section className="hero">

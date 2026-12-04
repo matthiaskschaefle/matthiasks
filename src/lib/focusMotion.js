@@ -11,6 +11,9 @@
  * - Além da rolagem, a escolha é refeita quando o layout muda (fontes,
  *   imagens), quando a página volta do cache do Safari e quando a aba volta a
  *   ficar visível. Nesses dois últimos casos a peça ativa recomeça a tocar.
+ * - Peças "lead" (o hero da home) ganham sempre que estão quase inteiras na
+ *   tela. Em telas altas a linha de foco cai abaixo do hero e o primeiro card
+ *   roubava o movimento: o hero ficava parado no desktop.
  */
 const items = new Set();
 let active = new Set();
@@ -38,6 +41,17 @@ function pick() {
   let best = null;
   let bestScore = Infinity;
   for (const item of items) {
+    if (!item.lead) continue;
+    const r = item.el.getBoundingClientRect();
+    if (!r.height) continue;
+    const visible = Math.min(r.bottom, vh) - Math.max(r.top, 0);
+    if (visible >= r.height * 0.6) {
+      best = item;
+      bestScore = -1;
+    }
+  }
+  for (const item of items) {
+    if (bestScore < 0) break;
     const r = item.el.getBoundingClientRect();
     rects.set(item, r);
     if (!r.height) continue;
@@ -85,8 +99,8 @@ function listen(on) {
   }
 }
 
-export function registerFocus(el, play, pause) {
-  const item = { el, play, pause };
+export function registerFocus(el, play, pause, { lead = false } = {}) {
+  const item = { el, play, pause, lead };
   items.add(item);
   if (!listening) {
     listening = true;
