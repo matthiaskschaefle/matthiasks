@@ -21,10 +21,11 @@ const WORK = [
     href: "/marcelo-gramas",
     context: "Paid client work, research, design system, shipped site, 2026",
     title: "What clients needed to see before asking for a quote",
-    result: "8 contacts and 5 new jobs in its first month, 4 client interviews",
+    result:
+      "4 client interviews. 8 contacts and 5 new jobs in the first month, by the client's count",
     imageSrc: "/assets/portfolio/2026/10/marcelo-gramas/mockup.webp",
     imageAlt:
-      "Animation: 8 contacts and 5 new jobs in the first month, then the live Marcelo Gramas site",
+      "Animation: 8 contacts and 5 new jobs in the first month by the client's count, then the live Marcelo Gramas site",
     film: {
       theme: {
         dark: "#122218",
@@ -34,7 +35,7 @@ const WORK = [
         accent: "#2f6b3c",
       },
       numbers: {
-        eyebrow: "Marcelo Gramas, first month live",
+        eyebrow: "Marcelo Gramas, first month, client's count",
         items: [
           { value: 8, label: "contacts through the site" },
           { value: 5, label: "became new jobs" },

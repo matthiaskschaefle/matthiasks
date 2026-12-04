@@ -250,6 +250,12 @@
 }
 
 @media print {
+  /* Scroll reveals never fire on paper: everything prints visible. */
+  .rv {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+  }
   .site-header,
   .site-footer,
   .resume-actions,
@@ -290,7 +296,7 @@
   }
 
   .resume-section {
-    margin-top: 14px;
+    margin-top: 10px;
   }
   .resume-label {
     padding-bottom: 4px;
@@ -298,7 +304,7 @@
   }
 
   .resume-job + .resume-job {
-    margin-top: 10px;
+    margin-top: 7px;
   }
   .resume-job-title {
   }
