@@ -213,6 +213,7 @@ export default function HeroMorph() {
         visible = false;
         cancelAnimationFrame(raf);
       },
+      { lead: true },
     );
     return () => {
       unregister();

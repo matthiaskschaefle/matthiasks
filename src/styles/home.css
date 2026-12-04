@@ -1023,3 +1023,25 @@ img {
 .card-film.is-still .cf-count {
   --cf-n: var(--to);
 }
+
+/* Square grid behind the hero (src/components/GridField.jsx). It fades out
+   toward the edges and before the project list, so the work stays the focus. */
+.grid-field {
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: min(1040px, 118vh);
+  pointer-events: none;
+  -webkit-mask-image: radial-gradient(ellipse 78% 82% at 50% 24%, #000 38%, transparent 82%);
+  mask-image: radial-gradient(ellipse 78% 82% at 50% 24%, #000 38%, transparent 82%);
+}
+
+@media (max-width: 768px) {
+  .grid-field {
+    height: 720px;
+    -webkit-mask-image: radial-gradient(ellipse 95% 70% at 50% 28%, #000 30%, transparent 80%);
+    mask-image: radial-gradient(ellipse 95% 70% at 50% 28%, #000 30%, transparent 80%);
+  }
+}
