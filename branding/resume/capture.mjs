@@ -95,7 +95,7 @@ try {
         /92% to 98%/.test(text) && /7 to 8 seconds/.test(text) && /2 fewer taps/.test(text),
       contribuicaoConfirmacao:
         /led the field sessions/.test(text) && /receiver confirmation flow/.test(text),
-      dataPresente: /2026 to present/.test(text),
+      dataPresente: /2026 to present|Aug 2026 to Mar 2027/.test(text),
       semProductDesigner: !/Product Designer/.test(text),
       educacaoUnica: document.querySelectorAll(".resume-edu").length === 4,
       licenciatura: /Licenciatura in Biological Sciences/.test(text),
@@ -103,7 +103,7 @@ try {
       intercambio: /Late 2014 to early 2016/.test(text),
       wbsAlemao: /Deutsch für den Beruf/.test(text),
       semFaseNaoIniciada: !/has not started|comes next/.test(text),
-      alemaoB2: /German \(B2\)/.test(text),
+      alemaoB2: /German \(B2\)/.test(text) && !/telc|B1/.test(text),
       links: {
         tel: hrefs.includes("tel:+4915205830511"),
         mail: hrefs.includes("mailto:matthias.k.schaefle@gmail.com"),
@@ -112,7 +112,7 @@ try {
     };
   });
 
-  const expected = ["Space Grotesk", "Inter", "JetBrains Mono"];
+  const expected = ["Mona Sans", "Figtree"];
   const fontsLoaded = expected.every((fam) =>
     validation.faces.some((f) => f.family === fam && f.status === "loaded"),
   );

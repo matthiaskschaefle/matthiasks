@@ -197,8 +197,8 @@ const SERVICES_BULLETS = [
 const HERO_STATS = [
   { value: "4", label: "client interviews" },
   { value: "2", label: "hypotheses the interviews corrected" },
-  { value: "8", label: "contacts through the site in its first month" },
-  { value: "5", label: "of those contacts became jobs" },
+  { value: "8", label: "contacts through the site in its first month, by the client's count" },
+  { value: "5", label: "of those contacts became jobs, by the client's count" },
 ];
 
 const SYSTEM_COUNTS = [
@@ -320,8 +320,8 @@ export default function MarceloGramasCase() {
               <div className="in-short-item">
                 <div className="in-short-label">Result</div>
                 <p className="in-short-text">
-                  Live at marcelogramas.com.br since October 14, 2026. Eight contacts came through
-                  the site in its first month, and five became jobs.
+                  Live at marcelogramas.com.br since October 14, 2026. By the client&apos;s count,
+                  eight contacts came through the site in its first month, and five became jobs.
                 </p>
               </div>
             </div>
