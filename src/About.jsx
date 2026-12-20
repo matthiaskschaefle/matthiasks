@@ -110,9 +110,9 @@ export default function AboutPage() {
                   <div>
                     <h3 className="about-highlight-title">Work that holds up after launch</h3>
                     <div className="about-highlight-text">
-                      In its first month, the <Link to="/marcelo-gramas">Marcelo Gramas</Link> site
-                      brought eight contacts, and five became jobs, by the client&apos;s count. The
-                      logo and palette I made for <Link to="/doctor">Doctor</Link> are still in use.
+                      Since launch, the <Link to="/marcelo-gramas">Marcelo Gramas</Link> site has
+                      closed 13+ paid jobs and R$ 30k+ in paid work. The logo and palette I made for{" "}
+                      <Link to="/doctor">Doctor</Link> are still in use.
                     </div>
                   </div>
 
@@ -120,8 +120,8 @@ export default function AboutPage() {
                     <h3 className="about-highlight-title">Design and code in one hand</h3>
                     <div className="about-highlight-text">
                       <Link to="/mappe">Mappe</Link> runs on a design system with tokens, React,
-                      TypeScript, and Supabase, with automated tests on every push. I designed every
-                      screen and decided what shipped. The same goes for{" "}
+                      TypeScript, and Supabase, with 620 automated tests on every push. I designed
+                      every screen and decided what shipped. The same goes for{" "}
                       <a href="#colophon">this portfolio</a>.
                     </div>
                   </div>

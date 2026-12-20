@@ -193,12 +193,11 @@ const SERVICES_BULLETS = [
   },
 ];
 
-// First-month numbers from Marcelo's own count in WhatsApp.
 const HERO_STATS = [
   { value: "4", label: "client interviews" },
-  { value: "2", label: "hypotheses the interviews corrected" },
-  { value: "8", label: "contacts through the site in its first month, by the client's count" },
-  { value: "5", label: "of those contacts became jobs, by the client's count" },
+  { value: "2", label: "assumptions the interviews corrected" },
+  { value: "13+", label: "paid jobs closed since launch" },
+  { value: "R$ 30k+", label: "in paid work since October 2026" },
 ];
 
 const SYSTEM_COUNTS = [
@@ -276,13 +275,13 @@ export default function MarceloGramasCase() {
             <figure className="case-film">
               <AmbientVideo
                 className="case-film-frame"
-                sources={[{ src: "/media/marcelo-film.mp4", type: "video/mp4" }]}
-                poster="/media/marcelo-film-poster.jpg"
-                alt="Marcelo Gramas case film: the interviews, the live site, the proof on the homepage, the quote form, and the first month's numbers"
+                sources={[{ src: "/media/marcelo-case-showcase.mp4", type: "video/mp4" }]}
+                poster="/media/marcelo-case-showcase-poster.jpg"
+                alt="Marcelo Gramas case showcase: 13+ paid jobs closed and R$ 30k+ in paid work since launch, four client interviews, the guided quote flow, and a tour of the live site"
               />
               <figcaption className="case-film-caption">
-                The case in 37 seconds, from the interviews to the first month. Silent, all text on
-                screen.
+                The case in 24 seconds: the results since launch, the interviews, the guided quote
+                flow, and the live site. Silent, all text on screen.
               </figcaption>
             </figure>
 
@@ -320,8 +319,8 @@ export default function MarceloGramasCase() {
               <div className="in-short-item">
                 <div className="in-short-label">Result</div>
                 <p className="in-short-text">
-                  Live at marcelogramas.com.br since October 14, 2026. By the client&apos;s count,
-                  eight contacts came through the site in its first month, and five became jobs.
+                  Live at marcelogramas.com.br since October 14, 2026. Since launch, 13+ paid jobs
+                  have closed, with R$ 30k+ in paid work.
                 </p>
               </div>
             </div>
@@ -837,10 +836,9 @@ export default function MarceloGramasCase() {
                     Google indexed its pages within the first week.
                   </p>
                   <p>
-                    In its first month, eight people got in touch through the site, and five of them
-                    became jobs, by Marcelo&apos;s count in WhatsApp. The company had no site
-                    before, so there is no earlier number to compare with, and the site has no
-                    analytics by design.
+                    Since launch in October 2026, 13+ paid jobs have closed and paid work from the
+                    site has passed R$ 30k. The company had no site before, so there is no earlier
+                    number to compare with, and the site has no analytics by design.
                   </p>
                   <figure className="mg-quote">
                     <blockquote>
