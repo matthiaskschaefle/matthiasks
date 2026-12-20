@@ -83,7 +83,7 @@ export const ROUTES = [
   },
   {
     path: "/marcelo-gramas",
-    caseStudy: { year: "2026", image: "/media/marcelo-film-poster.jpg" },
+    caseStudy: { year: "2026", image: "/media/marcelo-case-showcase-poster.jpg" },
     page: "marcelo",
     title: "Landscaping Website UX Case Study | Matthias Schaefle",
     description:
@@ -95,7 +95,7 @@ export const ROUTES = [
   },
   {
     path: "/mappe",
-    caseStudy: { year: "2026", image: "/media/mappe-film-poster.jpg" },
+    caseStudy: { year: "2026", image: "/media/mappe-case-showcase-poster.jpg" },
     page: "mappe",
     title: "Job Search Tracker Product Case Study | Matthias Schaefle",
     description:

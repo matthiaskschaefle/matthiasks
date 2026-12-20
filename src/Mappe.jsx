@@ -21,10 +21,10 @@ const CASE_SECTIONS = [
 ];
 
 const HERO_STATS = [
-  { value: "1", label: "job search by Claude every day" },
-  { value: "3", label: "inbox checks for replies a day" },
-  { value: "16", label: "automated tests on every push" },
-  { value: "3", label: "places merged into one: tracker, Gmail, folders" },
+  { value: "199", label: "jobs discovered and scored" },
+  { value: "51", label: "applications tracked" },
+  { value: "42", label: "daily AI searches completed" },
+  { value: "620", label: "automated tests passing on push" },
 ];
 
 const IMG = "/assets/portfolio/2026/11/mappe";
@@ -65,13 +65,13 @@ export default function MappeCase() {
             <figure className="case-film">
               <AmbientVideo
                 className="case-film-frame"
-                sources={[{ src: "/media/mappe-film.mp4", type: "video/mp4" }]}
-                poster="/media/mappe-film-poster.jpg"
-                alt="Mappe case film with demo data: a cursor uses the dashboard, snoozes a late follow-up, filters the list, changes a status, and saves a job from the daily search"
+                sources={[{ src: "/media/mappe-case-showcase.mp4", type: "video/mp4" }]}
+                poster="/media/mappe-case-showcase-poster.jpg"
+                alt="Mappe case showcase with demo data: 199 jobs discovered and scored, 51 applications tracked, 42 daily AI searches, 620 automated tests, the architecture, and a tour of the interface"
               />
               <figcaption className="case-film-caption">
-                The case in 54 seconds, with the product in use. Silent, all text on screen. Every
-                screen shows demo data.
+                The case in 22 seconds: production numbers, the architecture, and the product in
+                use. Silent, all text on screen. Every screen shows demo data.
               </figcaption>
             </figure>
 
@@ -107,8 +107,8 @@ export default function MappeCase() {
               <div className="in-short-item">
                 <div className="in-short-label">Result</div>
                 <p className="in-short-text">
-                  One app I open every day. Claude looks for jobs each morning and reads the
-                  replies, and I only decide what to do next.
+                  One app I open every day. 199 jobs discovered and scored, 51 applications tracked,
+                  42 daily AI searches completed, and 620 automated tests passing on every push.
                 </p>
               </div>
             </div>
@@ -207,7 +207,7 @@ export default function MappeCase() {
                       the next morning.
                     </p>
                     <Figure
-                      src={`${IMG}/vagas.webp`}
+                      src="/assets/portfolio/2026/11/mappe/vagas.webp"
                       alt="The jobs tab with demo data: two new jobs with notes, and a button to run the search now"
                       zoom
                       caption={{ kicker: "Jobs", text: "The daily search, with demo data." }}
@@ -274,7 +274,7 @@ export default function MappeCase() {
                   <p>
                     React, TypeScript, and Supabase, deployed on Vercel. AI coding agents wrote most
                     of the code; I wrote the requirements, designed every screen, and judged each
-                    result in the browser. Sixteen automated tests run on every push.
+                    result in the browser. 620 automated tests run on every push.
                   </p>
                 </div>
               </Section>

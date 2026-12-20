@@ -10,7 +10,7 @@ import { registerFocus } from "../lib/focusMotion.js";
  *   play, e tenta de novo no próximo toque na página.
  * - O card que envolve o vídeo é um link: o vídeo nunca pega o clique.
  */
-export default function AmbientVideo({ sources, poster, alt, className = "" }) {
+export default function AmbientVideo({ sources, poster, alt, className = "", autoPlay = false }) {
   const ref = useRef(null);
   const [still] = useState(
     () =>
@@ -56,6 +56,7 @@ export default function AmbientVideo({ sources, poster, alt, className = "" }) {
           ref={ref}
           className="ambient-video__media"
           poster={poster}
+          autoPlay={autoPlay}
           muted
           loop
           playsInline

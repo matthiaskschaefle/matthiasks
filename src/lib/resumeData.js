@@ -38,7 +38,7 @@ export const resume = {
         "First website for a landscaping company in Brazil, from client research to a live site.",
       bullets: [
         "Interviewed 4 clients, which corrected 2 of my starting hypotheses. Designed the site structure for three kinds of buyer, the visual identity and logo, and a design system shared by code and Figma.",
-        "8 contacts through the site and 5 new jobs in the first month, by the client's count.",
+        "13+ paid jobs closed and R$ 30k+ in paid work since launch in October 2026.",
       ],
     },
     {

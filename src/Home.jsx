@@ -5,6 +5,7 @@ import TypedSectionLabel from "./components/TypedSectionLabel.jsx";
 import { POSITIONING } from "./lib/positioning.js";
 import HeroMorph from "./components/HeroMorph.jsx";
 import GridField from "./components/GridField.jsx";
+import AmbientVideo from "./components/AmbientVideo.jsx";
 import CardFilm from "./components/CardFilm.jsx";
 import { getImageDims } from "./components/mockups/imageDims.js";
 import homeCss from "./styles/home.css?inline";
@@ -21,33 +22,13 @@ const WORK = [
     href: "/marcelo-gramas",
     context: "Paid client work, research, design system, shipped site, 2026",
     title: "What clients needed to see before asking for a quote",
-    result:
-      "4 client interviews. 8 contacts and 5 new jobs in the first month, by the client's count",
+    result: "4 client interviews. 13+ paid jobs closed and R$ 30k+ in paid work since launch",
     imageSrc: "/assets/portfolio/2026/10/marcelo-gramas/mockup.webp",
     imageAlt:
-      "Animation: 8 contacts and 5 new jobs in the first month by the client's count, then the live Marcelo Gramas site",
-    film: {
-      theme: {
-        dark: "#122218",
-        darkTop: "#2b4a32",
-        light: "#f3f1e5",
-        ink: "#1c2a1f",
-        accent: "#2f6b3c",
-      },
-      numbers: {
-        eyebrow: "Marcelo Gramas, first month, client's count",
-        items: [
-          { value: 8, label: "contacts through the site" },
-          { value: 5, label: "became new jobs" },
-        ],
-      },
-      visual: {
-        kind: "browser",
-        eyebrow: "marcelogramas.com.br",
-        text: "A site clients read before calling.",
-        url: "marcelogramas.com.br",
-        images: ["/assets/portfolio/2026/10/marcelo-gramas/home-desktop.webp"],
-      },
+      "Loop: the live Marcelo Gramas site on desktop and phone, then 13+ paid jobs closed and R$ 30k+ in paid work since launch",
+    preview: {
+      src: "/media/marcelo-home-preview.mp4",
+      poster: "/media/marcelo-home-preview-poster.jpg",
     },
     featured: true,
   },
@@ -87,88 +68,13 @@ const WORK = [
     href: "/mappe",
     context: "Personal product, UI, design system, front end, 2026",
     title: "The tracker I built for my own job search",
-    result: "Daily AI job search, 3 inbox checks a day, 16 automated tests",
+    result: "199 jobs discovered and scored, 51 applications tracked, 620 automated tests on push",
     imageSrc: "/assets/portfolio/2026/11/mappe/painel.webp",
     imageAlt:
-      "Animation: daily AI job search, 3 inbox checks a day, 16 automated tests, then pieces of the Mappe interface with demo data",
-    film: {
-      theme: {
-        dark: "#1f165a",
-        darkTop: "#3c2baa",
-        light: "#f1f1f3",
-        ink: "#18181b",
-        accent: "#4b37d1",
-      },
-      numbers: {
-        eyebrow: "Mappe, my own job-search tracker",
-        items: [
-          { text: "Daily", label: "AI job search" },
-          { value: 3, label: "inbox checks a day" },
-          { value: 16, label: "automated tests" },
-        ],
-      },
-      visual: {
-        kind: "fragments",
-        text: "Designed, built and used by me.",
-        pieces: [
-          {
-            src: "/assets/portfolio/2026/11/mappe/painel.webp",
-            iw: 1440,
-            ih: 900,
-            x: 0.096,
-            y: 0.415,
-            w: 0.3,
-            h: 0.575,
-            left: 0,
-            top: 22,
-            z: 90,
-            size: 0.3,
-            rot: -2,
-          },
-          {
-            src: "/assets/portfolio/2026/11/mappe/painel.webp",
-            iw: 1440,
-            ih: 900,
-            x: 0.43,
-            y: 0.48,
-            w: 0.43,
-            h: 0.43,
-            left: 34,
-            top: 8,
-            z: -120,
-            size: 0.42,
-            rot: 3,
-          },
-          {
-            src: "/assets/portfolio/2026/11/mappe/vagas.webp",
-            iw: 1440,
-            ih: 900,
-            x: 0.075,
-            y: 0.205,
-            w: 0.555,
-            h: 0.345,
-            left: 16,
-            top: 58,
-            z: 40,
-            size: 0.48,
-            rot: -2,
-          },
-          {
-            src: "/assets/portfolio/2026/11/mappe/vagas.webp",
-            iw: 1440,
-            ih: 900,
-            x: 0.675,
-            y: 0.0,
-            w: 0.265,
-            h: 0.41,
-            left: 62,
-            top: 30,
-            z: 150,
-            size: 0.26,
-            rot: 3,
-          },
-        ],
-      },
+      "Loop: the Mappe dashboard with demo data, then 199 jobs discovered and scored, 51 applications tracked, and 620 automated tests on push",
+    preview: {
+      src: "/media/mappe-home-preview.mp4",
+      poster: "/media/mappe-home-preview-poster.jpg",
     },
     featured: true,
   },
@@ -305,7 +211,18 @@ function WorkContext({ context }) {
   return <span className="work-context">{context}</span>;
 }
 
-function WorkItem({ href, context, title, result, imageSrc, imageAlt, film, featured, order = 0 }) {
+function WorkItem({
+  href,
+  context,
+  title,
+  result,
+  imageSrc,
+  imageAlt,
+  film,
+  preview,
+  featured,
+  order = 0,
+}) {
   const shouldReduceMotion = useReducedMotion();
   const itemInitial = shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 20 };
   const itemVisible = shouldReduceMotion ? { opacity: 1 } : { opacity: 1, y: 0 };
@@ -325,7 +242,16 @@ function WorkItem({ href, context, title, result, imageSrc, imageAlt, film, feat
     >
       <div className="work-media">
         <div className="work-media-motion">
-          {film ? (
+          {preview ? (
+            <div className="work-media-video">
+              <AmbientVideo
+                sources={[{ src: preview.src, type: "video/mp4" }]}
+                poster={preview.poster}
+                alt={imageAlt}
+                autoPlay
+              />
+            </div>
+          ) : film ? (
             <div className="work-media-video">
               <CardFilm film={film} alt={imageAlt} />
             </div>
