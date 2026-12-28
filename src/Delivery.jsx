@@ -21,7 +21,7 @@ const CASE_SECTIONS = [
 const OPENING = {
   title: project.title,
   subtitle:
-    "A redesign of the confirmation flow for a regional delivery company in Brazil, inside the screens drivers already used.",
+    "A redesign of the confirmation flow in the internal app of a regional delivery company in Brazil, inside the screens drivers already used.",
   points: [
     {
       label: "Context",
@@ -40,7 +40,7 @@ const OPENING = {
     { label: "Client", value: "Delivery company under NDA, via Vulpes Studio" },
     { label: "Role", value: "UX/UI designer, field research lead" },
     { label: "Timeline", value: "2025, about three weeks to handoff" },
-    { label: "Status", value: "Piloted with 12 drivers for 3 weeks" },
+    { label: "Status", value: "Live in production" },
   ],
   caption: "The redesigned flow in a prototype with invented data.",
   stats: [
@@ -100,7 +100,7 @@ export default function DeliveryCase() {
                 designer and the client&apos;s operations lead.
               </p>
             }
-            note="The app name and visual identity were changed to comply with a non-disclosure agreement."
+            note="The app name and visual identity were changed to comply with a non-disclosure agreement, and the data on the screens is invented."
           />
 
           <CaseNav sections={CASE_SECTIONS} />
@@ -248,8 +248,9 @@ export default function DeliveryCase() {
               </p>
               <h3 className="case-subsection-title">What this does not prove</h3>
               <p>
-                We projected 30 to 40% fewer disputes from the pilot. That is a projection, not a
-                measured drop, and three weeks are not a full production period.
+                The redesign went into production after the pilot. I no longer work with the
+                company, so the numbers here stop at those three weeks. The 30 to 40% fewer disputes
+                we projected remain a projection, not a measured drop.
               </p>
             </div>
           </CaseSection>
