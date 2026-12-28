@@ -22,10 +22,12 @@ src/
   lib/seo.js           head tags for a route (shared by the browser and the build)
   App.jsx              router built from routes.js; root layout with header, footer, scroll restoration
   Home.jsx, About.jsx, Resume.jsx, Legal.jsx
-  Delivery.jsx, MarceloGramas.jsx, Doctor.jsx, DuoPet.jsx   case studies
-  components/          header, footer, case contents, video, parallax, typewriter
+  MarceloGramas.jsx, Delivery.jsx, Mappe.jsx, Artesano.jsx, Doctor.jsx, DuoPet.jsx   case studies
+  lib/projects.js      the projects once: title, result, role and picture for the home, the cases and "Next project"
+  components/          header, footer, project pictures, video
+  components/case/     the frame of a case: opening, section bar, before and after, closing
   components/mockups/  device frames, before/after, annotated pages, hotspots, gallery, lightbox
-  styles/              one stylesheet per page, plus the CSS reset
+  styles/              one stylesheet per page, one for the main cases (case.css), shared pieces (system.css), CSS reset
 scripts/
   vite-plugin-route-html.js   writes one HTML file per route, 404.html and sitemap.xml
   security-headers.js         CSP and other headers, served by `vite preview`
@@ -52,11 +54,15 @@ This uses React Router's data router, about 17 kB gzipped more than the plain `B
 
 ### Styles
 
-Each page keeps its own stylesheet in `src/styles/`. Page stylesheets are mounted with the page and removed when it unmounts, because pages intentionally reuse class names such as `.page` with different values. Shared tokens and components live in `src/index.css` and `src/components/mockups/mockups.css`.
+Each page keeps its own stylesheet in `src/styles/`; the five main cases share `case.css`. Page stylesheets are mounted with the page and removed when it unmounts, because pages intentionally reuse class names such as `.page` with different values. Shared tokens and components live in `src/index.css` and `src/components/mockups/mockups.css`.
 
 ### Motion and accessibility
 
-Motion runs through Framer Motion with `reducedMotion="user"`, and components read the same setting through `useReducedMotion`, so the operating system preference turns off parallax, typing effects and autoplay everywhere. Images reserve their size before loading (from `imageManifest.json`), the lightbox traps focus and restores it, and case contents move focus to the section they jump to.
+Motion runs through Framer Motion with `reducedMotion="user"`, and components read the same setting through `useReducedMotion`, so the operating system preference turns off reveals and autoplay everywhere. Images reserve their size before loading (from `imageManifest.json`), the lightbox traps focus and restores it, and the section bar moves focus to the section it jumps to.
+
+### Cases
+
+Every main case uses the same frame: title, three points, facts, the product, the numbers, my role, a section bar that stays at the top while reading, and a closing with the next project. The home videos carry printed text around the product, so `ClipVideo` plays only the product scene, framed on the product. The files stay untouched, and the numbers are real text on the page.
 
 ### Security
 
@@ -70,7 +76,7 @@ The production policy only allows scripts, styles, fonts, images, media and conn
 | `npm run format:check` | Prettier formatting |
 | `npm run images:check` | `imageManifest.json` matches the image files |
 | `npm test` | Route table, head tags, sitemap, server config, house style, and that no client name under NDA appears anywhere (stored only as hashes) |
-| `npm run smoke` | Every route at 1440 and 390 px in a browser: one `<h1>`, the right title, no console error, no CSP violation, scroll position on navigation |
+| `npm run smoke` | Every route at 1440 and 390 px in a browser: one `<h1>`, the right title, no horizontal overflow, the section bar in place, no console error, no CSP violation, scroll position on navigation |
 
 ## Deploy
 

@@ -40,7 +40,7 @@ try {
       h: r.height,
       texto: og.textContent.replace(/\s+/g, " ").trim(),
       // o motivo desta peca existir: nao pode voltar mid point nenhum
-      temMidPoint: /·|•|‧|・|∙|⋅/.test(og.textContent),
+      temMidPoint: /\u00b7|•|‧|・|∙|⋅/.test(og.textContent),
       fontes: Array.from(document.fonts).map((f) => f.family.replaceAll('"', "") + ":" + f.status),
       fundo: getComputedStyle(og).backgroundColor,
       corNome: getComputedStyle(document.querySelector(".og-name")).color,

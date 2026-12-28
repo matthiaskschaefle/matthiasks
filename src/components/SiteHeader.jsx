@@ -8,18 +8,18 @@ import HeaderClock from "./HeaderClock.jsx";
 // mostra o CV na tela e oferece o download.
 
 /**
- * Floating pill navigation.
- * Glass bar: 18px corners, no stroke, shadow for lift. Logo is the circular
- * mark, a step larger than the nav type. Resume uses the shared 8px button.
+ * Floating pill navigation, on a solid background so nothing shows through.
  * - Hides on scroll down, reappears on scroll up (js-hide-on-scroll behavior).
- * - Logo left / mono links center / "resume" CTA right (the /resume page, which offers the PDF).
- *   The nav CTA is intentionally "resume", not a contact pitch: recruiters
- *   need the CV one tap away. Contact lives in the footer.
+ * - On case pages (`fixed={false}`) it stays at the top of the page: there the
+ *   section bar is what follows the reader, and the two would overlap.
+ * - Logo left, links center, "Resume" CTA right (the /resume page, which offers
+ *   the PDF). Recruiters need the CV one tap away. Contact lives in the footer.
  */
-export default function SiteHeader() {
+export default function SiteHeader({ fixed = true }) {
   useEffect(() => {
+    if (!fixed) return undefined;
     const header = document.querySelector(".js-hide-on-scroll");
-    if (!header) return;
+    if (!header) return undefined;
 
     let lastY = window.pageYOffset || document.documentElement.scrollTop || 0;
     const threshold = 4;
@@ -42,24 +42,26 @@ export default function SiteHeader() {
 
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+  }, [fixed]);
 
   return (
     <>
       <a href="#main" className="skip-link">
         Skip to content
       </a>
-      <header className="site-header js-hide-on-scroll">
+      <header
+        className={fixed ? "site-header js-hide-on-scroll" : "site-header site-header--static"}
+      >
         <div className="site-header-pill">
           <Link className="site-header-logo" to="/" aria-label="Go to home">
             <img src={logoMks} alt="mks. logo" width="34" height="34" />
           </Link>
           <nav className="site-nav" aria-label="Main navigation">
             <NavLink to="/" className={({ isActive }) => (isActive ? "is-active" : undefined)}>
-              work
+              Work
             </NavLink>
             <NavLink to="/about" className={({ isActive }) => (isActive ? "is-active" : undefined)}>
-              about
+              About
             </NavLink>
           </nav>
           <HeaderClock />
@@ -73,7 +75,7 @@ export default function SiteHeader() {
             }
             to="/resume"
           >
-            resume
+            Resume
           </NavLink>
         </div>
       </header>

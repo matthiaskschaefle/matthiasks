@@ -54,7 +54,7 @@ export function llmsTxt(routes = ROUTES) {
     `> ${POSITIONING.seoDescription}`,
     "",
     "UX/UI Designer and Design Engineer based in Berlin, Germany. Brazilian-German.",
-    "Open to UX/UI and Product Design roles in Germany. Works in English, German and Portuguese.",
+    `${POSITIONING.availability}. Works in English, German and Portuguese.`,
     "Contact: https://www.linkedin.com/in/matthiasks/",
     "",
     "## Case studies",

@@ -32,6 +32,16 @@ test("copy uses no en dash or em dash (house style)", () => {
   assert.deepEqual(offenders, []);
 });
 
+test("no middle dot anywhere: separators are commas, spaces or layout (house style)", () => {
+  const middleDot = new RegExp("\\u00b7|&middot;|&#183;|\\\\u00b7|\\\\00b7", "i");
+  // The dash and dot checks of the branding scripts name the character by its escape.
+  const files = publishedTextFiles().filter((file) => !file.startsWith("branding/"));
+  assert.deepEqual(
+    files.filter((file) => middleDot.test(read(file))),
+    [],
+  );
+});
+
 test("the image manifest matches the files and every referenced image exists", () => {
   const { manifest, problems } = buildManifest();
   assert.deepEqual(problems, []);

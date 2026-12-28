@@ -142,19 +142,17 @@ function RootLayout() {
   }, []);
   // Motion do site: entrada da página, título e blocos que aparecem ao rolar.
   useEffect(() => startSiteMotion(document.getElementById("main")), [pathname]);
-  const isCase = ["delivery", "marcelo", "doctor", "duopet", "mappe", "artesano"].includes(
-    route?.page,
-  );
+  const isCase = Boolean(route?.caseStudy);
 
   return (
     <>
       {/* New pages open at the top; Back and Forward return to where the reader was. */}
       <ScrollRestoration />
       {isCase && <ScrollProgress key={pathname} />}
-      <CaseCursor key={pathname} selector=".work-item, .case-pagination a" />
-      <SiteHeader />
+      <CaseCursor key={pathname} selector=".work-item, .next-project" />
+      <SiteHeader fixed={!isCase} />
       <Outlet />
-      <SiteFooter tagline={route?.footerTagline} />
+      <SiteFooter />
     </>
   );
 }

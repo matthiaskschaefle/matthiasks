@@ -1,7 +1,8 @@
 // End-to-end smoke test of the production build in a real browser.
 // Serves dist/ with `vite preview` (same security headers as production) and
 // checks every route for: a clean console, no CSP violation, the right title,
-// one <h1>, and that in-app navigation opens pages at the top while Back
+// one <h1>, no horizontal overflow, the section bar of the cases at the top
+// while scrolling, and that in-app navigation opens pages at the top while Back
 // restores the previous position.
 //
 //   npm run build && node scripts/smoke.mjs
@@ -62,6 +63,18 @@ try {
 
       check((await page.title()) === route.title, `${label}: title "${await page.title()}"`);
       check((await page.locator("h1").count()) === 1, `${label}: expected exactly one <h1>`);
+      const overflow = await page.evaluate(
+        () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+      );
+      check(overflow <= 0, `${label}: ${overflow}px of horizontal overflow`);
+      if (route.caseStudy) {
+        const barTop = await page.evaluate(async () => {
+          window.scrollTo(0, document.documentElement.scrollHeight / 2);
+          await new Promise((resolve) => setTimeout(resolve, 100));
+          return document.querySelector(".case-nav").getBoundingClientRect().top;
+        });
+        check(barTop === 0, `${label}: section bar at ${barTop}px instead of the top`);
+      }
       const violations = await page.evaluate(() => window.__cspViolations);
       check(violations.length === 0, `${label}: CSP violations ${violations.join(", ")}`);
       check(problems.length === 0, `${label}: ${problems.join(" | ")}`);

@@ -4,6 +4,7 @@ import assert from "node:assert/strict";
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { NOT_FOUND, ROUTES, routeFileName, SITE_ORIGIN } from "../src/lib/routes.js";
+import { POSITIONING } from "../src/lib/positioning.js";
 import { findNdaWords, listFiles, read, ROOT } from "./helpers.js";
 
 const built = existsSync(join(ROOT, "dist/index.html"));
@@ -64,7 +65,18 @@ test("each page is pre-rendered: its <h1> and text are in the HTML file", { skip
       .replace(/\s+/g, " ");
     assert.ok(text.length > 400, `${route.path}: only ${text.length} characters of text`);
   }
-  assert.match(read("dist/index.html"), /<h1 class="hero-title">Matthias Schaefle<\/h1>/);
+  const home = read("dist/index.html");
+  assert.ok(home.includes(`<h1 class="hero-title">${POSITIONING.heroLine}</h1>`), "home: <h1>");
+  assert.match(home, /<strong>Matthias Schaefle<\/strong>/);
+});
+
+test("every page carries the footer invitation, and no page has a middle dot", { skip }, () => {
+  for (const route of ROUTES) {
+    const html = read(`dist/${routeFileName(route)}`);
+    assert.match(html, /mailto:/, `${route.path}: e-mail`);
+    assert.match(html, /href="\/legal"/, `${route.path}: Impressum`);
+    assert.ok(!html.includes("\u00b7"), `${route.path}: middle dot`);
+  }
 });
 
 test("structured data: the Person on every page, a CreativeWork on each case", { skip }, () => {

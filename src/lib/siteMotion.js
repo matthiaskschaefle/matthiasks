@@ -17,27 +17,23 @@ const TARGETS = [
   "figure",
   "blockquote",
   "table",
-  ".hero-content",
+  ".hero-copy",
   ".case-subtitle",
   ".case-hero-byline",
   ".in-short-item",
   ".case-section-body > p",
   ".case-section-body > ul",
   ".case-section-body > ol",
-  ".mg-stats > div",
-  ".about-highlights > div",
-  ".about-skill-chip",
-  ".tools-row > li",
-  ".tools-group-label",
-  ".section-header",
-  ".case-contents",
-  ".full-process-gate",
-  ".case-pagination a",
+  ".method > div",
+  ".about-step",
+  ".about-skills > div",
+  ".case-closing__lesson",
+  ".next-project",
   ".resume-section",
   ".legal-section",
 ].join(",");
 
-const SKIP = ".hero-morph, [data-no-reveal], .header-clock, .site-header";
+const SKIP = "[data-no-reveal], .header-clock, .site-header";
 
 function eligible(el) {
   if (el.classList.contains("rv")) return false;

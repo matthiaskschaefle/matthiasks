@@ -22,7 +22,6 @@ const legal = {
     "Legal notice under §5 DDG and privacy information for matthiasks.com. The site sets no cookies, uses no analytics and loads no third-party resources.",
   ogTitle: "Impressum and Privacy",
   ogDescription: "Legal notice and privacy information for matthiasks.com.",
-  footerTagline: "Legal notice and privacy.",
 };
 
 /**
@@ -35,7 +34,6 @@ const legal = {
  * @property {string} [ogDescription]  defaults to description
  * @property {string} [canonical]      path of the canonical URL, defaults to path
  * @property {boolean} [inSitemap]     defaults to true
- * @property {string} [footerTagline]  footer middle line, defaults to the general one
  * @property {{ year: string, image?: string }} [caseStudy]  marks a case study page:
  *   og:type article and a CreativeWork in the structured data; image is a
  *   1280x720 poster used for link previews
@@ -76,34 +74,30 @@ export const ROUTES = [
     title: "Delivery App Redesign | UX Case Study | Matthias Schaefle",
     description:
       "UX case study of a delivery confirmation redesign for last-mile drivers: 7 to 8 seconds faster per stop, two fewer taps, and record compliance from 92% to 98%.",
-    ogTitle: "Delivery App Redesign | UX Case Study",
+    ogTitle: "Delivery confirmations, 7 to 8 seconds faster per stop",
     ogDescription:
       "A faster delivery confirmation flow, designed from field research with last-mile drivers.",
-    footerTagline: "Thanks for visiting. Research, interface design, and prototyping.",
   },
   {
     path: "/marcelo-gramas",
-    caseStudy: { year: "2026", image: "/media/marcelo-case-showcase-poster.jpg" },
+    caseStudy: { year: "2026", image: "/media/marcelo-product.jpg" },
     page: "marcelo",
     title: "Landscaping Website UX Case Study | Matthias Schaefle",
     description:
       "Paid 2026 client project for Marcelo Gramas, a landscaping company in Brazil: four client interviews, a structure built around three kinds of buyer, and a design system shared by code and Figma.",
-    ogTitle: "What clients needed to see before asking for a quote",
+    ogTitle: "A first website that brought in 13+ paid jobs",
     ogDescription:
       "A paid 2026 website for a landscaping company in Brazil, built around the proof clients asked for.",
-    footerTagline: "Thanks for visiting. Research, interface design, and prototyping.",
   },
   {
     path: "/mappe",
-    caseStudy: { year: "2026", image: "/media/mappe-case-showcase-poster.jpg" },
+    caseStudy: { year: "2026", image: "/media/mappe-product.jpg" },
     page: "mappe",
     title: "Job Search Tracker Product Case Study | Matthias Schaefle",
     description:
       "Mappe, a personal product from 2026: a job application tracker I designed, built, and use every day, with a daily AI job search, inbox checks for replies, and its own design system.",
-    ogTitle: "The tracker I built for my own job search",
-    ogDescription:
-      "A personal product designed, built, and used every day, with demo data on every screen.",
-    footerTagline: "Thanks for visiting. Research, interface design, and prototyping.",
+    ogTitle: "The job search app I built and open every morning",
+    ogDescription: "A personal product I designed and built, in daily use since November 2026.",
   },
   {
     path: "/artesano",
@@ -112,10 +106,9 @@ export const ROUTES = [
     title: "Coffee Shop Brand Identity Case Study | Matthias Schaefle",
     description:
       "Brand identity for Artesano Cafeteria, a new coffee shop in Brazil: a logo that only existed as a JPG, rebuilt as a print-ready mark with a 14-page brand guide.",
-    ogTitle: "A coffee shop logo that only existed as a JPG",
+    ogTitle: "From a blurry JPG to a logo that is ready to print",
     ogDescription:
       "A new mark and brand guide for a coffee shop in Brazil, approved the day after the brief.",
-    footerTagline: "Thanks for visiting. Research, interface design, and prototyping.",
   },
   {
     path: "/doctor",
@@ -124,10 +117,9 @@ export const ROUTES = [
     title: "Healthcare Website UX Case Study | Matthias Schaefle",
     description:
       "Paid 2024 client project for plastic surgeon Dr. Hélio Alves: patient research, information architecture, UI, WordPress delivery, and a visual identity still in use.",
-    ogTitle: "The questions patients asked before booking",
+    ogTitle: "A clinic website built around what patients ask",
     ogDescription:
       "A paid 2024 website project for a Sao Paulo plastic surgeon, built around the questions patients asked before booking.",
-    footerTagline: "Thanks for visiting. Research, interface design, and prototyping.",
   },
   {
     path: "/duopet",
@@ -139,7 +131,6 @@ export const ROUTES = [
     ogTitle: "DuoPet: educational veterinary booking prototype",
     ogDescription:
       "A 2023 UX course prototype for booking vet appointments. Not a launched product.",
-    footerTagline: "Thanks for visiting. Research, interface design, and prototyping.",
   },
   { path: "/legal", page: "legal", ...legal, inSitemap: false },
   // A German recruiter searches for "Impressum", not "legal". Same page, one canonical URL.
