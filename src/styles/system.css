@@ -148,6 +148,7 @@
 .case-visual > :first-child {
   aspect-ratio: 16 / 9;
   height: auto;
+  overflow: hidden;
   border-radius: 20px;
   box-shadow: var(--shadow-fine);
 }

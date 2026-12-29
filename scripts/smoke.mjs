@@ -3,7 +3,9 @@
 // checks every route for: a clean console, no CSP violation, the right title,
 // one <h1>, no horizontal overflow, the section bar of the cases at the top
 // while scrolling, and that in-app navigation opens pages at the top while Back
-// restores the previous position.
+// restores the previous position. The film of each project must play on its Home
+// card and at the top of its case, whole and at 16:9; with reduced motion the
+// poster takes its place.
 //
 //   npm run build && node scripts/smoke.mjs
 //
@@ -11,6 +13,7 @@
 import { preview } from "vite";
 import { chromium } from "playwright-core";
 import { chromePath } from "./lib/browser.mjs";
+import { PROJECTS } from "../src/lib/projects.js";
 import { NOT_FOUND, ROUTES } from "../src/lib/routes.js";
 
 const executablePath = chromePath();
@@ -114,6 +117,59 @@ try {
   check(Math.abs(backY - homeY) <= 2, `navigation: Back restored ${backY}, expected ${homeY}`);
   check(problems.length === 0, `navigation: ${problems.join(" | ")}`);
 
+  // Project films, in both places.
+  const films = PROJECTS.filter((project) => project.video);
+  const filmState = async ({ path, scope, project, width, reducedMotion }) => {
+    const page = await browser.newPage({ viewport: { width, height: 900 }, reducedMotion });
+    await page.goto(base + path, { waitUntil: "load" });
+    await page.waitForFunction(
+      () => !document.documentElement.classList.contains("is-prerendered"),
+    );
+    const media = page.locator(`${scope} .ambient-video__media`).first();
+    await media.evaluate((el) => el.scrollIntoView({ block: "center", behavior: "instant" }));
+    const label = `film ${project.id} on ${path} @${width}`;
+    const box = await media.boundingBox();
+    check(Math.abs(box.width / box.height - 16 / 9) < 0.02, `${label}: not shown at 16:9`);
+    if (reducedMotion === "reduce") {
+      const image = await media.evaluate((el) => el.tagName === "IMG" && el.getAttribute("src"));
+      check(image === project.video.poster, `${label}: no still poster with reduced motion`);
+    } else {
+      const playing = await page
+        .waitForFunction((el) => !el.paused && el.currentTime > 0.2, await media.elementHandle(), {
+          timeout: 10_000,
+        })
+        .then(() => true)
+        .catch(() => false);
+      check(playing, `${label}: not playing`);
+      const film = await media.evaluate((el) => ({
+        flags: el.autoplay && el.muted && el.loop && el.playsInline,
+        poster: el.getAttribute("poster"),
+        src: new URL(el.currentSrc).pathname,
+        size: [el.videoWidth, el.videoHeight],
+        others: [...document.querySelectorAll("video")].filter((v) => v !== el && !v.paused).length,
+      }));
+      const { src, poster, width: w, height: h } = project.video;
+      check(film.flags, `${label}: autoplay, muted, loop or playsinline missing`);
+      check(film.src === src && film.poster === poster, `${label}: wrong file or poster`);
+      check(film.size[0] === w && film.size[1] === h, `${label}: file is ${film.size.join("x")}`);
+      check(film.others === 0, `${label}: ${film.others} other videos playing`);
+    }
+    await page.close();
+  };
+  for (const project of films) {
+    const places = [
+      { path: "/", scope: `.work-item[href="${project.href}"]` },
+      { path: project.href, scope: ".case-visual" },
+    ];
+    await Promise.all(
+      places.flatMap((place) => [
+        filmState({ ...place, project, width: 1440 }),
+        filmState({ ...place, project, width: 390 }),
+        filmState({ ...place, project, width: 1440, reducedMotion: "reduce" }),
+      ]),
+    );
+  }
+
   // Security headers reach the browser.
   const response = await page.goto(base + "/about");
   const csp = response.headers()["content-security-policy"] ?? "";
@@ -127,4 +183,6 @@ if (failures.length) {
   console.error(`Smoke test failed (${failures.length}):\n- ${failures.join("\n- ")}`);
   process.exit(1);
 }
-console.log(`Smoke test passed: ${ROUTES.length + 1} routes x 2 widths, navigation and headers.`);
+console.log(
+  `Smoke test passed: ${ROUTES.length + 1} routes x 2 widths, films, navigation and headers.`,
+);

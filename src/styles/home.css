@@ -291,6 +291,17 @@ img {
 .work-pair .work-facts {
   gap: 8px;
 }
+/* A single project keeps the picture size of a pair, with its text beside it. */
+.work-pair .work-item:only-child {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: inherit;
+  gap: inherit;
+  align-items: center;
+}
+.work-pair .work-item:only-child .work-text {
+  margin-top: 0;
+}
 
 .work-earlier {
   margin: 0;
@@ -393,6 +404,9 @@ img {
   .work-pair {
     grid-template-columns: 1fr;
     gap: 56px;
+  }
+  .work-pair .work-item:only-child {
+    gap: 18px;
   }
   .method {
     margin-top: 88px;

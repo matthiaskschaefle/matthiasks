@@ -1,18 +1,20 @@
-import ClipVideo from "./ClipVideo.jsx";
+import AmbientVideo from "./AmbientVideo.jsx";
 import { getImageDims } from "./mockups/imageDims.js";
 
 /**
- * The picture of a project: a product loop, a photo, or a page in a browser
+ * The picture of a project: its film, a photo, or a page in a browser
  * frame. `still` keeps it to the image, for the small "Next project" card.
  */
 export default function ProjectMedia({ project, still = false }) {
   if (project.video && !still) {
-    return <ClipVideo {...project.video} still={project.still} alt={project.alt} />;
+    const { src, ...video } = project.video;
+    return <AmbientVideo {...video} sources={[{ src, type: "video/mp4" }]} autoPlay />;
   }
-  const dims = getImageDims(project.still, "ProjectMedia") ?? { width: 1280, height: 720 };
+  const src = project.video?.poster ?? project.still;
+  const dims = project.video ?? getImageDims(src, "ProjectMedia");
   const image = (
     <img
-      src={project.still}
+      src={src}
       alt={still ? "" : project.alt}
       width={dims.width}
       height={dims.height}

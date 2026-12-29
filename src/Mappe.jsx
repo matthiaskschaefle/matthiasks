@@ -8,8 +8,7 @@ import ProjectMedia from "./components/ProjectMedia.jsx";
 import Figure from "./components/mockups/Figure.jsx";
 import caseCss from "./styles/case.css?inline";
 
-// The still screenshots show demo data. The opening video is a recording of
-// the live app.
+// The opening film and the screenshots show demo data, never real applications.
 
 const project = projectById("mappe");
 
@@ -46,7 +45,7 @@ const OPENING = {
     { label: "Timeline", value: "2026, in use since November" },
     { label: "Status", value: "Live, in daily use" },
   ],
-  caption: "The live app in English. The screenshots further down use demo data.",
+  caption: "The app in English. The film and the screenshots further down use demo data.",
   stats: [
     { value: "199", label: "jobs discovered and scored" },
     { value: "51", label: "applications tracked" },

@@ -9,8 +9,20 @@ import { registerFocus } from "../lib/focusMotion.js";
  * - Autoplay bloqueado (modo economia do iPhone): fica o pôster, sem ícone de
  *   play, e tenta de novo no próximo toque na página.
  * - O card que envolve o vídeo é um link: o vídeo nunca pega o clique.
+ * - `autoPlay` é para os filmes dos projetos. O atributo faria o navegador baixar
+ *   todos ao abrir a página, então o arquivo só entra quando o vídeo chega perto
+ *   da tela.
+ * - `width` e `height` são os do arquivo.
  */
-export default function AmbientVideo({ sources, poster, alt, className = "", autoPlay = false }) {
+export default function AmbientVideo({
+  sources,
+  poster,
+  alt,
+  className = "",
+  autoPlay = false,
+  width,
+  height,
+}) {
   const ref = useRef(null);
   const [still] = useState(
     () =>
@@ -18,11 +30,25 @@ export default function AmbientVideo({ sources, poster, alt, className = "", aut
       window.matchMedia("(prefers-reduced-motion: reduce)").matches,
   );
 
+  const [near, setNear] = useState(!autoPlay);
+
+  useEffect(() => {
+    if (still || near) return undefined;
+    const io = new IntersectionObserver(
+      (entries) => entries.some((entry) => entry.isIntersecting) && setNear(true),
+      { rootMargin: "50% 0px" },
+    );
+    io.observe(ref.current);
+    return () => io.disconnect();
+  }, [still, near]);
+
   useEffect(() => {
     if (still) return undefined;
     const video = ref.current;
     if (!video) return undefined;
     let focused = false;
+    // Quem decide o que toca é o foco: pause() impede o autoplay de começar sozinho.
+    video.pause();
     const play = () => {
       const attempt = video.play();
       if (attempt?.catch) attempt.catch(() => {});
@@ -50,7 +76,13 @@ export default function AmbientVideo({ sources, poster, alt, className = "", aut
   return (
     <div className={`ambient-video ${className}`.trim()}>
       {still ? (
-        <img src={poster} alt={alt} className="ambient-video__media" />
+        <img
+          src={poster}
+          alt={alt}
+          className="ambient-video__media"
+          width={width}
+          height={height}
+        />
       ) : (
         <video
           ref={ref}
@@ -63,12 +95,12 @@ export default function AmbientVideo({ sources, poster, alt, className = "", aut
           preload="metadata"
           disablePictureInPicture
           disableRemotePlayback
+          width={width}
+          height={height}
           aria-label={alt}
           tabIndex={-1}
         >
-          {sources.map((s) => (
-            <source key={s.src} src={s.src} type={s.type} />
-          ))}
+          {near && sources.map((s) => <source key={s.src} src={s.src} type={s.type} />)}
         </video>
       )}
     </div>
