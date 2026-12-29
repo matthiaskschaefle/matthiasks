@@ -13,7 +13,7 @@
 import { preview } from "vite";
 import { chromium } from "playwright-core";
 import { chromePath } from "./lib/browser.mjs";
-import { PROJECTS } from "../src/lib/projects.js";
+import { DUOPET, PROJECTS } from "../src/lib/projects.js";
 import { NOT_FOUND, ROUTES } from "../src/lib/routes.js";
 
 const executablePath = chromePath();
@@ -118,7 +118,7 @@ try {
   check(problems.length === 0, `navigation: ${problems.join(" | ")}`);
 
   // Project films, in both places.
-  const films = PROJECTS.filter((project) => project.video);
+  const films = [...PROJECTS, DUOPET];
   const filmState = async ({ path, scope, project, width, reducedMotion }) => {
     const page = await browser.newPage({ viewport: { width, height: 900 }, reducedMotion });
     await page.goto(base + path, { waitUntil: "load" });
@@ -160,7 +160,7 @@ try {
     const places = [
       { path: "/", scope: `.work-item[href="${project.href}"]` },
       { path: project.href, scope: ".case-visual" },
-    ];
+    ].filter(({ path }) => path !== "/" || PROJECTS.includes(project));
     await Promise.all(
       places.flatMap((place) => [
         filmState({ ...place, project, width: 1440 }),

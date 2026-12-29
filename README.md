@@ -62,7 +62,7 @@ Motion runs through Framer Motion with `reducedMotion="user"`, and components re
 
 ### Cases
 
-Every main case uses the same frame: title, three points, facts, the product, the numbers, my role, a section bar that stays at the top while reading, and a closing with the next project. The four main projects have a film (`video` in `lib/projects.js`), shown whole on the home card and at the top of the case. `AmbientVideo` plays it muted and in a loop, one film at a time, and downloads it only when it comes near the screen; with reduced motion the poster stays. `ClipVideo` plays one part of a longer film further down a case.
+Every main case uses the same frame: title, three points, facts, the product, the numbers, my role, a section bar that stays at the top while reading, and a closing with the next project. Every project has a film (`video` in `lib/projects.js`), shown whole on the home card and at the top of the case; DuoPet, as course work, has one only on its own page. `AmbientVideo` plays it muted and in a loop, one film at a time, and downloads it only when it comes near the screen; with reduced motion the poster stays. `ClipVideo` plays one part of a longer film further down a case.
 
 ### Security
 

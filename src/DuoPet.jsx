@@ -1,5 +1,5 @@
-import React, { useEffect, useRef, useState } from "react";
-import { motion, useInView, useReducedMotion, useScroll, useTransform } from "framer-motion";
+import React, { useEffect, useState } from "react";
+import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import {
   barGrow,
   DURATION,
@@ -7,7 +7,6 @@ import {
   fadeIn,
   fadeUp,
   fadeUpImmediate,
-  floatLoop,
   sectionStagger,
   viewport as motionViewport,
 } from "@/lib/animations";
@@ -18,7 +17,9 @@ import PinnedStory from "./components/PinnedStory.jsx";
 import Figure from "./components/mockups/Figure.jsx";
 import SnapGallery from "./components/mockups/SnapGallery.jsx";
 import LoopVideo from "./components/LoopVideo.jsx";
+import ProjectMedia from "./components/ProjectMedia.jsx";
 import TypedSectionLabel from "./components/TypedSectionLabel.jsx";
+import { DUOPET } from "./lib/projects.js";
 import duopetCss from "./styles/duopet.css?inline";
 
 /**
@@ -1211,18 +1212,12 @@ export default function DuoPetCase() {
     typeof window !== "undefined" ? window.innerWidth < 768 : false,
   );
   const { scrollY } = useScroll();
-  // Hero: the text block drifts down at a single speed and fades out to 0
-  // while the mockup rises in the opposite direction (parallax preserved).
-  const rawMockupY = useTransform(scrollY, [0, 500], [0, -60]);
+  // Hero: the text block drifts down at a single speed and fades out to 0.
   const rawTextY = useTransform(scrollY, [0, 500], [0, 40]);
   const heroTextFade = useTransform(scrollY, [0, 420], [1, 0]);
   const parallaxDisabled = isHeroMobile || prefersReducedMotion;
-  const heroMockupStyle = parallaxDisabled ? undefined : { y: rawMockupY };
   const heroTextStyle = parallaxDisabled ? undefined : { y: rawTextY, opacity: heroTextFade };
   // Reduced-motion variant: translate-based reveals collapse to plain fades.
-  // Float loop only runs while the hero mockup is on screen.
-  const heroMockupRef = useRef(null);
-  const heroMockupInView = useInView(heroMockupRef);
   useEffect(() => {
     const updateHeroLayout = () => setIsHeroMobile(window.innerWidth < 768);
     updateHeroLayout();
@@ -1264,23 +1259,9 @@ export default function DuoPetCase() {
               A UX course project from 2023 for booking vet visits, not a launched product.
             </motion.p>
 
-            <figure className="case-hero-mockup-wrap" ref={heroMockupRef}>
-              <motion.div style={heroMockupStyle}>
-                <motion.div
-                  className="case-hero-mockup"
-                  variants={floatLoop}
-                  animate={!prefersReducedMotion && heroMockupInView ? "animate" : undefined}
-                >
-                  <img
-                    src="/assets/portfolio/2024/05/Iphone-1024x591.png"
-                    alt="DuoPet prototype overview mockup"
-                    loading="eager"
-                    decoding="async"
-                    width="1024"
-                    height="591"
-                  />
-                </motion.div>
-              </motion.div>
+            <figure className="case-visual" data-no-reveal>
+              <ProjectMedia project={DUOPET} />
+              <figcaption>The course prototype from 2023. A concept, never launched.</figcaption>
             </figure>
 
             <motion.p className="case-hero-byline" {...fadeUpImmediate(0, prefersReducedMotion)}>

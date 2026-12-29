@@ -4,7 +4,7 @@
 
 // `video` is the 3D film of the project. It plays whole, in a loop, on the Home
 // card and at the top of the case. Its poster is the picture of the "Next
-// project" card. A project without a film has a `still` instead.
+// project" card.
 
 export const PROJECTS = [
   {
@@ -84,11 +84,29 @@ export const PROJECTS = [
     context: "Website and visual identity for a plastic surgeon in São Paulo.",
     role: "Research, UX/UI, identity, WordPress",
     result: "Logo and palette still in use since 2024",
-    still: "/assets/portfolio/2025/09/doctor-redesign-home.webp",
-    alt: "The homepage designed for Dr. Hélio Alves in 2024",
-    framed: true,
+    video: {
+      src: "/media/dr-helio.mp4",
+      poster: "/media/dr-helio-poster.webp",
+      alt: "3D film of the Dr. Hélio Alves website on a laptop and a phone: frequent questions, the first visit step by step, and the research behind it. The site as delivered in 2024",
+      width: 1920,
+      height: 1080,
+    },
   },
 ];
+
+// Course work with a film of its own. It is not client work, so it stays out of
+// the cards and of the "Next project" loop.
+export const DUOPET = {
+  id: "duopet",
+  href: "/duopet",
+  video: {
+    src: "/media/duopet.mp4",
+    poster: "/media/duopet-poster.webp",
+    alt: "3D film of the DuoPet prototype on a phone: the vets on a map, the booking steps, and the results of the survey and the course test",
+    width: 1920,
+    height: 1080,
+  },
+};
 
 export const projectById = (id) => PROJECTS.find((project) => project.id === id);
 
