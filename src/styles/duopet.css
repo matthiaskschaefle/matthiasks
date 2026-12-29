@@ -143,32 +143,10 @@ img {
   }
 }
 
-.case-hero-mockup-wrap {
-  margin-top: 16px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  position: relative;
-  padding: 24px 0 0;
-  z-index: 1;
-}
-
-.case-hero-mockup {
-  position: relative;
-  z-index: 3;
-}
-
-.case-hero-mockup img {
-  display: block;
-  max-width: 540px;
-  width: 100%;
-  height: auto;
-}
-
-@media (max-width: 768px) {
-  .case-hero-mockup-wrap {
-    padding: 20px 0 14px;
-  }
+/* The film stays right after the title on phones too. */
+.case-hero .case-visual {
+  order: 0;
+  margin-top: 0;
 }
 
 /* LAYOUT COM MENU LATERAL */

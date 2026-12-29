@@ -5,6 +5,7 @@ import CaseOpening from "./components/case/CaseOpening.jsx";
 import CaseSection from "./components/case/CaseSection.jsx";
 import Compare from "./components/case/Compare.jsx";
 import ClipVideo from "./components/ClipVideo.jsx";
+import ProjectMedia from "./components/ProjectMedia.jsx";
 import Figure from "./components/mockups/Figure.jsx";
 import caseCss from "./styles/case.css?inline";
 
@@ -46,7 +47,8 @@ const OPENING = {
     { label: "Timeline", value: "October 2026" },
     { label: "Status", value: "Approved, shop not open yet" },
   ],
-  caption: "The mark, the palette, the type, and the applications, which are AI mockups.",
+  caption:
+    "The ordering app I am building for the same shop: tables, kitchen queue, and stock. In progress, shown with demo data.",
   stats: [
     { value: "1 day", label: "from the brief to the client's approval" },
     { value: "4", label: "logo versions: main, white, black, and symbol" },
@@ -63,15 +65,7 @@ export default function ArtesanoCase() {
         <div className="page-inner">
           <CaseOpening
             {...OPENING}
-            media={
-              <ClipVideo
-                src="/media/artesano-film.mp4"
-                start={14.6}
-                end={40.2}
-                still="/media/artesano-film-poster.jpg"
-                alt="The Artesano mark, its versions, the two colors, the type, and AI mockups of cups and a pie box"
-              />
-            }
+            media={<ProjectMedia project={project} />}
             role={
               <p>
                 I ran the project on my own. I generated symbol options with an AI image tool, chose
@@ -165,6 +159,20 @@ export default function ArtesanoCase() {
                 space, minimum sizes, and four things never to do.
               </p>
             </div>
+            <figure className="research-full case-film">
+              <div className="case-film__frame">
+                <ClipVideo
+                  src="/media/artesano-film.mp4"
+                  start={14.6}
+                  end={40.2}
+                  still="/media/artesano-film-poster.jpg"
+                  alt="The Artesano mark, its versions, the two colors, the type, and AI mockups of cups and a pie box"
+                />
+              </div>
+              <figcaption className="case-gallery-hint">
+                The mark, the palette, the type, and the applications, which are AI mockups.
+              </figcaption>
+            </figure>
             <div className="research-full">
               <div className="mg-pair">
                 <Figure

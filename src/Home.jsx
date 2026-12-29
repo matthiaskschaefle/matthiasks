@@ -21,7 +21,7 @@ const METHOD = [
   },
 ];
 
-/** One project. The three main ones take the full width, the others share a row. */
+/** One project. The main ones take the full width, the others go under "More client work". */
 function ProjectCard({ project }) {
   return (
     <Link

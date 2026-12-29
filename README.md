@@ -67,7 +67,7 @@ Motion runs through Framer Motion with `reducedMotion="user"`, and components re
 
 ### Cases
 
-Every main case uses the same frame: title, three points, facts, the product, the numbers, my role, a section bar that stays at the top while reading, and a closing with the next project. The home videos carry printed text around the product, so `ClipVideo` plays only the product scene, framed on the product. The files stay untouched, and the numbers are real text on the page.
+Every main case uses the same frame: title, three points, facts, the product, the numbers, my role, a section bar that stays at the top while reading, and a closing with the next project. Every project has a film (`video` in `lib/projects.js`), shown whole on the home card and at the top of the case; DuoPet, as course work, has one only on its own page. `AmbientVideo` plays it muted and in a loop, one film at a time, and downloads it only when it comes near the screen; with reduced motion the poster stays. `ClipVideo` plays one part of a longer film further down a case.
 
 ### Security
 
@@ -81,7 +81,7 @@ The production policy only allows scripts, styles, fonts, images, media and conn
 | `npm run format:check` | Prettier formatting |
 | `npm run images:check` | `imageManifest.json` matches the image files |
 | `npm test` | Route table, head tags, sitemap, server config, house style, and that no client name under NDA appears anywhere (stored only as hashes) |
-| `npm run smoke` | Every route at 1440 and 390 px in a browser: one `<h1>`, the right title, no horizontal overflow, the section bar in place, no console error, no CSP violation, scroll position on navigation |
+| `npm run smoke` | Every route at 1440 and 390 px in a browser: one `<h1>`, the right title, no horizontal overflow, the section bar in place, no console error, no CSP violation, the project films playing uncropped at 16:9, posters instead of films with reduced motion, scroll position on navigation |
 
 ## Deploy
 

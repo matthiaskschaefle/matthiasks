@@ -348,6 +348,11 @@ img {
 .mg-flow figure {
   margin: 0;
 }
+.case-film {
+  margin-inline: 0;
+  margin-bottom: 24px;
+}
+.case-film__frame,
 .mg-flow__desktop {
   aspect-ratio: 16 / 9;
   overflow: hidden;
