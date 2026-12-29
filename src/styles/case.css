@@ -1,0 +1,572 @@
+/* The five main cases share this stylesheet: page frame, sections, and the
+   few blocks only one case uses. Opening, section bar, before and after, and
+   closing live in system.css, because other pages use parts of them. */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  color: var(--ink);
+  background: var(--bg);
+  min-height: 100vh;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* clip, not hidden: a hidden ancestor would stop the section bar from sticking. */
+.page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  padding: 124px 32px 0;
+  overflow-x: clip;
+}
+
+.page-inner {
+  width: 100%;
+  max-width: 872px;
+}
+
+/* ── Sections ── */
+.case-section {
+  display: grid;
+  grid-template-columns: minmax(120px, 190px) minmax(0, 1fr);
+  gap: 24px 40px;
+  padding-block: 48px;
+}
+.case-section-label {
+  margin: 0;
+  padding-top: 3px;
+  font-size: 15px;
+  line-height: 1.4;
+}
+.case-section-body {
+  max-width: var(--measure-body);
+  font-size: 17px;
+  line-height: 1.65;
+  color: var(--ink-800);
+}
+.case-section-body-secondary {
+  grid-column: 2 / 3;
+}
+.case-section-body p {
+  margin: 0 0 14px;
+  text-wrap: pretty;
+}
+.case-section-body p:last-child {
+  margin-bottom: 0;
+}
+.case-subsection-title {
+  margin: 26px 0 8px;
+  font-family: var(--font-display);
+  font-stretch: var(--display-stretch);
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--ink-900);
+}
+.case-subsection-title:first-child {
+  margin-top: 0;
+}
+.research-full {
+  grid-column: 1 / -1;
+  width: 100%;
+  min-width: 0;
+  margin-top: 8px;
+}
+.case-section .ms-figure__media img {
+  border-radius: 12px;
+}
+
+/* Short findings in columns. */
+.research-grid,
+.mg-findings {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px;
+  margin-block: 12px 0;
+  padding: 0;
+  list-style: none;
+}
+.research-title,
+.mg-findings h4 {
+  margin: 0 0 8px;
+  font-family: var(--font-display);
+  font-stretch: var(--display-stretch);
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--ink-900);
+}
+.research-text,
+.mg-findings p {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--ink-600);
+  text-wrap: pretty;
+}
+
+/* ── Annotated screens ── */
+.annotated-stage {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+.annotated-window {
+  width: 100%;
+  max-width: 872px;
+}
+.annotated-layer {
+  position: relative;
+  width: 100%;
+}
+.annotated-img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+.annotated-scroll {
+  max-height: min(70vh, 820px);
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+.annotated-crop-window {
+  overflow: hidden;
+}
+.annotated-full-access {
+  margin: 12px 0 16px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--ink-600);
+}
+.annotated-full-btn {
+  appearance: none;
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  color: var(--ink-900);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+  min-height: 44px;
+}
+.annotated-full-btn:focus-visible {
+  outline: 2px solid var(--brand-600);
+  outline-offset: 3px;
+}
+
+/* ── Tables ── */
+.mg-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--ink-800);
+}
+.mg-table th {
+  padding: 0 24px 8px 0;
+  font-size: 15px;
+  font-weight: 400;
+  text-align: left;
+  color: var(--ink-600);
+}
+.mg-table td {
+  padding: 10px 24px 10px 0;
+  vertical-align: top;
+}
+.mg-table td:first-child {
+  width: 42%;
+  font-weight: 600;
+  color: var(--ink-900);
+}
+
+.mg-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  align-items: start;
+}
+
+/* ── Marcelo Gramas ── */
+/* Site map: hairline tree, no boxes. Stacks into a left rail on phones. */
+.mg-sitemap {
+  margin-top: 24px;
+  font-family: var(--font-body);
+}
+.mg-sitemap p {
+  margin: 0;
+}
+.mg-sitemap-root {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding-bottom: 24px;
+  text-align: center;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--ink-700);
+}
+.mg-sitemap-root strong {
+  font-family: var(--font-display);
+  font-stretch: var(--display-stretch);
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--ink-900);
+}
+.mg-sitemap-root::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  height: 16px;
+  border-left: 1px solid var(--ink-300);
+}
+.mg-sitemap-pages {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0 24px;
+  margin: 0;
+  position: relative;
+  padding: 0;
+  list-style: none;
+}
+/* The rail runs from the first column to the last; each page hangs off it. */
+.mg-sitemap-pages::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: calc((100% - 72px) / 4);
+  border-top: 1px solid var(--ink-300);
+}
+.mg-sitemap-pages li {
+  position: relative;
+  padding-top: 20px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--ink-700);
+}
+.mg-sitemap-pages li::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 12px;
+  border-left: 1px solid var(--ink-300);
+}
+.mg-sitemap-pages h4 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-stretch: var(--display-stretch);
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--ink-900);
+}
+.mg-sitemap .mg-sitemap-route {
+  margin-bottom: 8px;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: var(--label-1-size);
+  color: var(--brand-600);
+}
+.mg-sitemap-child {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-top: 12px !important;
+  padding: 2px 0 0 12px;
+  border-left: 1.5px solid var(--brand-600);
+}
+.mg-sitemap-child strong {
+  font-weight: 600;
+  color: var(--ink-800);
+}
+.mg-sitemap-child .mg-sitemap-route {
+  margin-bottom: 0;
+}
+
+.mg-path {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.mg-path li:not(:last-child)::after {
+  content: "\2192";
+  margin-left: 6px;
+  color: var(--brand-600);
+}
+
+@media (max-width: 768px) {
+  .mg-sitemap-root {
+    align-items: flex-start;
+    text-align: left;
+    padding-bottom: 16px;
+  }
+  .mg-sitemap-root::after {
+    display: none;
+  }
+  .mg-sitemap-pages {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding: 4px 0 4px 16px;
+    border-left: 1px solid var(--ink-300);
+  }
+  .mg-sitemap-pages::before,
+  .mg-sitemap-pages li::before {
+    display: none;
+  }
+  .mg-sitemap-pages li {
+    padding-top: 0;
+  }
+}
+
+.mg-flow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 220px;
+  gap: 32px;
+  align-items: center;
+}
+.mg-flow figure {
+  margin: 0;
+}
+.case-film {
+  margin-inline: 0;
+  margin-bottom: 24px;
+}
+.case-film__frame,
+.mg-flow__desktop {
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 14px;
+  box-shadow: var(--shadow-fine);
+}
+.case-gallery-hint {
+  margin-top: 12px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--ink-600);
+}
+
+.mg-quote {
+  margin: 32px 0;
+}
+.mg-quote blockquote {
+  margin: 0;
+}
+.case-section-body .mg-quote blockquote p {
+  margin: 0;
+  font-family: var(--font-display);
+  font-stretch: var(--display-stretch);
+  font-size: 21px;
+  line-height: 1.45;
+  color: var(--ink-900);
+}
+.mg-quote figcaption {
+  margin-top: 12px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--ink-600);
+}
+.mg-live-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 600;
+  color: var(--brand-700);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.mg-live-link:focus-visible {
+  outline: 2px solid var(--brand-400);
+  outline-offset: 3px;
+}
+
+/* ── Mappe ── */
+.mappe-system {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 220px;
+  gap: 40px;
+  align-items: start;
+}
+
+/* ── Delivery ── */
+.quote-band {
+  grid-column: 1 / -1;
+  padding: 40px 44px;
+  border-radius: 20px;
+  background: var(--ink-900);
+}
+.quote-band-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 40px;
+}
+.quote-band-item {
+  margin: 0;
+}
+.quote-band-text {
+  margin: 0;
+  font-family: var(--font-display);
+  font-stretch: var(--display-stretch);
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: #fff;
+}
+.quote-band-author {
+  margin-top: 14px;
+  font-size: 15px;
+  color: var(--ink-300);
+}
+.wireframe-grid,
+.case-wireframes-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  align-items: start;
+}
+.delivery-pairs {
+  display: grid;
+  gap: 72px;
+}
+
+/* ── Dr. Hélio ── */
+.doctor-feedback {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+.mark-swatches {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+  margin-block: 22px;
+}
+.mark-swatch-chip {
+  display: block;
+  height: 64px;
+  border-radius: 10px;
+  box-shadow: var(--shadow-fine);
+}
+.mark-swatch-hex {
+  display: block;
+  margin-top: 6px;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-600);
+}
+.doctor-identity {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: 24px;
+}
+.doctor-identity__logos {
+  display: grid;
+  place-items: center;
+  gap: 24px;
+  padding: 40px;
+  border-radius: 12px;
+  background: #fff;
+}
+.doctor-identity__logos img {
+  width: 100%;
+  max-width: 300px;
+  height: auto;
+}
+
+@media (max-width: 768px) {
+  .page {
+    padding: 100px 20px 0;
+  }
+  .case-section {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    padding-block: 32px;
+  }
+  .case-section-body {
+    font-size: 16px;
+  }
+  .case-section-body-secondary {
+    grid-column: 1;
+  }
+  .research-grid,
+  .mg-findings,
+  .mg-pair,
+  .quote-band-grid,
+  .doctor-identity,
+  .mappe-system,
+  .mg-flow {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+  .mg-flow .mg-video,
+  .mappe-system .ms-figure {
+    width: 100%;
+    max-width: 260px;
+    margin-inline: auto;
+  }
+  .wireframe-grid,
+  .case-wireframes-grid {
+    gap: 12px;
+  }
+  .doctor-feedback {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .quote-band {
+    padding: 28px 24px;
+  }
+  .quote-band-text {
+    font-size: 18px;
+  }
+  .mark-swatches {
+    gap: 8px;
+  }
+  .mark-swatch-hex {
+    font-size: 12px;
+  }
+  .doctor-identity__logos {
+    padding: 32px 24px;
+  }
+  .mg-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+  .mg-table,
+  .mg-table tbody,
+  .mg-table tr,
+  .mg-table td {
+    display: block;
+    width: 100%;
+  }
+  .mg-table td,
+  .mg-table td:first-child {
+    width: 100%;
+    padding: 2px 0;
+  }
+  .mg-table tr + tr {
+    margin-top: 16px;
+  }
+}

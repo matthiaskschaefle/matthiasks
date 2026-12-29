@@ -128,7 +128,7 @@
 }
 .ms-figure__text {
   font-family: var(--font-body);
-  font-size: 13px;
+  font-size: 14px;
   line-height: 1.6;
   color: var(--ink-600);
 }
@@ -303,8 +303,7 @@
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 2px 36px;
   margin: 18px 0 0;
-  padding: 14px 0 0;
-  border-top: 1px solid var(--ink-200);
+  padding: 0;
   list-style: none;
 }
 @media (max-width: 767px) {
@@ -331,7 +330,7 @@
   justify-content: center;
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 600;
   line-height: 1;
 }
@@ -343,13 +342,13 @@
 .ms-hotspot-list__title {
   font-family: var(--font-display);
   font-stretch: var(--display-stretch);
-  font-size: 13px;
+  font-size: 16px;
   font-weight: 600;
   color: var(--ink-900);
 }
 .ms-hotspot-list__desc {
   font-family: var(--font-body);
-  font-size: 12px;
+  font-size: 15px;
   line-height: 1.55;
   color: var(--ink-600);
 }
@@ -379,21 +378,16 @@
   align-items: center;
   gap: 8px;
   margin: 0 0 10px;
-  padding-top: 8px;
-  border-top: 1px solid var(--ink-200);
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
-  font-size: 11px;
+  font-size: 15px;
+  font-weight: 600;
   text-transform: none;
   letter-spacing: 0;
   color: var(--ink-600);
 }
-.ms-ba__label--after::before {
-  content: "";
-  width: 7px;
-  height: 7px;
-  border-radius: 999px;
-  background: var(--brand-500);
+.ms-ba__label--after {
+  color: var(--brand-500);
 }
 .ms-ba__img {
   display: block;
@@ -441,7 +435,7 @@
   flex-direction: column;
   gap: 12px;
   font-family: var(--font-body);
-  font-size: 14px;
+  font-size: 16px;
   line-height: 1.7;
   color: var(--ink-600);
 }
@@ -453,8 +447,8 @@
   margin-bottom: 4px;
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
-  font-size: var(--label-1-size);
-  font-weight: 500;
+  font-size: 15px;
+  font-weight: 600;
   letter-spacing: 0;
   text-transform: none;
   color: var(--brand-600);
@@ -472,6 +466,17 @@
   .ms-ba__grid {
     grid-template-columns: 1fr;
     gap: 24px;
+  }
+}
+@media (max-width: 600px) {
+  .ms-ba__media {
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+  }
+  .ms-ba__cell {
+    width: 100%;
+    max-width: 300px;
   }
 }
 

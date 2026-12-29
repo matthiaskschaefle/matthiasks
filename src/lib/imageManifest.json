@@ -1,12 +1,4 @@
 {
-  "/assets/portfolio/2024/05/Iphone-1024x591.png": {
-    "width": 1024,
-    "height": 591
-  },
-  "/assets/portfolio/2024/05/iPhone-12-Pro.png": {
-    "width": 1500,
-    "height": 1125
-  },
   "/assets/portfolio/2025/08/Feedback-Information-1-768x726.png": {
     "width": 768,
     "height": 726
@@ -31,17 +23,9 @@
     "width": 584,
     "height": 763
   },
-  "/assets/portfolio/2025/09/doctor-clinic.webp": {
-    "width": 1366,
-    "height": 5042
-  },
   "/assets/portfolio/2025/09/doctor-consultation.webp": {
     "width": 1366,
     "height": 1712
-  },
-  "/assets/portfolio/2025/09/doctor-faq.webp": {
-    "width": 1366,
-    "height": 2524
   },
   "/assets/portfolio/2025/09/doctor-mobile-01.png": {
     "width": 630,
@@ -66,14 +50,6 @@
   "/assets/portfolio/2025/09/doctor-redesign-home.webp": {
     "width": 912,
     "height": 1940
-  },
-  "/assets/portfolio/2025/09/doctor-surgeries.webp": {
-    "width": 1366,
-    "height": 5165
-  },
-  "/assets/portfolio/2025/11/mockup-helio.png": {
-    "width": 540,
-    "height": 311
   },
   "/assets/portfolio/2025/12/IA-image.png": {
     "width": 1308,
@@ -107,10 +83,6 @@
     "width": 630,
     "height": 1287
   },
-  "/assets/portfolio/2026/03/Mockup-Hero-scaled.png": {
-    "width": 2560,
-    "height": 1920
-  },
   "/assets/portfolio/2026/03/Screen-02-Pill-Final.png": {
     "width": 390,
     "height": 1245
@@ -134,10 +106,6 @@
   "/assets/portfolio/2026/03/competitor-vetster-mockup.png": {
     "width": 316,
     "height": 645
-  },
-  "/assets/portfolio/2026/03/delivery-prototype-en.webp": {
-    "width": 544,
-    "height": 1088
   },
   "/assets/portfolio/2026/03/duopet-icons/back.png": {
     "width": 48,
@@ -227,17 +195,21 @@
     "width": 1200,
     "height": 1500
   },
-  "/assets/portfolio/2026/07/story-cars.webp": {
-    "width": 960,
-    "height": 1200
-  },
   "/assets/portfolio/2026/07/story-spitz-bridge.webp": {
     "width": 1200,
     "height": 1500
   },
-  "/assets/portfolio/2026/07/story-spitz-daisy.webp": {
-    "width": 1200,
-    "height": 1500
+  "/assets/portfolio/2026/10/artesano/guia-paleta.webp": {
+    "width": 1600,
+    "height": 1200
+  },
+  "/assets/portfolio/2026/10/artesano/logo-negativa.webp": {
+    "width": 691,
+    "height": 940
+  },
+  "/assets/portfolio/2026/10/artesano/logo-principal.webp": {
+    "width": 705,
+    "height": 940
   },
   "/assets/portfolio/2026/10/artesano/mockup-copos.webp": {
     "width": 1600,
@@ -255,10 +227,6 @@
     "width": 1440,
     "height": 1360
   },
-  "/assets/portfolio/2026/10/marcelo-gramas/hero-3d-rejected.webp": {
-    "width": 1040,
-    "height": 920
-  },
   "/assets/portfolio/2026/10/marcelo-gramas/hero-landscape-rejected.webp": {
     "width": 1200,
     "height": 675
@@ -271,13 +239,17 @@
     "width": 1440,
     "height": 6107
   },
-  "/assets/portfolio/2026/10/marcelo-gramas/mockup.webp": {
-    "width": 1600,
-    "height": 980
-  },
   "/assets/portfolio/2026/10/marcelo-gramas/services-full.webp": {
     "width": 1440,
     "height": 4213
+  },
+  "/assets/portfolio/2026/11/mappe/drawer.webp": {
+    "width": 1440,
+    "height": 900
+  },
+  "/assets/portfolio/2026/11/mappe/mobile.webp": {
+    "width": 780,
+    "height": 1688
   },
   "/assets/portfolio/2026/11/mappe/painel.webp": {
     "width": 1440,
@@ -286,6 +258,14 @@
   "/assets/portfolio/2026/11/mappe/vagas.webp": {
     "width": 1440,
     "height": 900
+  },
+  "/assets/portfolio/2026/12/avatar-poster.webp": {
+    "width": 1200,
+    "height": 1200
+  },
+  "/assets/portfolio/2026/12/portrait.webp": {
+    "width": 192,
+    "height": 192
   },
   "/assets/portfolio/og-cover-2026-07.png": {
     "width": 1200,

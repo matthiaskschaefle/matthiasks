@@ -1,9 +1,6 @@
-import { useEffect, useLayoutEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import CaseSideNav from "./CaseSideNav.jsx";
 
-const CONTENTS_ID = "case-contents";
-const DESKTOP_MQ = "(min-width: 769px)";
 const STABLE_FRAMES = 2;
 const USER_SCROLL_KEYS = new Set([
   " ",
@@ -29,10 +26,7 @@ function parseHashId(hash) {
 function focusHashTarget(id) {
   const el = document.getElementById(id);
   if (!el) return;
-  const focusTarget =
-    id === CONTENTS_ID
-      ? el.querySelector("summary") || el
-      : el.querySelector(".case-section-label, h2") || el;
+  const focusTarget = el.querySelector(".case-section-label, h2") || el;
   if (!focusTarget.hasAttribute("tabindex")) {
     focusTarget.setAttribute("tabindex", "-1");
   }
@@ -135,29 +129,14 @@ function whenDocumentLayoutSettles(target, shouldStop) {
 }
 
 /**
- * In-flow case contents. Router hash links, no fixed chrome, no active spy.
- * Direct URLs restore after the case tree commits. In-page clicks go through the router, which scrolls to the target.
- * Invalid or unknown fragments leave the page where it is.
+ * The section bar of a case. It sits after the opening and stays at the top of
+ * the screen while the case is read; on narrow screens it scrolls sideways and
+ * keeps the current section in view. Direct URLs (#section) restore after the
+ * page has settled; in-page clicks go through the router.
  */
-export default function CaseContents({ sections }) {
-  const [isDesktop, setIsDesktop] = useState(
-    () => typeof window !== "undefined" && window.matchMedia(DESKTOP_MQ).matches,
-  );
-  const [open, setOpen] = useState(
-    () => typeof window !== "undefined" && window.matchMedia(DESKTOP_MQ).matches,
-  );
-
-  useEffect(() => {
-    const mq = window.matchMedia(DESKTOP_MQ);
-    function sync() {
-      const desktop = mq.matches;
-      setIsDesktop(desktop);
-      if (desktop) setOpen(true);
-    }
-    sync();
-    mq.addEventListener("change", sync);
-    return () => mq.removeEventListener("change", sync);
-  }, []);
+export default function CaseNav({ sections }) {
+  const listRef = useRef(null);
+  const [active, setActive] = useState(null);
 
   useLayoutEffect(() => {
     const id = parseHashId(window.location.hash);
@@ -202,13 +181,43 @@ export default function CaseContents({ sections }) {
     };
   }, []);
 
-  function onToggle(event) {
-    if (isDesktop) {
-      setOpen(true);
-      return;
-    }
-    setOpen(event.currentTarget.open);
-  }
+  // The section being read: the last one whose top passed the upper third.
+  useEffect(() => {
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      const line = window.innerHeight * 0.35;
+      let current = null;
+      for (const { id } of sections) {
+        const el = document.getElementById(id);
+        if (el && el.getBoundingClientRect().top <= line) current = id;
+      }
+      setActive(current);
+    };
+    const schedule = () => {
+      if (!raf) raf = requestAnimationFrame(update);
+    };
+    schedule();
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+    };
+  }, [sections]);
+
+  // Moves only the bar, never the page.
+  useEffect(() => {
+    const list = listRef.current;
+    if (!list) return;
+    const link = list.querySelector('[aria-current="true"]');
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    list.scrollTo({
+      left: link ? link.offsetLeft - (list.clientWidth - link.offsetWidth) / 2 : 0,
+      behavior: reduce ? "auto" : "smooth",
+    });
+  }, [active]);
 
   function onHashClick(event) {
     const id = parseHashId(new URL(event.currentTarget.href).hash);
@@ -217,40 +226,22 @@ export default function CaseContents({ sections }) {
   }
 
   return (
-    <>
-      <CaseSideNav sections={sections} />
-      <nav id={CONTENTS_ID} className="case-contents" aria-label="In this case">
-        <details className="case-contents-box" open={open} onToggle={onToggle}>
-          <summary className="case-contents-summary" tabIndex={isDesktop ? -1 : undefined}>
-            In this case
-          </summary>
-          <ol className="case-contents-list">
-            {sections.map(({ id, label }) => (
-              <li key={id}>
-                {/* A router Link, not a bare anchor: the router records the
-                  scroll position before the jump, so Back returns there. */}
-                <Link to={`#${id}`} onClick={onHashClick}>
-                  {label}
-                </Link>
-              </li>
-            ))}
-          </ol>
-        </details>
-      </nav>
-    </>
-  );
-}
-
-export function CaseBackToContents() {
-  function onHashClick() {
-    window.requestAnimationFrame(() => focusHashTarget(CONTENTS_ID));
-  }
-
-  return (
-    <p className="case-contents-back">
-      <Link to={`#${CONTENTS_ID}`} onClick={onHashClick}>
-        Back to contents
-      </Link>
-    </p>
+    <nav className="case-nav" aria-label="Case sections">
+      <ol className="case-nav__list" ref={listRef}>
+        {sections.map(({ id, label }) => (
+          <li key={id}>
+            {/* A router Link, not a bare anchor: the router records the
+              scroll position before the jump, so Back returns there. */}
+            <Link
+              to={`#${id}`}
+              aria-current={active === id ? "true" : undefined}
+              onClick={onHashClick}
+            >
+              {label}
+            </Link>
+          </li>
+        ))}
+      </ol>
+    </nav>
   );
 }

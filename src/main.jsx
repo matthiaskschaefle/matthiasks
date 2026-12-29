@@ -3,6 +3,7 @@ import { createRoot } from "react-dom/client";
 import { MotionGlobalConfig } from "framer-motion";
 import "./index.css";
 import "./components/mockups/mockups.css";
+import "./styles/system.css";
 import App from "./App.jsx";
 import { PAGES } from "./pages.js";
 import { findRoute } from "@/lib/routes";

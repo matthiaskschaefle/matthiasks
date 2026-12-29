@@ -59,12 +59,6 @@ export const fadeScale = {
   },
 };
 
-// Kept for compatibility. Mockups used to bob up and down forever; motion
-// that never stops pulls the eye from the text, so they now stay still.
-export const floatLoop = {
-  animate: { y: 0 },
-};
-
 // Section choreography: the section itself fades in while any motion
 // children (label, cards, bars) run their own staggered reveals.
 // Plain children just ride the section fade; motion children only need

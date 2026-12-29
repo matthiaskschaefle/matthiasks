@@ -65,11 +65,7 @@ export default function AnnotatedMockup({
           >
             View full page
           </button>
-          {scrollable
-            ? " Scroll the capture, or open the full page."
-            : isCropped
-              ? " Cropped to the decision. Full page remains available."
-              : ""}
+          {scrollable ? " Scroll the capture, or open the full page." : ""}
         </p>
         <HotspotList bullets={bullets} mapId={mapId} />
       </div>

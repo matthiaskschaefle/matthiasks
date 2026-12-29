@@ -4,15 +4,20 @@ import Frame from "./Frame.jsx";
 import { getImageDims } from "./imageDims.js";
 import { useLightbox } from "./lightbox-context.js";
 
+const sentence = (text) => {
+  const trimmed = text.trim();
+  return trimmed.charAt(0).toUpperCase() + trimmed.slice(1);
+};
+
 function splitObservationDecision(text) {
   const match = String(text).match(
     /^Observation:\s*([\s\S]+?)\s*Decision:\s*([\s\S]+?)(?:\s*Evidence:\s*([\s\S]+))?$/,
   );
   if (!match) return null;
   return {
-    observation: match[1].trim(),
-    decision: match[2].trim(),
-    evidence: match[3]?.trim() || null,
+    observation: sentence(match[1]),
+    decision: sentence(match[2]),
+    evidence: match[3] ? sentence(match[3]) : null,
   };
 }
 

@@ -1,290 +1,59 @@
-import { motion, useReducedMotion } from "framer-motion";
 import { Link } from "react-router-dom";
-import { DURATION, EASE, STAGGER } from "@/lib/animations";
-import TypedSectionLabel from "./components/TypedSectionLabel.jsx";
-import { POSITIONING } from "./lib/positioning.js";
-import HeroMorph from "./components/HeroMorph.jsx";
+import { POSITIONING } from "@/lib/positioning";
+import { PROJECTS } from "@/lib/projects";
 import GridField from "./components/GridField.jsx";
-import AmbientVideo from "./components/AmbientVideo.jsx";
-import CardFilm from "./components/CardFilm.jsx";
-import { getImageDims } from "./components/mockups/imageDims.js";
+import HeroAvatar from "./components/HeroAvatar.jsx";
+import ProjectMedia from "./components/ProjectMedia.jsx";
 import homeCss from "./styles/home.css?inline";
 
-const MotionLink = motion.create(Link);
-
-/*
- * Editorial work index: no cards, no borders. Each project is a media
- * stage plus a typographic row. The two paid, shipped projects with
- * measured results and the Mappe product take the full column; the other two share a two-up grid.
- */
-const WORK = [
+const METHOD = [
   {
-    href: "/marcelo-gramas",
-    context: "Paid client work, research, design system, shipped site, 2026",
-    title: "What clients needed to see before asking for a quote",
-    result: "4 client interviews. 13+ paid jobs closed and R$ 30k+ in paid work since launch",
-    imageSrc: "/assets/portfolio/2026/10/marcelo-gramas/mockup.webp",
-    imageAlt:
-      "Loop: the live Marcelo Gramas site on desktop and phone, then 13+ paid jobs closed and R$ 30k+ in paid work since launch",
-    preview: {
-      src: "/media/marcelo-home-preview.mp4",
-      poster: "/media/marcelo-home-preview-poster.jpg",
-    },
-    featured: true,
+    title: "Research in the field",
+    text: "I go where the work happens. Two days on delivery routes with five drivers, four interviews with people who had hired a landscaper, five with patients of a clinic.",
   },
   {
-    href: "/delivery",
-    context: "Paid client work, product redesign, field research, 2025",
-    title: "Faster delivery confirmations, with complete records",
-    result: "7 to 8s faster per stop, 2 fewer taps, 92% to 98% record compliance",
-    imageSrc: "/assets/portfolio/2026/03/Mockup-Hero-scaled.png",
-    imageAlt:
-      "Animation: 7 to 8 seconds faster per stop and 98% record compliance, then the proof-of-delivery screen of the redesigned flow, with invented data",
-    film: {
-      theme: {
-        dark: "#0d1630",
-        darkTop: "#1e3a8a",
-        light: "#eef1f6",
-        ink: "#16181d",
-        accent: "#2563eb",
-      },
-      numbers: {
-        eyebrow: "Delivery app, pilot with 12 drivers",
-        items: [
-          { text: "7 to 8", label: "seconds faster per stop" },
-          { value: 98, from: 92, suffix: "%", label: "record compliance, up from 92%" },
-        ],
-      },
-      visual: {
-        kind: "phones",
-        eyebrow: "Proof of delivery",
-        text: "Filled from the route. Checked at the door.",
-        images: ["/assets/portfolio/2026/03/delivery-prototype-en.webp"],
-      },
-    },
-    featured: true,
+    title: "Prototypes people can answer to",
+    text: "Early screens go back to the people who will use them. That is how the delivery drivers told me what happens when nobody is home.",
   },
   {
-    href: "/mappe",
-    context: "Personal product, UI, design system, front end, 2026",
-    title: "The tracker I built for my own job search",
-    result: "199 jobs discovered and scored, 51 applications tracked, 620 automated tests on push",
-    imageSrc: "/assets/portfolio/2026/11/mappe/painel.webp",
-    imageAlt:
-      "Loop: the Mappe dashboard with demo data, then 199 jobs discovered and scored, 51 applications tracked, and 620 automated tests on push",
-    preview: {
-      src: "/media/mappe-home-preview.mp4",
-      poster: "/media/mappe-home-preview-poster.jpg",
-    },
-    featured: true,
-  },
-  {
-    href: "/artesano",
-    context: "Client work, brand identity, 2026",
-    title: "A coffee shop logo that only existed as a JPG",
-    result: "Approved the day after the brief, 4 logo files, 2-color system",
-    imageSrc: "/assets/portfolio/2026/10/artesano/mockup-copos.webp",
-    imageAlt:
-      "Animation: from brief to approval in 1 day, 4 logo files, 2 brand colors, then the Artesano logo on takeaway cups (AI mockup)",
-    film: {
-      theme: {
-        dark: "#2e201e",
-        darkTop: "#4a3633",
-        light: "#f7f7f7",
-        ink: "#3d2b29",
-        accent: "#3d2b29",
-      },
-      numbers: {
-        eyebrow: "Artesano Cafeteria, brand identity",
-        items: [
-          { text: "1 day", label: "from brief to approval" },
-          { value: 4, label: "logo files" },
-          { value: 2, label: "brand colors" },
-        ],
-      },
-      visual: {
-        kind: "product",
-        eyebrow: "From a blurry JPG",
-        text: "To a mark ready for print.",
-        images: ["/assets/portfolio/2026/10/artesano/mockup-copos.webp"],
-      },
-    },
-  },
-  {
-    href: "/doctor",
-    context: "Paid client work, research, UI design, 2024",
-    title: "The questions patients asked before booking",
-    result: "Logo and palette still in use",
-    imageSrc: "/assets/portfolio/2025/11/mockup-helio.png",
-    imageAlt:
-      "Animation: the logo and palette are still in use, then two screens of the Dr. Hélio site on mobile",
-    film: {
-      theme: {
-        dark: "#14233a",
-        darkTop: "#2c4566",
-        light: "#f4f5f7",
-        ink: "#1d2b3f",
-        accent: "#c98a1c",
-      },
-      numbers: {
-        eyebrow: "Dr. Hélio, client website",
-        items: [{ text: "In use", label: "the logo and palette I made" }],
-      },
-      visual: {
-        kind: "phones",
-        eyebrow: "Research first",
-        text: "Built around what patients asked before booking.",
-        images: [
-          "/assets/portfolio/2025/09/doctor-mobile-01.png",
-          "/assets/portfolio/2025/09/doctor-mobile-02.png",
-        ],
-      },
-    },
-  },
-  {
-    href: "/duopet",
-    context: "Educational project, UX/UI, 2023",
-    title: "DuoPet",
-    result: "164 survey responses, 2 usability-testing rounds",
-    imageSrc: "/assets/portfolio/2024/05/iPhone-12-Pro.png",
-    imageAlt:
-      "Animation: 164 survey responses and 2 usability-testing rounds, then two DuoPet prototype screens",
-    film: {
-      theme: {
-        dark: "#1e3a5c",
-        darkTop: "#4f84b0",
-        light: "#eef3f8",
-        ink: "#1d3047",
-        accent: "#3f78a8",
-      },
-      numbers: {
-        eyebrow: "DuoPet, course project",
-        items: [
-          { value: 164, label: "survey responses" },
-          { value: 2, label: "usability-testing rounds" },
-        ],
-      },
-      visual: {
-        kind: "phones",
-        eyebrow: "Vet booking app",
-        text: "Tested twice, then redesigned.",
-        images: [
-          "/assets/portfolio/2026/07/duopet-mobile-01.png",
-          "/assets/portfolio/2026/07/duopet-mobile-02.png",
-        ],
-      },
-    },
+    title: "Delivery in code",
+    text: "I design in Figma and ship in React. AI coding agents write much of the code. I set the requirements and check every result in the browser.",
   },
 ];
 
-function TitleArrow() {
+/** One project. The main ones take the full width, the others go under "More client work". */
+function ProjectCard({ project }) {
   return (
-    <span className="work-arrow" aria-hidden="true">
-      <svg
-        viewBox="0 0 24 24"
-        fill="none"
-        strokeWidth="2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      >
-        <polyline points="9 18 15 12 9 6" />
-      </svg>
-    </span>
-  );
-}
-
-function WorkTitle({ title }) {
-  const words = title.split(" ");
-  const last = words.pop();
-  return (
-    <h3 className="work-title">
-      {words.length > 0 ? `${words.join(" ")} ` : null}
-      <span className="work-title-end">
-        {last}
-        <TitleArrow />
-      </span>
-    </h3>
-  );
-}
-
-function WorkContext({ context }) {
-  return <span className="work-context">{context}</span>;
-}
-
-function WorkItem({
-  href,
-  context,
-  title,
-  result,
-  imageSrc,
-  imageAlt,
-  film,
-  preview,
-  featured,
-  order = 0,
-}) {
-  const shouldReduceMotion = useReducedMotion();
-  const itemInitial = shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 20 };
-  const itemVisible = shouldReduceMotion ? { opacity: 1 } : { opacity: 1, y: 0 };
-
-  return (
-    <MotionLink
-      to={href}
-      className={featured ? "work-item work-item--featured" : "work-item"}
-      initial={itemInitial}
-      whileInView={itemVisible}
-      viewport={{ once: true, amount: "some" }}
-      transition={{
-        duration: DURATION.slow,
-        ease: EASE.out,
-        delay: shouldReduceMotion ? 0 : order * STAGGER.base,
-      }}
+    <Link
+      to={project.href}
+      className={project.featured ? "work-item work-item--featured" : "work-item"}
     >
       <div className="work-media">
-        <div className="work-media-motion">
-          {preview ? (
-            <div className="work-media-video">
-              <AmbientVideo
-                sources={[{ src: preview.src, type: "video/mp4" }]}
-                poster={preview.poster}
-                alt={imageAlt}
-                autoPlay
-              />
-            </div>
-          ) : film ? (
-            <div className="work-media-video">
-              <CardFilm film={film} alt={imageAlt} />
-            </div>
-          ) : (
-            // Real dimensions reserve the space, so Back restores the scroll
-            // position before the lazy image has loaded.
-            <img
-              src={imageSrc}
-              alt={imageAlt}
-              width={getImageDims(imageSrc, "Home")?.width}
-              height={getImageDims(imageSrc, "Home")?.height}
-              loading="lazy"
-              decoding="async"
-            />
-          )}
-        </div>
+        <ProjectMedia project={project} />
       </div>
-      <div className="work-row">
-        <div className="work-info">
-          <WorkContext context={context} />
+      <div className="work-text">
+        <div>
+          <h3 className="work-title">{project.title}</h3>
+          <p className="work-context">
+            <strong>{project.name}.</strong> {project.context}
+          </p>
         </div>
-        <div className="work-main">
-          <WorkTitle title={title} />
-          {result ? <p className="work-result">{result}</p> : null}
-        </div>
+        <dl className="work-facts">
+          <div>
+            <dt>Result</dt>
+            <dd>{project.result}</dd>
+          </div>
+          <div>
+            <dt>My role</dt>
+            <dd>{project.role}</dd>
+          </div>
+        </dl>
       </div>
-    </MotionLink>
+    </Link>
   );
 }
 
 export default function HomePage() {
-  const shouldReduceMotion = useReducedMotion();
-
   return (
     <>
       <style>{homeCss}</style>
@@ -292,111 +61,75 @@ export default function HomePage() {
       <main id="main" className="page home-page">
         <GridField />
         <div className="page-inner">
-          {/* HERO */}
           <section className="hero">
-            <HeroMorph />
-
-            <div className="hero-content">
-              <h1 className="hero-title">Matthias Schaefle</h1>
-              <p className="hero-role">{POSITIONING.roleShort}</p>
-              <div className="hero-copy">
-                <p className="hero-subtitle">{POSITIONING.heroLine}</p>
+            <div className="hero-copy">
+              <p className="hero-person">
+                <img
+                  src="/assets/portfolio/2026/12/portrait.webp"
+                  alt=""
+                  width="192"
+                  height="192"
+                />
+                <span>
+                  <strong>Matthias Schaefle</strong>
+                  {POSITIONING.role}
+                </span>
+              </p>
+              <h1 className="hero-title">{POSITIONING.heroLine}</h1>
+              <p className="hero-origin">{POSITIONING.heroOrigin}</p>
+              <div className="hero-actions">
+                <Link to="#work" className="btn btn--primary btn--lg">
+                  View work
+                </Link>
+                <a
+                  href="mailto:matthias.k.schaefle@gmail.com"
+                  className="btn btn--secondary btn--lg"
+                >
+                  Get in touch
+                </a>
               </div>
+              <p className="hero-proof">{POSITIONING.heroProof}</p>
             </div>
+
+            <HeroAvatar />
           </section>
 
-          {/* WORK INDEX */}
-          <section className="work" aria-labelledby="work-heading">
-            <div className="section-header">
-              <TypedSectionLabel
-                id="work-heading"
-                className="section-label"
-                prefersReducedMotion={shouldReduceMotion}
-                standalone
-              >
-                Selected work
-              </TypedSectionLabel>
-              <span className="section-line" />
-            </div>
+          <section className="work" id="work" aria-labelledby="work-heading">
+            <h2 className="section-title" id="work-heading">
+              Selected work
+            </h2>
+            {PROJECTS.filter((project) => project.featured).map((project) => (
+              <ProjectCard key={project.id} project={project} />
+            ))}
+          </section>
 
-            <WorkItem {...WORK[0]} order={0} />
-            <WorkItem {...WORK[1]} order={0} />
-            <WorkItem {...WORK[2]} order={0} />
-
+          <section className="work work--more" aria-labelledby="more-heading">
+            <h2 className="section-title" id="more-heading">
+              More client work
+            </h2>
             <div className="work-pair">
-              {WORK.slice(3).map((item, i) => (
-                <WorkItem key={item.href} {...item} order={i % 2} />
+              {PROJECTS.filter((project) => !project.featured).map((project) => (
+                <ProjectCard key={project.id} project={project} />
               ))}
             </div>
+            <p className="work-earlier">
+              Earlier course work: <Link to="/duopet">DuoPet</Link>, a prototype for booking vet
+              appointments, from 2023.
+            </p>
           </section>
 
-          {/* TOOLS */}
-          <section className="tools-strip" aria-labelledby="build-heading">
-            <div className="section-header">
-              <TypedSectionLabel
-                id="build-heading"
-                className="section-label"
-                prefersReducedMotion={shouldReduceMotion}
-                standalone
-              >
-                Build
-              </TypedSectionLabel>
-              <span className="section-line" />
+          <section className="method" aria-labelledby="method-heading">
+            <h2 className="section-title" id="method-heading">
+              How I work
+            </h2>
+            <div className="method-grid">
+              {METHOD.map(({ title, text }) => (
+                <div key={title}>
+                  <h3>{title}</h3>
+                  <p>{text}</p>
+                </div>
+              ))}
             </div>
-            <p className="tools-group-label" id="build-process-label">
-              Design and code
-            </p>
-            <ul className="tools-row" aria-labelledby="build-process-label">
-              <li className="tool-item">
-                <img className="tool-icon tool-icon--figma" src="/assets/icons/figma.svg" alt="" />
-                <span className="tool-name">Figma</span>
-              </li>
-              <li className="tool-item">
-                <img className="tool-icon" src="/assets/icons/react.svg" alt="" />
-                <span className="tool-name">React</span>
-              </li>
-              <li className="tool-item">
-                <img className="tool-icon" src="/assets/icons/vite.svg" alt="" />
-                <span className="tool-name">Vite</span>
-              </li>
-              <li className="tool-item">
-                <img className="tool-icon" src="/assets/icons/framer.svg" alt="" />
-                <span className="tool-name">Framer Motion</span>
-              </li>
-              <li className="tool-item">
-                <img className="tool-icon" src="/assets/icons/html5.svg" alt="" />
-                <span className="tool-name">HTML</span>
-              </li>
-              <li className="tool-item">
-                <img className="tool-icon" src="/assets/icons/css3.svg" alt="" />
-                <span className="tool-name">CSS</span>
-              </li>
-              <li className="tool-item">
-                <img className="tool-icon" src="/assets/icons/javascript.svg" alt="" />
-                <span className="tool-name">JavaScript</span>
-              </li>
-              <li className="tool-item">
-                <img className="tool-icon" src="/assets/icons/git.svg" alt="" />
-                <span className="tool-name">Git</span>
-              </li>
-            </ul>
-            <p className="tools-group-label" id="build-ai-label">
-              AI assistants in the workflow
-            </p>
-            <ul className="tools-row" aria-labelledby="build-ai-label">
-              <li className="tool-item">
-                <img className="tool-icon" src="/assets/icons/cursor.svg" alt="" />
-                <span className="tool-name">Cursor</span>
-              </li>
-              <li className="tool-item">
-                <img className="tool-icon" src="/assets/icons/openai.svg" alt="" />
-                <span className="tool-name">Codex</span>
-              </li>
-              <li className="tool-item">
-                <img className="tool-icon" src="/assets/icons/claude.svg" alt="" />
-                <span className="tool-name">Claude</span>
-              </li>
-            </ul>
           </section>
         </div>
       </main>
