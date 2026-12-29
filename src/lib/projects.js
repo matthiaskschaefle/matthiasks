@@ -35,7 +35,7 @@ export const PROJECTS = [
     video: {
       src: "/media/delivery.mp4",
       poster: "/media/delivery-poster.webp",
-      alt: "3D film of the redesigned proof of delivery on a phone: prefilled data, receiver options, photo checks, and the pilot results. Invented data",
+      alt: "3D film of the redesigned proof of delivery on a phone, with invented data on the screens: prefilled fields, receiver options, photo checks, and the results of the pilot",
       width: 1920,
       height: 1080,
     },
@@ -102,7 +102,7 @@ export const DUOPET = {
   video: {
     src: "/media/duopet.mp4",
     poster: "/media/duopet-poster.webp",
-    alt: "3D film of the DuoPet prototype on a phone: the vets on a map, the booking steps, and the results of the survey and the course test",
+    alt: "3D film of the DuoPet prototype on a phone: the vets on a map, the booking steps, the results of the survey, and the scheduling time in test round 2",
     width: 1920,
     height: 1080,
   },
