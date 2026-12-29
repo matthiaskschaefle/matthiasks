@@ -48,6 +48,26 @@ test("the image manifest matches the files and every referenced image exists", (
   assert.deepEqual(JSON.parse(read("src/lib/imageManifest.json")), manifest);
 });
 
+test("source that ships on the site has no former Impressum street address or phone", () => {
+  const needles = [
+    "Albrechtstraße",
+    "Albrechtstrasse",
+    "12167",
+    "+49 1520 5830511",
+    "+4915205830511",
+    "1520 5830511",
+  ];
+  const files = [...listFiles("src", TEXT_FILE), ...listFiles("public", TEXT_FILE), "index.html"];
+  const leaks = [];
+  for (const file of files) {
+    const text = read(file);
+    for (const needle of needles) {
+      if (text.includes(needle)) leaks.push(`${file}: ${needle}`);
+    }
+  }
+  assert.deepEqual(leaks, []);
+});
+
 test("every literal /assets or /media path in the source exists in public/", () => {
   const missing = new Set();
   // A public URL starts right after a quote, backtick or "url(": this skips

@@ -74,7 +74,8 @@ test("every page carries the footer invitation, and no page has a middle dot", {
   for (const route of ROUTES) {
     const html = read(`dist/${routeFileName(route)}`);
     assert.match(html, /mailto:/, `${route.path}: e-mail`);
-    assert.match(html, /href="\/legal"/, `${route.path}: Impressum`);
+    assert.match(html, /href="\/legal"/, `${route.path}: Privacy`);
+    assert.match(html, />Privacy</, `${route.path}: Privacy link`);
     assert.ok(!html.includes("\u00b7"), `${route.path}: middle dot`);
   }
 });
@@ -93,6 +94,30 @@ test("structured data: the Person on every page, a CreativeWork on each case", {
     assert.equal(Boolean(work), Boolean(route.caseStudy), `${route.path}: CreativeWork`);
   }
 });
+
+test(
+  "the built site publishes neither the former street address nor the phone number",
+  { skip },
+  () => {
+    const files = listFiles("dist", /\.(js|css|html|xml|txt|vtt|svg|json)$|^\.htaccess$/);
+    const needles = [
+      "Albrechtstraße",
+      "Albrechtstrasse",
+      "12167",
+      "+49 1520 5830511",
+      "+4915205830511",
+      "1520 5830511",
+    ];
+    const leaks = [];
+    for (const file of files) {
+      const text = read(file);
+      for (const needle of needles) {
+        if (text.includes(needle)) leaks.push(`${file}: ${needle}`);
+      }
+    }
+    assert.deepEqual(leaks, []);
+  },
+);
 
 test("llms.txt lists every indexed page", { skip }, () => {
   const text = read("dist/llms.txt");

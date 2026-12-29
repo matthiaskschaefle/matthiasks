@@ -17,11 +17,11 @@ export const DEFAULT_IMAGE = {
 };
 
 const legal = {
-  title: "Impressum and Privacy | Matthias Schaefle",
+  title: "Privacy | Matthias Schaefle",
   description:
-    "Legal notice under §5 DDG and privacy information for matthiasks.com. The site sets no cookies, uses no analytics and loads no third-party resources.",
-  ogTitle: "Impressum and Privacy",
-  ogDescription: "Legal notice and privacy information for matthiasks.com.",
+    "Privacy information for matthiasks.com. The site sets no cookies, uses no analytics and loads no third-party resources.",
+  ogTitle: "Privacy",
+  ogDescription: "Privacy information for matthiasks.com.",
 };
 
 /**
@@ -133,7 +133,7 @@ export const ROUTES = [
       "A 2023 UX course prototype for booking vet appointments. Not a launched product.",
   },
   { path: "/legal", page: "legal", ...legal, inSitemap: false },
-  // A German recruiter searches for "Impressum", not "legal". Same page, one canonical URL.
+  // Old /impressum URLs still resolve to the privacy page. One canonical URL.
   { path: "/impressum", page: "legal", ...legal, canonical: "/legal", inSitemap: false },
 ];
 
