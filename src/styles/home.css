@@ -114,39 +114,36 @@ img {
   margin-top: 30px;
 }
 
-.hero-visual {
-  margin: 0;
-}
-.hero-visual__stage {
+/* The clay figure stands straight on the grid, without a frame. */
+.hero-avatar {
   position: relative;
-  aspect-ratio: 1 / 1.02;
-  overflow: hidden;
-  border-radius: 24px;
-  background: var(--brand-100);
+  aspect-ratio: 1 / 1;
+  margin: 0 -32px 0 -40px;
 }
-.hero-visual__screen {
+.hero-avatar__poster,
+.hero-avatar__canvas,
+.hero-avatar__canvas canvas {
   position: absolute;
-  top: 8%;
-  left: 7%;
-  width: 138%;
-  max-width: none;
-  height: auto;
-  border-radius: 12px;
-  box-shadow: var(--elev-2);
+  inset: 0;
+  width: 100%;
+  height: 100%;
 }
-.hero-visual__phone {
-  position: absolute;
-  right: 6%;
-  bottom: -9%;
-  width: 37%;
-  height: auto;
-  border-radius: 14.7% / 7.35%;
-  box-shadow: 0 24px 48px rgba(26, 24, 21, 0.32);
+/* Floor in front of the table for the dog's walk (FLOOR_ROOM in avatarScene.js). */
+.hero-avatar__canvas {
+  height: 114%;
 }
-.hero-visual figcaption {
-  margin-top: 12px;
-  font-size: 14px;
-  color: var(--ink-600);
+.hero-avatar__canvas {
+  opacity: 0;
+  pointer-events: none;
+}
+.hero-avatar[data-live] .hero-avatar__canvas {
+  opacity: 1;
+  transition: opacity 0.35s ease;
+}
+/* The poster leaves only once the figure covers it, so nothing blinks. */
+.hero-avatar[data-live] .hero-avatar__poster {
+  opacity: 0;
+  transition: opacity 0.2s ease 0.3s;
 }
 
 .hero-proof {
@@ -336,14 +333,9 @@ img {
     gap: 36px;
     margin-bottom: 88px;
   }
-  .hero-visual__stage {
-    aspect-ratio: 16 / 11;
-  }
-  .hero-visual__screen {
-    width: 88%;
-  }
-  .hero-visual__phone {
-    width: 27%;
+  .hero-avatar {
+    width: min(100%, 520px);
+    margin: 0 auto;
   }
   .work-text {
     grid-template-columns: 1fr;
@@ -357,16 +349,6 @@ img {
 @media (max-width: 640px) {
   .page {
     padding: 104px 20px 88px;
-  }
-  .hero-visual__stage {
-    aspect-ratio: 1 / 1;
-    border-radius: 18px;
-  }
-  .hero-visual__screen {
-    width: 138%;
-  }
-  .hero-visual__phone {
-    width: 38%;
   }
   .grid-field {
     height: 720px;

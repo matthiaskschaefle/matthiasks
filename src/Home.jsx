@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { POSITIONING } from "@/lib/positioning";
 import { PROJECTS } from "@/lib/projects";
 import GridField from "./components/GridField.jsx";
+import HeroAvatar from "./components/HeroAvatar.jsx";
 import ProjectMedia from "./components/ProjectMedia.jsx";
 import homeCss from "./styles/home.css?inline";
 
@@ -90,25 +91,7 @@ export default function HomePage() {
               <p className="hero-proof">{POSITIONING.heroProof}</p>
             </div>
 
-            <figure className="hero-visual" data-no-reveal>
-              <div className="hero-visual__stage">
-                <img
-                  className="hero-visual__screen"
-                  src="/assets/portfolio/2026/11/mappe/painel.webp"
-                  alt="The Mappe dashboard, with demo data"
-                  width="1440"
-                  height="900"
-                />
-                <img
-                  className="hero-visual__phone"
-                  src="/assets/portfolio/2026/03/delivery-prototype-en.webp"
-                  alt="The redesigned proof of delivery screen, with invented data"
-                  width="544"
-                  height="1088"
-                />
-              </div>
-              <figcaption>Two of the projects below: Mappe and the delivery app.</figcaption>
-            </figure>
+            <HeroAvatar />
           </section>
 
           <section className="work" id="work" aria-labelledby="work-heading">

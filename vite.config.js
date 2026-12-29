@@ -24,6 +24,8 @@ export default defineConfig({
         // one chunk lets returning visitors reuse it across deploys. Pages are
         // split automatically by their dynamic imports in App.jsx.
         manualChunks(id) {
+          // three.js is only for the home hero, which loads it on its own.
+          if (/node_modules[\\/]three[\\/]/.test(id)) return "three";
           if (id.includes("node_modules")) return "vendor";
         },
       },

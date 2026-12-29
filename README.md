@@ -31,6 +31,7 @@ src/
 scripts/
   vite-plugin-route-html.js   writes one HTML file per route, 404.html and sitemap.xml
   security-headers.js         CSP and other headers, served by `vite preview`
+  avatar-poster.mjs           photographs the hero poster from the live 3D scene
   image-manifest.mjs          records the size of every image the source uses
   smoke.mjs                   end-to-end check of the build in a real browser
 tests/                        node:test suites (no test framework dependency)
@@ -59,6 +60,10 @@ Each page keeps its own stylesheet in `src/styles/`; the five main cases share `
 ### Motion and accessibility
 
 Motion runs through Framer Motion with `reducedMotion="user"`, and components read the same setting through `useReducedMotion`, so the operating system preference turns off reveals and autoplay everywhere. Images reserve their size before loading (from `imageManifest.json`), the lightbox traps focus and restores it, and the section bar moves focus to the section it jumps to.
+
+### The clay figure in the home hero
+
+`HeroAvatar.jsx` shows a poster that is part of the page's HTML. Once the page is idle it downloads `lib/avatarScene.js` with three.js (165 kB gzipped, in its own chunk, only on the home) and the model in `public/media/avatar/` (6.1 MB), and the live scene takes over in the same view. The figure types and his dog Nicolas wags his tail in a 6 second loop. The figure and the table keep one view. Scrolling makes Nicolas get up, trot around the table (`lib/nicolasWalk.js`) and sit down in front of it, and scrolling up brings him back. The walk eases in, and with a mouse the scene leaves the screen a little slower than the page. The poster stays when the visitor asks for reduced motion or data saving, or when the browser has no hardware WebGL. The model keeps its textures in separate files because embedded ones need `blob:` URLs, which the CSP blocks. After changing the model, the light or the opening view, run `node scripts/avatar-poster.mjs`.
 
 ### Cases
 

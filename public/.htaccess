@@ -57,6 +57,12 @@ ErrorDocument 404 /404.html
   </FilesMatch>
 </IfModule>
 
+# ── 3D model of the home hero (public/media/avatar) ──
+<IfModule mod_mime.c>
+  AddType model/gltf+json .gltf
+  AddType application/octet-stream .bin
+</IfModule>
+
 # ── Caching: hashed JS and CSS never change; media is long lived ──
 <IfModule mod_expires.c>
   ExpiresActive On
@@ -70,6 +76,8 @@ ErrorDocument 404 /404.html
   ExpiresByType image/svg+xml "access plus 6 months"
   ExpiresByType video/mp4 "access plus 6 months"
   ExpiresByType video/webm "access plus 6 months"
+  ExpiresByType model/gltf+json "access plus 6 months"
+  ExpiresByType application/octet-stream "access plus 6 months"
   ExpiresByType text/vtt "access plus 1 month"
   ExpiresByType application/pdf "access plus 1 month"
 </IfModule>
@@ -79,4 +87,5 @@ ErrorDocument 404 /404.html
   AddOutputFilterByType DEFLATE text/html text/css text/plain text/xml text/vtt
   AddOutputFilterByType DEFLATE application/javascript text/javascript application/json
   AddOutputFilterByType DEFLATE image/svg+xml
+  AddOutputFilterByType DEFLATE model/gltf+json application/octet-stream
 </IfModule>
