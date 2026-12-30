@@ -2,25 +2,7 @@ import { motion } from "framer-motion";
 import { fadeUp, gridStagger, sectionStagger, viewport as motionViewport } from "@/lib/animations";
 import legalCss from "./styles/legal.css?inline";
 
-// Impressum (§5 DDG) e a nota de privacidade. Uma pagina so: os dois textos
-// sao curtos e um recrutador procura os dois no mesmo lugar.
-//
-// O endereco fica aqui e em nenhum outro lugar. Nao duplicar no resumeData:
-// o CV nao leva endereco de rua e nao deve passar a levar por copia.
-//
-// Formato postal alemao: rua e numero na mesma linha sem virgula, CEP antes
-// da cidade, e sem o bairro. O CEP ja identifica Steglitz, e acrescentar o
-// bairro nao e usado em endereco postal.
-const IMPRESSUM = {
-  name: "Matthias Karl Schaefle",
-  street: "Albrechtstraße 35",
-  postal: "12167",
-  city: "Berlin",
-  country: "Germany",
-  email: "matthias.k.schaefle@gmail.com",
-  phone: "+49 1520 5830511",
-  phoneHref: "tel:+4915205830511",
-};
+const CONTACT_EMAIL = "matthias.k.schaefle@gmail.com";
 
 // A privacidade deste site e um argumento, nao um aviso. Estes tres fatos sao
 // o que um recrutador alemao quer ver, entao ganham forma de dado.
@@ -62,31 +44,10 @@ export default function Legal() {
             animate="visible"
             variants={fadeUp}
           >
-            <p className="legal-eyebrow">Impressum &amp; Datenschutz</p>
-            <h1 className="legal-title">Who runs this site, and what it does with your data</h1>
-            <p className="legal-lead">
-              Legal notice under §5 DDG. The data part is short, because this site collects nothing.
-            </p>
+            <p className="legal-eyebrow">Privacy</p>
+            <h1 className="legal-title">What this site does with your data</h1>
+            <p className="legal-lead">This site collects nothing.</p>
           </motion.header>
-
-          <LegalSection label="Responsible for content">
-            <div className="legal-card">
-              <address className="legal-address">
-                <div className="legal-address-name">{IMPRESSUM.name}</div>
-                <div className="legal-address-lines">
-                  {IMPRESSUM.street}
-                  <br />
-                  {IMPRESSUM.postal} {IMPRESSUM.city}
-                  <br />
-                  {IMPRESSUM.country}
-                </div>
-                <div className="legal-address-contact">
-                  <a href={`mailto:${IMPRESSUM.email}`}>{IMPRESSUM.email}</a>
-                  <a href={IMPRESSUM.phoneHref}>{IMPRESSUM.phone}</a>
-                </div>
-              </address>
-            </div>
-          </LegalSection>
 
           <LegalSection label="Privacy">
             <h3 className="legal-h3">Nothing to opt out of</h3>
@@ -100,8 +61,9 @@ export default function Legal() {
               ))}
             </motion.div>
             <p className="legal-text">
-              There is no contact form. If you write to the address above, that email is processed
-              by my mail provider for the purpose of answering you, and kept no longer than that
+              There is no contact form. If you write to{" "}
+              <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>, that email is processed by my
+              mail provider for the purpose of answering you, and kept no longer than that
               correspondence requires.
             </p>
             <p className="legal-text">
@@ -117,8 +79,8 @@ export default function Legal() {
           <LegalSection label="Your rights">
             <p className="legal-text">
               Under the GDPR you can ask what personal data I hold about you, and ask for it to be
-              corrected or deleted. Write to the address above. You also have the right to complain
-              to a supervisory authority.
+              corrected or deleted. Write to <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
+              . You also have the right to complain to a supervisory authority.
             </p>
           </LegalSection>
 

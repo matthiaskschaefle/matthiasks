@@ -16,7 +16,6 @@ export const resume = {
   role: "UX/UI Designer",
 
   contact: [
-    { label: "Phone", value: "+49 1520 5830511", href: "tel:+4915205830511" },
     {
       label: "Email",
       value: "matthias.k.schaefle@gmail.com",

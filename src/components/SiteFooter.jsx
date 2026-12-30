@@ -34,7 +34,7 @@ export default function SiteFooter() {
             >
               GitHub
             </a>
-            <Link to="/legal">Impressum</Link>
+            <Link to="/legal">Privacy</Link>
           </nav>
           <p>© {new Date().getFullYear()} Matthias Karl Schaefle, Berlin</p>
         </div>
